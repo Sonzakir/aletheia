@@ -1,0 +1,10 @@
+<!--
+  Guardrail for finding file:2c774252: ServiceProviderConfigResourceTypeProvider.java: breaks the declared dependencies
+  Locks in: team rule, declared rule (build manifest): "transitive-only: a Maven module declares every in-repo module it imports (mvn dependency:analyze)" (scim/model/pom.xml:18)
+  Where: scim/model/pom.xml, inside <dependencies> (after line 18). Or remove the 67 import line(s) of keycloak-server-spi (e.g. org.keycloak.models.KeycloakSession, org.keycloak.models.KeycloakSessionFactory).
+  Summary: pom.xml: declare org.keycloak:keycloak-server-spi in scim/model/pom.xml
+-->
+        <dependency>
+            <groupId>org.keycloak</groupId>
+            <artifactId>keycloak-server-spi</artifactId>
+        </dependency>

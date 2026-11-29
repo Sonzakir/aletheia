@@ -1,0 +1,23 @@
+# szz-jit: Stage 2 history methods (branch soner/feat-szz-jit, ported to the DEC-005 layout; paths below are under backend/src/repojudge/)
+- **What:** `judge/szz.py` finds the bug-introducing commits. It uses B-SZZ (`git blame --porcelain -w` at the fix's parent; skips blank, comment and import lines and merge, bulk and reformat commits), then R-SZZ (the most recent candidate), then PR-SZZ (the PR from the squash title). Results are cached in `szz.json`. Each finding gets a "N later fixes trace back to PR #X" line, shown on the card's history line and in judge.md. This is evidence only: it never adds a witness or changes the ranking (DEC-002).
+- `judge/jit.py` scores the risk of each commit with Kamei features and a numpy logistic regression trained on the SZZ labels, using a time-ordered split. It writes `jit.json`, a judge.md section and a "Review with care" card line when an open PR is in the riskiest fifth of open PRs.
+- `judge/bisect.py` + `commands/bisect.py` (`repojudge bisect`): `git bisect run` in a shared clone under /tmp. Each step has a timeout (a timeout counts as skip). It reports the first bad commit and its PR, plus whether SZZ agrees.
+- `llm/szz_rerank.py` is the LLM4SZZ hook. It runs for the top findings only, caches its answers and checks each citation: the picked commit must be one of the candidates sent, and every cited line must be blamed to it. Without a key it writes `llm4szz_plan.json` and the status is "off (no key)".
+- **Run:** `uv run repojudge judge ~/hackatum-repos/artemis --a 2025-03-01 --b d8fc4519 --no-gh --out /tmp/x`; `uv run repojudge bisect <repo> --good A --bad B --test "<cmd>" [--szz /tmp/x/szz.json]`
+- **Artemis (real numbers):**
+  - SZZ: 590 fix commits found by title; 500 analysed (cap, most recent); 350 changed production Java/TS lines; 6,114 lines blamed (461 skipped).
+  - 999 candidate commits (B-SZZ) and 285 introducers (R-SZZ), 217 of them between A and B. 272 of 285 (95.4%) map to a PR. The top introducing PR is #10549, with 7 later fixes.
+  - 359 of 519 findings, including all of the top 5, get the SZZ line.
+  - JIT: 2,265 commits; trained on 1,585 (295 blamed), tested on the 680 after 2026-08-26 (56 blamed). Test AUC: 0.797 with all features, 0.761 with files only, 0.784 with added lines only; train AUC 0.779.
+  - The full model beats the one-feature baseline by only 0.013. Size partly predicts SZZ labels by construction, and test labels are incomplete (commits near B had less time to be blamed). judge.md states both caveats.
+  - LLM4SZZ is off (no key): 9 fixes with 2+ candidates in the top 5, 9 calls, ~12.5k tokens in and ~1.4k out. Estimated cost: USD 0.0023 (haiku-5-5), 0.0058 (gpt-5-mini), 0.039 (sonnet-5-5).
+- **Hash (Artemis, `--no-gh`, fresh folder):** on the DEC-005 layout it is `efb469f04791130d`, identical to stable/main 837ddc2 run side by side from a /tmp worktree. Before the port it was `0db94e0abd6061d2` on both the base and this branch. A re-run gives the same hash, and `szz.json` is identical across runs. Keycloak gives `eb51309b9998212a`, the reference hash: 500 fixes, 337 introducers, only 48% mapped to a PR (Keycloak does not squash-merge with "(#N)" titles), JIT test AUC 0.712 vs 0.675 for added lines only.
+- **Runtime added:** SZZ takes 19 s on a lightly loaded machine and 45 s at load average 39 (0 s when cached). JIT takes 8 to 26 s.
+- **Open PRs:** with the frozen gh cache (`results/artemis/github_cache.json`), 78 open PRs were scored with the files-only model. The first version flagged 51 of 78 as risky, because a PR bundles many commits and so out-scores a single commit. The risk is now relative to the other open PRs: 15 of 78 (the riskiest fifth) are flagged, and 4 of the top 5 cards get a "Review with care" line (e.g. #1 FileUploadSubmissionResource, open PR #14558, riskiest 8%).
+- **Tests:** `uv run pytest -q` gives 179 passed (DEC-005 layout), including the architecture test. The new tests are `backend/tests/judge/test_{szz,jit,bisect}.py`, `backend/tests/llm/test_szz_rerank.py` and `backend/tests/commands/test_bisect_command.py`, all on synthetic repos with no network.
+- **Not done / labelled:**
+  - SZZ and JIT are "suspected", with no ground truth on Artemis.
+  - Bisect was tested only on a synthetic repo (Artemis was not built, as instructed).
+  - No real LLM4SZZ call was made (no key).
+  - The "fix" label source only adds PRs that are already in the gh cache.
+  - With the gh cache the hash is `68b485b14867d76a`. The open-PR boost changes the ranking, and that code is unchanged. It was not compared against a stable/main run that used the same cache.

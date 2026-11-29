@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aletheia report</title>
+<style>/*CSS*/</style>
+</head>
+<body>
+<!-- Shell (frontend/js/shell.js). Slots for the other work packages are marked "slot:" below.
+     Without JavaScript the server-rendered verdict and Fix-first list (STATIC_* placeholders, filled by report/render.py) stay readable. -->
+<a class="skip" href="#fix">Skip to Fix first</a>
+<header class="top">
+  <div class="top-id">
+    <svg class="mark" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.25" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="10" cy="10" r="3.4" fill="currentColor"/></svg>
+    <span class="brand">Aletheia</span>
+    <h1 id="repo"></h1><span class="sha" id="sha"></span>
+    <span class="top-facts" id="facts"></span>
+  </div>
+  <nav class="tabs" role="tablist" aria-label="Views">
+    <button role="tab" id="tab-overview" data-view="overview" aria-controls="view-overview" aria-selected="true"><span>Overview</span></button>
+    <button role="tab" id="tab-issues" data-view="issues" aria-controls="view-issues" aria-selected="false"><span>Findings</span><span class="tab-n" id="tab-issues-n"></span></button>
+    <button role="tab" id="tab-drift" data-view="drift" aria-controls="view-drift" aria-selected="false" hidden><span>Before/after AI</span></button>
+    <button role="tab" id="tab-how" data-view="how" aria-controls="view-how" aria-selected="false"><span>How it works</span></button>
+    <!-- removed tabs: kept hidden so older code paths find their elements; never shown -->
+    <button role="tab" id="tab-arch" data-view="arch" aria-selected="false" hidden tabindex="-1"><span>Architecture</span></button>
+    <button role="tab" id="tab-judge" data-view="judge" aria-selected="false" hidden tabindex="-1"><span>Judge</span></button>
+    <p class="tabs-note" id="tabs-note" aria-live="polite"></p>
+  </nav>
+  <div class="top-badges" id="badges"></div>
+  <button class="proof-link" id="proof-btn" type="button" title="How we got here: every stage and its sources">Proof Trail <svg viewBox="0 0 12 12" width="11" height="11" aria-hidden="true"><path d="M2 6h7.5M6.5 3l3 3-3 3" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <button class="icon-btn on-chrome" id="keys-btn" type="button" aria-label="Keyboard shortcuts" aria-expanded="false" title="Keyboard shortcuts (?)">?</button>
+</header>
+
+
+<main class="view overview" id="view-overview" role="tabpanel" aria-labelledby="tab-overview">
+  <!-- one line, names the file to fix first (N1); server-rendered for the no-JS state (N12) -->
+  <p class="ov-verdict" id="verdict" data-verdict><!--STATIC_VERDICT--></p>
+  <!-- slot: map (frontend/js/metro.js + map.css): #crumbs, #dlegend, #map-ctl, #dmap, #dhint -->
+  <section class="ov-map" aria-label="Module map">
+    <div class="map-h">
+      <nav class="crumbs" id="crumbs" aria-label="Map level"></nav>
+      <div class="map-ctl" id="map-ctl"></div>
+    </div>
+    <div class="map-body" id="map-body">
+      <div id="dmap" role="region" aria-label="Module map: stations are modules, lines are imports" data-level="top"></div>
+      <p class="map-hint" id="dhint" hidden></p>
+    </div>
+    <div class="legend" id="dlegend"></div>
+  </section>
+  <div class="ov-right">
+    <div class="ov-stage" id="ov-stage">
+      <!-- slot: inspector (evidence card + code panel; the map's district / station plan lists). Keep it EMPTY (no
+           whitespace) while there is nothing to inspect; the hero facts below show while it is empty (at the L1
+           network: while it holds no evidence card .ec, code pre.code / .nocode or [data-file] rows). -->
+      <aside class="insp" id="insp" aria-live="polite"></aside>
+      <section class="hero" id="ov-hero" aria-label="Facts behind the verdict">
+        <noscript><p class="nojs">The map, the evidence and the code need JavaScript. The verdict and the Fix-first list are the summary of this report; report.md next to this file has the same list with its evidence.</p></noscript>
+        <div class="hero-facts" id="hero-facts"></div>
+        <div class="hist" id="history"></div>
+      </section>
+    </div>
+    <!-- slot: Fix-first strip (frontend/js/app.js renderFix): rows go into #fix; header line is the shell's -->
+    <section class="ov-fix" id="ov-fix" aria-labelledby="h-fix">
+      <div class="fix-h">
+        <h2 id="h-fix">Fix first</h2>
+        <p class="fix-sub" id="fix-sub"></p>
+        <button class="link" type="button" id="all-issues"></button>
+      </div>
+      <ol class="fix" id="fix"><!--STATIC_FIX--></ol>
+    </section>
+  </div>
+  <!-- d4 fact line (shell.js shFactline): funnel, cost receipt, rules on March 2025; the hero facts in one line -->
+  <footer class="factline" id="factline" aria-label="Facts behind the verdict"></footer>
+</main>
+
+<main class="view issues" id="view-issues" hidden role="tabpanel" aria-labelledby="tab-issues">
+  <section class="il">
+    <div class="il-tools">
+      <div class="search"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10.5 10.5 14 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <input type="search" id="q" placeholder="Search findings, files, modules" aria-label="Search findings"><kbd>/</kbd></div>
+      <div class="chips" id="chips-kind" role="group" aria-label="Filter by kind"></div>
+      <div class="chips" id="chips-layer" role="group" aria-label="Filter by layer"></div>
+      <div class="filter-note" id="filter-note" hidden><span id="filter-text"></span><button class="link" id="filter-clear" type="button">Clear filters</button></div>
+    </div>
+    <div class="il-head" aria-hidden="true"><span></span><span>Finding</span><span>Where</span><span title="Our estimate of the size of the change: S, M, L">Effort</span><span title="Commits touching the files in the 6-month window">Commits</span><span>Rank</span></div>
+    <div class="il-body" id="list" role="listbox" aria-label="Findings" tabindex="0"></div>
+  </section>
+  <aside class="panel" id="detail" aria-live="polite"></aside>
+</main>
+
+<main class="view drift" id="view-drift" hidden role="tabpanel" aria-labelledby="tab-drift"></main>
+<main class="view how" id="view-how" hidden role="tabpanel" aria-labelledby="tab-how"></main>
+
+<!-- removed views: hidden, never opened by the shell; their elements stay for older code paths -->
+<main class="view arch" id="view-arch" hidden aria-hidden="true">
+  <div class="legend" id="legend"></div>
+  <input type="checkbox" id="show-test" hidden><input type="checkbox" id="show-tool" hidden>
+  <input type="range" id="wmin" min="1" max="100" value="1" hidden><output id="wmin-v" hidden>1</output>
+  <button class="btn" id="fit" type="button" hidden>Fit</button>
+  <div id="cy"></div><p id="draw-hint" hidden></p>
+  <aside class="panel" id="mdetail"></aside>
+</main>
+<main class="view judge" id="view-judge" hidden aria-hidden="true"></main>
+
+<div class="pop" id="pop" role="dialog" hidden></div>
+<div class="tip" id="tip" role="tooltip" hidden></div>
+<script>/*CYTOSCAPE*/</script>
+<script>
+const D = /*DATA*/null;
+/*APP*/
+</script>
+</body>
+</html>

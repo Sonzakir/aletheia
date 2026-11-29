@@ -1,0 +1,149 @@
+/* d4 Quiet precision: base layer (chrome + overview). Loaded after style.css and map.css, so it wins.
+   White ground, ink #0a0a0b, one accent (indigo, --fix), hairlines; no shadows, no gradients but the row hover. */
+
+body { background: #fff; color: var(--ink-1); letter-spacing: -0.003em; }
+::selection { background: #e0e3ff; }
+
+/* ---------- top bar: mark · Aletheia / Repo sha · tabs (pills) · run twice · tokens · Proof Trail · ? */
+header.top { height: 52px; padding: 0 28px; gap: 24px; background: #fff; color: var(--ink-1); border-bottom: 1px solid var(--rule-2); }
+header.top :focus-visible { outline-color: var(--focus); }
+header.top .top-id { flex: none; align-items: center; gap: 9px; overflow: visible; }
+header.top svg.mark { width: 15px; height: 15px; color: var(--ink-1); }
+header.top .brand { font-size: 14px; font-weight: 650; color: var(--ink-1); margin: 0; }
+header.top h1#repo { font-size: 14px; line-height: 20px; font-weight: 500; color: var(--ink-2); letter-spacing: 0; }
+header.top h1#repo::before { content: "/"; color: #c4c4cc; margin-right: 9px; }
+header.top .sha { font: 12px var(--font-mono); color: var(--ink-3); }
+header.top .top-facts { display: none; }
+
+header.top .tabs { height: 52px; padding: 0; gap: 2px; align-items: center; background: none; border: 0; flex: 0 1 auto; }
+header.top .tabs [role="tab"] { height: 30px; padding: 0 11px; border-radius: 6px; color: var(--ink-2); font-size: 13px; font-weight: 500; gap: 4px; }
+header.top .tabs [role="tab"]::after { display: none; }
+header.top .tabs [role="tab"]:hover { color: var(--ink-1); background: #fafafa; }
+header.top .tabs [role="tab"][aria-selected="true"] { color: var(--ink-1); background: #f4f4f5; }
+header.top .tabs .tab-n { color: var(--ink-3); font-size: 12px; font-weight: 400; margin-left: 2px; }
+header.top .tabs-note { display: none; }
+
+header.top .top-badges { margin-left: auto; gap: 18px; font-size: 12px; color: var(--ink-2); }
+header.top .robust, header.top .tokens { height: auto; padding: 0; border: 0; border-radius: 0; background: none; color: var(--ink-2);
+  font-size: 12px; font-weight: 400; gap: 5px; }
+header.top .robust::before { display: none; }
+header.top .robust svg { color: #16a34a; flex: none; }
+header.top .robust.bad { color: var(--break); }
+header.top .tokens b { color: var(--ink-1); font-weight: 550; }
+header.top .proof-link { display: inline-flex; align-items: center; gap: 5px; height: 28px; padding: 0 11px; border: 1px solid var(--rule-1); border-radius: 6px;
+  background: #fff; color: var(--ink-1); font-size: 12px; font-weight: 500; white-space: nowrap; flex: none; }
+header.top .proof-link:hover, header.top .icon-btn.on-chrome:hover { background: #fafafa; }
+header.top .icon-btn.on-chrome { width: 28px; height: 28px; border: 1px solid var(--rule-1); border-radius: 6px; background: #fff; color: var(--ink-2); font-weight: 500; }
+
+/* ---------- overview: verdict; Fix first left, map right; fact line at the bottom */
+.overview { grid-template-columns: minmax(420px, 540px) minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; column-gap: 48px; padding: 0 28px; background: #fff; }
+.ov-verdict { grid-column: 1 / -1; grid-row: 1; padding: 18px 0 0; background: none; border: 0; font-size: 26px; line-height: 30px; font-weight: 600; letter-spacing: -0.022em; color: var(--ink-1); }
+.ov-verdict .v-file, .ov-verdict b { background: none; padding: 0; border-radius: 0; color: var(--fix); font: 500 23px/30px var(--font-mono); letter-spacing: -0.01em; }
+.ov-verdict .v-said { color: var(--ink-3); font-weight: 500; }
+
+.ov-right { grid-column: 1; grid-row: 2; background: none; padding-top: 12px; }
+.ov-map { grid-column: 2; grid-row: 2; background: #fff; border: 0; padding-top: 12px; }
+.overview .hero { display: block; order: 1; margin-top: 18px; padding: 0; background: none; border: 0; }
+.overview .hero .hero-facts { display: none; }
+.overview.d4-tr .hero { display: none; }
+.overview .ov-fix { order: -1; border: 0; padding: 0; background: none; }
+
+/* Fix first: 01-05 indigo mono, file bold, why grey, effort right */
+.fix-h { justify-content: space-between; padding-bottom: 8px; border-bottom: 1px solid var(--rule-2); }
+.fix-h h2 { font-size: 12px; line-height: 16px; font-weight: 500; color: var(--ink-3); }
+.fix-sub { display: none; }
+.fix-h .link { color: var(--ink-2); font-size: 12px; }
+.fix-h .link:hover { color: var(--ink-1); text-decoration: none; }
+.fix { margin: 0; }
+.fix > li { border-bottom: 1px solid var(--rule-2); }
+.fix > li + li { border-top: 0; }
+.fx-go { grid-template-columns: 30px minmax(0, 1fr) auto; column-gap: 12px; align-items: baseline; padding: 13px 0 12px; border-radius: 0; color: var(--ink-1); }
+.fx-go:hover, .fix > li.hov .fx-go { background: linear-gradient(90deg, #fafafa, #fff); }
+.fix > li[aria-current="true"] .fx-go, .fx-go[aria-pressed="true"] { background: linear-gradient(90deg, var(--fix-wash), #fff); }
+.fx-l1, .fx-l2 { display: contents; }
+.fx-n { grid-column: 1; grid-row: 1 / span 2; width: auto; height: auto; margin: 0; border-radius: 0; background: none; font: 600 13px/22px var(--font-mono); color: var(--fix); text-align: left; }
+.fix > li:nth-child(-n+9) .fx-n::before { content: "0"; }
+.fx-file { grid-column: 2; grid-row: 1; font-size: 15px; line-height: 22px; font-weight: 550; letter-spacing: -0.01em; }
+.fx-eff { grid-column: 3; grid-row: 1 / span 2; align-self: center; margin: 0; font: 12px/16px var(--font-mono); color: var(--ink-3); }
+.fx-why { grid-column: 2; grid-row: 2; font-size: 13px; line-height: 18px; color: var(--ink-3); }
+.fx-w { display: none; }
+.fix > li:not(:has(button)) { padding: 13px 0 12px; }
+
+/* map header + quiet legend */
+.ov-map .map-h { min-height: 0; padding: 0 0 6px; border-bottom: 1px solid var(--rule-2); font-size: 12px; color: var(--ink-3); }
+.ov-map .crumbs, .ov-map .crumbs .cur, .ov-map .crumbs .link { font-size: 12px; font-weight: 500; color: var(--ink-3); }
+.ov-map .crumbs .link:hover { color: var(--ink-1); }
+.ov-map .mbtn { height: 24px; min-width: 26px; padding: 0 7px; border: 0; border-radius: 5px; background: none; color: var(--ink-2); font-size: 12px; font-weight: 500; }
+.ov-map .mbtn:hover { background: #f4f4f5; }
+.ov-map .mfoot { min-height: 0; padding: 2px 0 2px; border: 0; background: none; }
+.ov-map .mfoot .legend, .ov-map > .legend { font-size: 12px; color: var(--ink-3); gap: 4px 14px; padding: 0; }
+.ov-map .mfoot .lg-btn { border-color: var(--rule-1); padding: 0 8px; font-size: 12px; color: var(--ink-2); }
+.lg-fix { border: 0; border-radius: 50%; background: var(--fix); }
+.lg-hub { border-width: 2px; background: #b4b8c1; }
+
+/* .d4-tr is set by shell.js while #insp holds evidence, code, file rows or line changes.
+   trace state (evidence, code or file rows in #insp): map + compact Fix first left, the inspector right */
+.overview.d4-tr {
+  grid-template-columns: minmax(380px, 34vw) minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; column-gap: 32px; }
+.overview.d4-tr :is(.ov-right, .ov-stage) { display: contents; }
+.overview.d4-tr .ov-map { grid-column: 1; grid-row: 2; padding-top: 16px; }
+.overview.d4-tr .ov-fix { grid-column: 1; grid-row: 3; padding: 8px 0 10px; }
+.overview.d4-tr .insp { grid-column: 2; grid-row: 2 / span 2; padding: 16px 0 10px; min-height: 0; }
+.overview.d4-tr .factline { display: none; }
+.overview.d4-tr .fx-go { padding: 4px 0; }
+.overview.d4-tr .fx-why,
+.overview.d4-tr .fx-eff { display: none; }
+.overview.d4-tr .fx-file { font-size: 13.5px; line-height: 18px; font-weight: 500; color: var(--ink-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.overview.d4-tr .fx-n { font-size: 12px; line-height: 18px; color: var(--ink-3); }
+.overview .fix > li[aria-current="true"] .fx-n, .overview .fix > li[aria-current="true"] .fx-file { color: var(--fix); font-weight: 600; }
+/* L2/L3 station lists (no evidence yet) sit under Fix first in the left column */
+.ov-right .insp { padding: 12px 0 0; }
+
+/* fact line */
+.factline { grid-column: 1 / -1; grid-row: 3; height: 40px; display: flex; align-items: center; gap: 18px; border-top: 1px solid var(--rule-2);
+  font-size: 13px; color: var(--ink-2); white-space: nowrap; overflow: hidden; min-width: 0; }
+.factline .fl { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.factline .fl + .fl::before { content: ""; display: inline-block; width: 3px; height: 3px; border-radius: 2px; background: #c4c4cc; vertical-align: middle; margin: 0 18px 0 0; position: relative; top: -1px; }
+.factline b { font-weight: 550; color: var(--ink-1); }
+.factline .fl-how { margin-left: auto; flex: none; display: inline-flex; align-items: center; gap: 5px; background: none; border: 0; padding: 0; color: var(--ink-1); font-size: 13px; font-weight: 500; }
+.factline .fl-how:hover { color: var(--fix); }
+.factline:empty { display: none; }
+
+@media (max-width: 1100px) {
+  header.top { height: auto; flex-wrap: wrap; padding: 8px 16px; gap: 8px 16px; }
+  .overview { grid-template-columns: minmax(0, 1fr); padding: 0 16px; }
+  .ov-right, .ov-map { grid-column: 1; grid-row: auto; }
+  .factline { grid-row: auto; flex-wrap: wrap; height: auto; padding: 8px 0; white-space: normal; }
+}
+
+/* L2 lists beside the map: a directory's third column names a module, so it gets room; headers stay on one line */
+.mside .mlist-h span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mside .mlist-h.dir, .mside .mlist.dir button { grid-template-columns: minmax(0, 1fr) 52px minmax(96px, 34%); }
+
+/* ---------- motion: feedback 120 ms, state 200–320 ms, exponential ease-out; nothing moves on load but the map's own draw-in */
+.fx-go, .fix-h .link, .ov-map .mbtn, .factline .fl-how { transition: background-color 140ms ease-out, color 140ms ease-out; }
+.fx-n, .fx-file { transition: color 160ms ease-out; }
+.fx-go:active { background: #f4f4f5; }
+/* the L2 / L3 lists beside the map arrive with the district (the map dives into its station meanwhile) */
+@keyframes ov-in { from { opacity: .25; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+.ov-right .insp > .mside { animation: ov-in 300ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+.ov-map .crumbs > * { animation: ov-in 220ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+@media (prefers-reduced-motion: reduce) {
+  .ov-right .insp > .mside, .ov-map .crumbs > * { animation: none; }
+}
+
+/* legend: the rule-break sample is a dashed line on the text's middle, not an underline at its foot */
+.ov-map .lg-rb { vertical-align: middle; margin-top: -2px; border-top-width: 2px; }
+/* colour key in the map's header row: one swatch per import group, named by its largest module */
+.ov-map .mgrp { display: flex; gap: 12px; margin-left: auto; margin-right: 12px; min-width: 0; overflow: hidden; white-space: nowrap; font-size: 12px; color: var(--ink-2); animation: ov-in 260ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+.ov-map .mgrp[hidden], .overview.d4-tr .ov-map .mgrp { display: none; }
+.ov-map .lg-grp { display: inline-flex; align-items: center; gap: 5px; }
+.ov-map .lg-sw { display: inline-block; width: 9px; height: 9px; border-radius: 50%; flex: none; }
+.ov-map .map-h .crumbs { flex: none; white-space: nowrap; }
+/* replay caption in the map header, right after "All modules": one line, the colour key steps aside while it narrates */
+.ov-map .map-h .replay-cap { flex: none; white-space: nowrap; margin-left: 12px; font-size: 12px; font-weight: 500; color: var(--ink-1, #18181b); font-variant-numeric: tabular-nums; }
+.ov-map .map-h .replay-cap[hidden] { display: none; }
+.ov-map .map-h .replay-cap:not([hidden]) ~ .mgrp { visibility: hidden; }
+/* line-changes chart: exact lines of code at start, March 2025 and today, on a white halo so the curve never cuts them */
+.lc-svg .lc-locv { font-size: 12px; font-weight: 600; fill: var(--ink-1, #18181b); paint-order: stroke; stroke: #fff; stroke-width: 3px; stroke-linejoin: round; }
+.lc-tip .lc-tl { color: var(--ink-1, #18181b); font-weight: 600; }

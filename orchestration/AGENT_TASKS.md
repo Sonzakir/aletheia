@@ -1,0 +1,25 @@
+# Agent tasks (claim before you start; one row per task; update status in place — only the orchestrator edits this file)
+| ID | Task | Agent / session | Branch / worktree | Status | Output |
+|---|---|---|---|---|---|
+| T0 | DEC-005 restructure | session Repository modularization | soner/restructure-v2 | DONE 11:58: stable/main 837ddc2, 161 passed, pushed to origin by hackatum-80 12:05 | stable/main 837ddc2 |
+| T1 | AI-risk panel (bonus 3) | session Feature Implementation Orchestrator | soner/feat-ai-risk | DONE 12b9c3d (v2), MERGED into soner/integration 82d8afa (235 passed, Artemis + Keycloak hash-neutral) | report orchestration/reports/ai-risk.md on branch |
+| T2 | Winning-feature spec "Said vs. Did" | session Hackathon feature discovery | vault note | spec done, awaiting Soner's approval; do not start | 06-Agents/runs/winning-feature-2026-11-28-Soner.md |
+| T3 | Port feat-szz-jit + feat-external-tools to v2 | CLI session hackatum-80 | soner/feat-szz-jit, soner/feat-external-tools | szz-jit DONE e4c4298, merged into soner/integration 4aeeec4 (189 passed); external-tools pending | ported branches |
+| A1 | Adversarial judge panel (6 personas) on results/ | Claude subagent | read-only | DONE | reports/assess-judge-panel.md |
+| A2 | Rival-team critique + one winning feature | Codex exec (read-only) | read-only | DONE | reports/codex-competitor.md |
+| A3 | n8n speed + weak top-5 + Keycloak citations probe | Claude subagent | /tmp/probe-n8n | DONE | reports/probe-n8n.md |
+| T4 | Demo hero strip (funnel + receipt + March-2025 slider) | other session (Soner-driven) | soner/feat-demo-hero | DONE d17fe75 (v2, 171 passed, Artemis hash 68b485b14867d76a, browser-checked by its session); MERGED into soner/integration d764e9d (171 passed); my own review + Keycloak/n8n render still to do | vault demo-hero-spec-2026-11-28-Soner |
+| A4 | Blind Future Trial probe | Claude subagent | /tmp/blind | DONE: NO-GO | reports/blind-trial-probe.md |
+| W1 | exact-evidence | Codex exec (workspace-write) | soner/feat-exact-evidence @ HackaTUM-wt/exact-evidence | STOPPED 11:52 (Codex usage limit); partial work committed as WIP | resume: finish + review |
+| W2 | verdict-decide | Codex exec (workspace-write) | soner/feat-verdict-decide @ HackaTUM-wt/verdict-decide | STOPPED 11:52 (Codex limit); WIP committed (verdict.py, decision_questions.py + tests) | resume |
+| W3 | one-story | Codex exec (workspace-write) | soner/feat-one-story @ HackaTUM-wt/one-story | STOPPED 11:52 (Codex limit); WIP committed (9 files) | resume |
+| I0 | integration branch | orchestrator | soner/integration @ HackaTUM-wt/integration (from 837ddc2) | created 12:00 | |
+| W4 | Said vs. Did backend (spec P0 1-4 + judge.json/md) | Codex exec (workspace-write) | soner/feat-said-vs-did @ HackaTUM-wt/said-vs-did | STOPPED 11:52 (Codex limit); WIP committed (provenance, patterns, intent_claims started) | resume |
+| W5 | Said vs. Did UI (section, cards, DSM popover) | next, after W4 | same branch | pending | |
+| W4b | Said vs. Did backend + UI | Claude subagent | soner/feat-said-vs-did | DONE 5e01422 (308 passed; §13 9/10 pass, P2 kappa excluded; #13739 CONTRADICTED, #12784 HOLDS; provenance 99.5%, 848/848 self-check, 20/20 hand check; +16 s Artemis); Samet files untouched; reviewed MERGEABLE AFTER FIXES (2 red: GraphQL failures frozen as null, RELOCATED over-counted 476/653); fixer running | docs/reports/said-vs-did.md |
+| W6 | AI Twin Test block inside AI-risk panel (spec 2, approved by Soner) | Claude subagent | soner/feat-ai-twin @ HackaTUM-wt/ai-twin (from feat-ai-risk 12b9c3d) | DONE 85c2ac6 (219 passed; prereg checksums OK; Artemis OOS = insufficient data, 24 pairs; n8n 1,381 pairs rework -2.3 [-7.1,+1.9]); Samet files untouched; reviewed MERGEABLE AFTER FIXES (2 red: classifier + area drift from frozen pre-reg; origin.py findings discarded = Ziya code from stable/main merge); fixer running | docs/reports/ai-twin.md |
+| W1b | exact-evidence continuation (SUPERSEDED by Samet's version on stable/main + W7) | Codex exec | soner/feat-exact-evidence | DONE cf7aeb0 (167 passed; Artemis top-20 line-1 cites 109/145 -> 0/209, 6,106/6,106 verified; hash changes by design) -> reviewed: MERGEABLE AFTER FIXES (2 red, 11-13 yellow); fixer subagent running | reports/codex-exact-evidence-2.md |
+| W2b | verdict-decide | Codex + Claude fixer | soner/feat-verdict-decide | MERGED into stable/main c536ed1 (pushed, cleanup notified); was DONE 2e05bbe (171 passed; ranking hash unchanged on 3 repos) -> reviewed: MERGEABLE AFTER FIXES (2 red, 11-13 yellow); fixer subagent running | reports/codex-verdict-decide-2.md |
+| W3b | one-story continuation | Codex exec | soner/feat-one-story | ABANDONED (Codex 502; touched Samet UI) -> W3c | reports/codex-one-story-2.md |
+| W7 | evidence-plus | Claude subagent | soner/feat-evidence-plus | MERGED into stable/main 92b5bb9 (pushed); cleanup session notified; exact-evidence superseded | docs/reports/evidence-plus.md |
+| W3c | polish (one-story re-scoped: Judge tab only, no Samet UI) | Claude subagent | soner/feat-polish @ HackaTUM-wt/polish (from stable/main c536ed1) | running | docs/reports/polish.md |

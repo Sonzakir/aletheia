@@ -1,0 +1,2551 @@
+{
+ "prs": {
+  "37815": {
+   "body_chars": 61,
+   "closing_issues": [
+    {
+     "number": 37814,
+     "title": "Add basic TestApp to the new testsuite"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "Closes #37814\n\nSigned-off-by: stianst <stianst@gmail.com>",
+   "kept": "whole body",
+   "merged": "2025-03-04",
+   "number": 37815,
+   "title": "Add basic TestApp to the new testsuite"
+  },
+  "37926": {
+   "body_chars": 740,
+   "closing_issues": [
+    {
+     "number": 37991,
+     "title": "Optimize import / export processing to use a single transaction"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "closes: #37991\n\n~~adds a batching mode for JPA operations that will remove flush / detach from the critical path of import. A very small sample of the potential improvement is covered in https://github.com/keycloak/keycloak/pull/37926#issuecomment-2708910743~~ - removed the logic that conditionally exlucded flush / detach.\n\nThese changes also address:\n- export preformance with a large number of users per file https://github.com/keycloak/keycloak/pull/37926#issuecomment-2711317357\n- Import / export can now be run against a running server without any worry of consistency issues.",
+   "kept": "whole body",
+   "merged": "2025-04-29",
+   "number": 37926,
+   "title": "addresses slow import/export performance by limiting persistence context size"
+  },
+  "38446": {
+   "body_chars": 103,
+   "closing_issues": [
+    {
+     "number": 38445,
+     "title": "Not possible to delegate creating or deleting RecoveryKeys credential to userStorage"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "Create recovery keys in user storage or local. Closes https://github.com/keycloak/keycloak/issues/38445",
+   "kept": "whole body",
+   "merged": "2025-04-03",
+   "number": 38446,
+   "title": "Create recovery keys in user storage or local"
+  },
+  "38514": {
+   "body_chars": 472,
+   "closing_issues": [
+    {
+     "number": 38581,
+     "title": "Consolidate profile logic"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "This is a follow up to #38236 - after trying to add a test via PicocliTest for the hostname-strict-https check, it was clear that our current way of emitting the warning handling profiled properties wasn't consistent.\n\nalso aggregated the various places that were setting the profile to a single place\n\ncloses: #38581",
+   "kept": "whole body",
+   "merged": "2025-07-02",
+   "number": 38514,
+   "title": "consolidating profile logic and moving reaug related logic"
+  },
+  "38570": {
+   "body_chars": 932,
+   "closing_issues": [
+    {
+     "number": 38496,
+     "title": "Create CacheRemoteConfigProvider"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "Closes #38496\n\nThis pull request introduces a new provider to create the Hot Rod client configuration. Users may extend the default implementation to fine-tune the setup. I have the method `org.keycloak.spi.infinispan.impl.remote.DefaultCacheRemoteConfigProviderFactory#createConfigurationBuilder()` protected for this purpose.\n\nI also considered creating a provider to instantiate the `RemoteCacheManager`, but I think it would be more complicated for users to extend it, mainly because of the indexes and schemas uploaded to the Infinispan cluster. To be safer, the method `org.keycloak.connections.infinispan.DefaultInfinispanConnectionProviderFactory#createRemoteCacheManager` is protected.\n\nTo be fair, I don't think users will ever need to extend any of these providers.",
+   "kept": "whole body",
+   "merged": "2025-04-16",
+   "number": 38570,
+   "title": "Create CacheRemoteConfigProvider"
+  },
+  "38952": {
+   "body_chars": 1959,
+   "closing_issues": [
+    {
+     "number": 35446,
+     "title": "Ensure Client Initiated Account Linking behaves like other Application Initiated Actions"
+    },
+    {
+     "number": 37269,
+     "title": "External IDP error during Step-Up Authentication does no longer route back to browser flow"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "\u2026linking to IDP\n\ncloses #37269\ncloses #35446\n\n- The PR introduces AIA `IdpLinkAction` for linking user to the identity provider. This allows that IDP linking can be triggered from the client similarly like the other AIA and there is no need to have custom protocol just for the client-initiated account linking.\n\n- The custom protocol for client-initiated account linking is deprecated now and might be removed in the Keycloak 27. I will create follow-up issue for this. This means one less protocol to maintain and handle possible issues.\n\n- In relation to that, the PR also fixes the bug #37269. After authentication with the IDP, there is the code in the `IdentityBrokerService`, which tries to detect if the IDP authentication was triggered from the authentication or from the already authenticated application, which wanted the user to link his account. The problem is, that this detection was broken and in fact worked only for account console, but not for any other application. This was fixed by #35728, however it introduced other problem #37269 as when userSession already existed (for example during re-authentication or other scenarios), it detected that it is \"account linking\" when it should be \"authentication\" . The detection is now based on the existence of authentication session note `LINKING_IDENTITY_PROVIDER` to be in the correct format (Note is used by both the AIA and the legacy mechanism. I've added the test for the legacy mechanism as it seems we did not had any automated test for testing it besides UI tests of account console).\n\n- Account console also updated to use the new AIA based mechanism. The account REST endpoint `LinkedAccountsResource.buildLinkedAccountURI` is deprecated now and not used anymore by account UI.\n\nNOTE: The failure in the documentation CI in `external links` test is not regression of this PR and it is going to be fixed by the other PR https://github.com/keycloak/keycloak/pull/38094 .",
+   "kept": "whole body",
+   "merged": "2025-04-17",
+   "number": 38952,
+   "title": "Introducing IdpLinkAction as AIA to replace client-initiated account \u2026"
+  },
+  "39377": {
+   "body_chars": 517,
+   "closing_issues": [
+    {
+     "number": 33978,
+     "title": "Migration progress missing"
+    },
+    {
+     "number": 38649,
+     "title": "Improve migration performance"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "also adding an info log for each realm migrated\n\ncloses: #33978\ncloses: #38649\n\ncc @ahus1 @pedroigor @vmuzikar - where would be a good place to add a performance test for a change like this? And how far back in the migrations would you take the change?\n\nI wasn't sure about if we could generally force the query mode to commit - but that could help even more.",
+   "kept": "whole body",
+   "merged": "2025-06-30",
+   "number": 39377,
+   "title": "fix: adding logic to isolate realm migration processing"
+  },
+  "39659": {
+   "body_chars": 826,
+   "closing_issues": [
+    {
+     "number": 39658,
+     "title": "OpenTelemetry Tracing: Visualize JGroups communication"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "Closes #39658\n\nIn this iteration, only JGroups communication initiated by Infinispan is shown. If necessary/helpful, other messages can be traced a well, but this will show IMHO a lot of clutter in the logs.\n\nExample for a cross-node communication, logging both the outgoing activity, the receiving on the other node, and the way in reverse. Blue is the originating node, yellow the other node.\n\nNote that with ISPN tracing enabled, we now see all write commands (like the remove), but not the read commands. For the read commands, the first visible bit is the \"sendMessage\".\n\n![image](https://github.com/user-attachments/assets/0efc9141-af40-4106-9b78-b7c1d3e9767e)",
+   "kept": "whole body",
+   "merged": "2025-07-22",
+   "number": 39659,
+   "title": "OpenTelemetry Tracing: Visualize JGroups communication"
+  },
+  "39751": {
+   "body_chars": 189,
+   "closing_issues": [
+    {
+     "number": 38882,
+     "title": "Upgrade command rolling updates for patch releases / step 1: experimental"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "\u2026es for patch releases\n\nCloses #38882",
+   "kept": "whole body",
+   "merged": "2025-05-27",
+   "number": 39751,
+   "title": "Add experimental feature rolling-updates:v2 that allows rolling updat\u2026"
+  },
+  "39768": {
+   "body_chars": 2921,
+   "closing_issues": [
+    {
+     "number": 39282,
+     "title": "[OID4VCI] Deprecate support for retrieving credential by `format` or `claims` at the Credential Endpoint"
+    },
+    {
+     "number": 39289,
+     "title": "[OID4VCI] Update the claims structure in credential issuer metadata across credential format profiles"
+    },
+    {
+     "number": 39309,
+     "title": "[OID4VCI] use credential_configuration_id on credential-request if scope was used"
+    },
+    {
+     "number": 39528,
+     "title": "[OID4VCI] Move vc-attributes from realm to ClientScopes"
+    },
+    {
+     "number": 39529,
+     "title": "[OID4VCI] Adjust ClientScope validation to ClientScope attributes"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "fixes https://github.com/keycloak/keycloak/issues/39528\nfixes https://github.com/keycloak/keycloak/issues/39309\nfixes https://github.com/keycloak/keycloak/issues/39282\nrelatesTo https://github.com/keycloak/keycloak/issues/39286 (removed batch-credential endpoint from metadata endpoint)\nfixes https://github.com/keycloak/keycloak/issues/39289\nrelatesTo https://github.com/keycloak/keycloak/issues/39290 (I don't hink I tackled all issues but at least some of them)\nfixes https://github.com/keycloak/keycloak/issues/39529\nfixes https://github.com/keycloak/keycloak/issues/39530\n\nThis commit depends and is blocked by pull-request: https://github.com/keycloak/keycloak/pull/39556\n\nThis is a large refactoring commit, doing the following changes. I am actually not absolutely sure if this list is complete but I did my best to keep it updated:\n\n- Moved configuration properties from clients and realm to clientScopes\n- Renamed some attributes\n- Refactored OID4VCIWellKnownEndpoint\n- Refactored some unit tests\n- accept protocol 'oid4vc' for clientScopes on openid-connect clients\n- removed \"ignoreScopeCheck\" member from CredentialHandler\n- Read object SupportedCredentialConfiguration by parsing the appropriate ClientScope\n- Removed CredentialSubject from CredentialDefinition (it is not part of draft 15)\n- Removed cryptographic_suites_supported for it was renamed in draft 13 to credential_signing_alg_values_supported\n\u00a0 which is already present\n- Removed format from CredentialRequest since it is not part of draft 15 anymore\n- Introduced a ClientScopeModel extension that is used as a delegate and adds additional methods for OpenId4VC credentials\n- Removed method from OID4VCMappers \"isScopeSupported\". This method makes no longer sense because the mappers are directly bound to a scope which is the credential reprsentation itself.\n- display configuration of attributes was moved to the protocol-mappers\n- Introduced a new delegate CredentialScopeModel which acts as delegate for ClientScopeModel with additional OID4VC functionality\n\u00a0 - Same for ProtocolMappers. Created a delegate with name \"Oid4vcProtocolMapperModel\"\n- Extended ProofValidator by a getType-method in order to read the supported types from the implemented providers.\n- removed proofType cwt (it is no longer part of the spec in draft 15)\n- Extended Claim-object for metadata endpoint by new path-element.\n- Sharing the same config-claim-key for all OID4VCI mappers. All configurations do now use the same config-key for naming the claim-name that will be mapped into the credential.\n- removed the default-subjectProperty from the OID4VCIssuedAtTimeClaimMapper because it was problematic to find the correct attribute-name for the metadata in this case.\n- Adjusted the metadata endpoint claims structure to draft 15\n- metadata is now read dynamically from the clientScope configuration and its protocol-mappers.",
+   "kept": "whole body",
+   "merged": "2025-07-10",
+   "number": 39768,
+   "title": "[OID4VCI] Move realm attributes to clientScope and protocol-mappers"
+  },
+  "41615": {
+   "body_chars": 1218,
+   "closing_issues": [
+    {
+     "number": 41613,
+     "title": "Ability to display 'authenticator provider' of the WebAuthn credential"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "closes #41613\n\nPR allows to display in the admin console the additional metadata, which are not stored together with credential in the DB, but are retrieved from the other metadata. It is used only for WebAuthn to display `authenticator provider` of the WebAuthn credential, which is likely much more useful than `AAGuid` . See screenshot:\n\n<img width=\"1117\" height=\"633\" alt=\"Screenshot from 2025-08-01 16-06-20\" src=\"https://github.com/user-attachments/assets/ba8b67a3-ed4f-4fd2-8960-6e9c28bdf748\" />\n\nWe can eventually also display in the account console too (Related issue is #10063 ).\n\nThe mapping between AAGuid-to-provider-name is currently hardcoded in the file `keycloak-webauthn-metadata.json` inside module `services` . I retrieved the data from the webauthn.io codebase: https://github.com/duo-labs/webauthn.io/blob/master/_app/homepage/services/metadata.py .\n\nThe alternative approach might be to download this \"online\" from this file https://github.com/passkeydeveloper/passkey-authenticator-aaguids/blob/main/aaguid.json . That file is likely maintained regularly, but it does not have some AAGuids provided in the webauthn.io . Also some Keycloak deployments may not have internet access.",
+   "kept": "whole body",
+   "merged": "2025-08-20",
+   "number": 41615,
+   "title": "Ability to display 'authenticator provider' of the WebAuthn credential"
+  },
+  "42314": {
+   "body_chars": 58,
+   "closing_issues": [
+    {
+     "number": 42313,
+     "title": "Experimental SPIFFE identity provider"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "Closes #42313\n\nSigned-off-by: stianst <stianst@gmail.com>",
+   "kept": "whole body",
+   "merged": "2025-09-04",
+   "number": 42314,
+   "title": "Experimental SPIFFE identity provider"
+  },
+  "42472": {
+   "body_chars": 1537,
+   "closing_issues": [
+    {
+     "number": 42463,
+     "title": "Refactor JWTValidator to allow use both for self-signed and federated client assertions"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "A few things to note here:\n\n* Updated QuarkusHttpRequest to parse decoded form parameters once, as it's wasteful to do this many times for the same request\n* Added getState to ClientAuthenticationFlowContext to not parse the client assertion parameters multiple times; at a minimum these are currently parsed by each authenticator\n* ClientAssertionIdentityProvider just uses the ClientAuthenticationFlowContext directly now instead of doing its own wrapper\n* `exp` claim is now required. Don't think this needs separate docs/migration as it is required by the specs\n\nOne thing I don't like in general around client authenticators is the mix of places that create error responses and other places that throws exceptions. I didn't want to try to fix that here, but would be good to decide on one approach throughout (maybe exceptions is best, but add a ClientAuthenticationException instead of throwing random exceptions). This exception could also set the status code, error details, etc. more explicitly than how the processor handles this stuff currently, as that just picks up the error message as the details, which could leak error messages it shouldn't leak. It's also a bit random when we log stuff and when we don't, some times we log a server warning (or error can't remember) when it's really just a bad request.\n\nAnother thing I'm wondering if an authenticator should be able to return 3 states; success, failure, or skip. The last one being a more implicit way to say I'm not going to handle this ;)\n\nCloses #42463",
+   "kept": "whole body",
+   "merged": "2025-09-10",
+   "number": 42472,
+   "title": "Refactor JWTValidator to allow use both for self-signed and federated client assertions"
+  },
+  "42610": {
+   "body_chars": 92,
+   "closing_issues": [
+    {
+     "number": 42551,
+     "title": "Optimize lookup by client attributes"
+    },
+    {
+     "number": 42608,
+     "title": "Add federated subject configuration option to federated-jwt authenticator"
+    },
+    {
+     "number": 42609,
+     "title": "Optimize lookup identity provider by issuer"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "Closes #42608\nCloses #42609\nCloses #42551\n\nSigned-off-by: stianst <stianst@gmail.com>",
+   "kept": "whole body",
+   "merged": "2025-09-17",
+   "number": 42610,
+   "title": "Add federated subject configuration option to federated-jwt authenticator"
+  },
+  "42616": {
+   "body_chars": 831,
+   "closing_issues": [
+    {
+     "number": 34486,
+     "title": "Ability to run Keycloak test server with HTTPS"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "Closes #34486\n\nAllows running the Keycloak test server with HTTPS by calling `tlsEnabled(true)` on `KeycloakServerConfigBuilder`.\n\nDoing so will create an instance of `CertificatesSupplier` and `ManagedCertificates`. The latter class is responsible for creating a self-signed certificate for the testing server and storing it in a server keystore and clients' truststore.\n\nThe keystore and truststore with their contents are generated and stored in a temp directory (`System.getProperty(\"java.io.tmpdir\")`). If there are these two keystores on this path, they are loaded into memory instead of creating new ones. If either one is missing, both are created again and stored in the temp dir.\n\nThis truststore is used in clients (`HttpClient`, `OAuthClient`, `AdminClient`) to establish trust with the Keycloak testing server.",
+   "kept": "whole body",
+   "merged": "2025-10-06",
+   "number": 42616,
+   "title": "[Test Framework] Ability to run Keycloak test server with HTTPS"
+  },
+  "42624": {
+   "body_chars": 544,
+   "closing_issues": [
+    {
+     "number": 42381,
+     "title": "[RLM] - Validate actions that support aggregating actions"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "Closes #42381\n\n* We can do better and provide hooks in the SPI to check if an action provider supports aggregated actions. However, introduce that now is anticipating use cases we don't have yet, but just a single action that supports aggregating actions.\n* It should be trivial to add support for other types of aggregated actions, as we now have a single place where actions are validated.",
+   "kept": "whole body",
+   "merged": "2025-09-17",
+   "number": 42624,
+   "title": "Validate actions that support aggregating actions"
+  },
+  "42936": {
+   "body_chars": 61,
+   "closing_issues": [
+    {
+     "number": 42902,
+     "title": "Refactor SimpleHttp to make it injectable and usable outside server"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "Closes #42902\n\nSigned-off-by: stianst <stianst@gmail.com>",
+   "kept": "whole body",
+   "merged": "2025-09-29",
+   "number": 42936,
+   "title": "Refactor SimpleHttp to make it injectable and usable outside server"
+  },
+  "43107": {
+   "body_chars": 357,
+   "closing_issues": [
+    {
+     "number": 43106,
+     "title": "Expose scheduled tasks and start time"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "## Changes\n- Add `List<TimerTaskContext> getTasks()` to `TimerProvider`.\n- Extend `TimerTaskContext` with:\n  ```java\n  Runnable getRunnable();\n  long getStartDateMillis();\n  long getIntervalMillis();",
+   "kept": "sections",
+   "merged": "2025-10-07",
+   "number": 43107,
+   "title": "Expose scheduled tasks and start time"
+  },
+  "43432": {
+   "body_chars": 1475,
+   "closing_issues": [],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "Introducing both forbidden wildcards (which is already in .editorconfig for IntelliJ) and ordering imports.\n\nProposed order for imports:\n\n```\npackage org.keycloak;\n\nimport java.nio.charset.Charset;\nimport java.util.concurrent.TimeUnit;\n\nimport org.keycloak.common.util.Time;\n\nimport com.fasterxml.jackson.databind.ObjectMapper;\nimport org.jboss.logging.Logger;\n\nimport static java.nio.charset.StandardCharsets.UTF_8;\n\nimport static org.keycloak.OAuth2Constants.CODE;\n\nimport static org.jboss.logging.Logger.Level.ERROR;\n\npublic class TestImports {\n}\n```\n\nIncluded is the order for Spotless in `pom.xml` and order for IntelliJ using `.editorconfig`.\n\nPlan to roll this out:\n\n1. Lock main branch - will have reviewers lined up ready before this is done\n2. Update this PR, get it reviewed and merged (this will take 2 hours or so as GA needs to pass)\n3. Unlock main branch\n\nAll open PRs that are updating imports needs to be rebased, and imports in the PR needs to be updated.\n\nAnyone merging PRs should make sure of the above, but if something slips through we can quickly fix main by checking out main, running `mvn spotless:apply`, and sending a PR.\n\nThe ideal would be if we had merge queues enabled so we could prevent main from being broken, but although that is something we should add it will take quite some effort and I don't want to block cleaning up the code-base waiting for that.\n\nSigned-off-by: stianst <stianst@gmail.com>",
+   "kept": "whole body",
+   "merged": "2025-11-14",
+   "number": 43432,
+   "title": "Proposed import order"
+  },
+  "43535": {
+   "body_chars": 58,
+   "closing_issues": [
+    {
+     "number": 43534,
+     "title": "Extract related methods from IdentityProvider to UserIdentityProvider"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "Closes #43534\n\nSigned-off-by: stianst <stianst@gmail.com>",
+   "kept": "whole body",
+   "merged": "2025-10-21",
+   "number": 43535,
+   "title": "Extract related methods from IdentityProvider to UserIdentityProvider"
+  },
+  "43624": {
+   "body_chars": 1889,
+   "closing_issues": [
+    {
+     "number": 43444,
+     "title": "Implementation of OAuth2GrantType for authorization grant based on RFC 7523"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "Closes #43444\n\n- Created a new `OAuth2GrantTypeBase` implementation named **`JWTAuthorizationGrantProvider`**, to be used only with the grant type \"urn:ietf:params:oauth:grant-type:jwt-bearer\". This allows future support for other authorization grant types, such as SAML.\n\n-  Introduced `JWTAuthorizationGrantValidationContext`, a class that provides context and centralizes JWT assertion validation. It helps avoid code duplication by having a single place for validation logic.  Currently, it includes only basic checks. For example signature validation (idp side)  and reuse check still to be implemented.\nIt should be considered a possible refactor to reuse the logic from `JWTClientValidator` to reduce code duplication in JWT validation. Saving assertion state in this case is probably not needed.\n\n- Introduced the `JWTAuthorizationGrantProvider` interface with two methods:\n\n  -  `isIssuer()`: Used to validate the issuer based on the IDP configuration. I added this method because the issuer might be stored differently depending on the identity provider, for example, in `OIDCIdentityProvider` it\u2019s stored under config node \"issuer\".\nShould we remove this method and standardize how issuer validation is performed across all identity providers?\n  -  `validateAuthorizationGrantAssertion()`: Takes a `JWTAuthorizationGrantValidationContext` to perform all JWT assertion validations (like signature) according to the IDP specification, and returns a `BrokeredIdentityContext`. In this PR, there is no specific validation implemented for the `OIDCIdentityProvider`, only a simple implementation that returns the username.\n\n-  Added `JWTAuthorizationGrantTest`, using the new test suite, which includes some basic tests.",
+   "kept": "whole body",
+   "merged": "2025-10-22",
+   "number": 43624,
+   "title": "Experimental feature for JWT Authorization Grant"
+  },
+  "43685": {
+   "body_chars": 163,
+   "closing_issues": [
+    {
+     "number": 43567,
+     "title": "Client configuration in the admin console for configure authorization grants"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "Closes #43567",
+   "kept": "whole body",
+   "merged": "2025-10-29",
+   "number": 43685,
+   "title": "JWT Authorization grant client configuration"
+  },
+  "43798": {
+   "body_chars": 61,
+   "closing_issues": [
+    {
+     "number": 43553,
+     "title": "Filter out non-user authentication IdPs from account and login"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "Closes #43553\n\nSigned-off-by: stianst <stianst@gmail.com>",
+   "kept": "whole body",
+   "merged": "2025-10-31",
+   "number": 43798,
+   "title": "Filter out non-user authentication IdPs from account and login"
+  },
+  "43841": {
+   "body_chars": 845,
+   "closing_issues": [
+    {
+     "number": 43568,
+     "title": "Configuration for OIDC identity provider to be able to act as trust-relationship provider for Authorization grants"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "Closes #43568\n\nThe PR is only to include the settings of the authorization grant for the identity provider to be used for validations.\nFor now, I\u2019ve added a component to collect the authorization grant settings. There\u2019s a dedicated `Authorization Grant Settings` section showed only if the provider is OIDC or OAuth2 and the feature is enabled (once we have the type filter from #43568, it might be good to show these settings only if the IdP type is jwt authorization grant). I haven\u2019t added the component to the creation form. I also have not introduced validation checks to avoid conflicts with https://github.com/keycloak/keycloak/pull/43680, which already adds validation for reuse.",
+   "kept": "whole body",
+   "merged": "2025-11-04",
+   "number": 43841,
+   "title": "JWT Authorization grant idp config"
+  },
+  "43924": {
+   "body_chars": 520,
+   "closing_issues": [
+    {
+     "number": 43819,
+     "title": "partial import fails to overwrite existing groups"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "- when removal is delayed until insertion of the newly imported group this causes a duplicate key constrain violation (`Key (realm_id, parent_group, name)`)\n- fixed by flushing group removals\n\nIt seems that even when testing with `KC_TEST_DATABASE=postgres` the realm provider is not actually used by the admin tests.\nhttps://github.com/keycloak/keycloak/blob/2fc54196760ee95b6805aedf39d015213a7e5ae7/tests/base/src/test/java/org/keycloak/tests/admin/partialimport/PartialImportGroupTest.java#L45-L49\n\nfixes #43819",
+   "kept": "whole body",
+   "merged": "2025-11-25",
+   "number": 43924,
+   "title": "fix #43819 - partial import fails to overwrite existing groups"
+  },
+  "43945": {
+   "body_chars": 164,
+   "closing_issues": [
+    {
+     "number": 43940,
+     "title": "Make the cli behavior more like the other config sources"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "closes: #43940",
+   "kept": "whole body",
+   "merged": "2025-11-27",
+   "number": 43945,
+   "title": "fix: rationalizing cli using hidden options vs hard errors"
+  },
+  "43963": {
+   "body_chars": 58,
+   "closing_issues": [
+    {
+     "number": 43552,
+     "title": "Allow identity provider configuration without defaults for user authentication"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "Closes #43552\n\nSigned-off-by: stianst <stianst@gmail.com>",
+   "kept": "whole body",
+   "merged": "2025-11-05",
+   "number": 43963,
+   "title": "Allow identity provider configuration without defaults for user authentication"
+  },
+  "44014": {
+   "body_chars": 304,
+   "closing_issues": [
+    {
+     "number": 43873,
+     "title": "Ability to configure max-expiration time for assertion and expected signature algorithm"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "Closes #43873\n\nJust added the configuration of max expiration and signature algorithm in the dedicated IdP section and used the values for validation.",
+   "kept": "whole body",
+   "merged": "2025-11-10",
+   "number": 44014,
+   "title": "Additional configuration and validation for jwt assertion grant"
+  },
+  "44060": {
+   "body_chars": 574,
+   "closing_issues": [
+    {
+     "number": 44059,
+     "title": "Remove wildcard imports"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "Banning wildcard imports with Spotless;\n\nI've used OpenRewrite to remove the existing wildcard imports, but did not incorporate into the Maven POMs as this will be a one-off. Once https://github.com/keycloak/keycloak/pull/43432 is merged later this week imports can be organised by IntelliJ so won't need to manually organize imports using Spotless, Rewrite or any other tools.\n\n```\nmvn org.openrewrite.maven:rewrite-maven-plugin:run -Drewrite.activeRecipes=org.openrewrite.java.RemoveUnusedImports\n```\n\nCloses #44059\n\nSigned-off-by: stianst <stianst@gmail.com>",
+   "kept": "whole body",
+   "merged": "2025-11-10",
+   "number": 44060,
+   "title": "Remove wildcard imports"
+  },
+  "44153": {
+   "body_chars": 173,
+   "closing_issues": [
+    {
+     "number": 44152,
+     "title": "Use the unified constants class for sd-jwt/oid4vc standard data and claims"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "\u2026laims\n\ncloses #44152",
+   "kept": "whole body",
+   "merged": "2025-11-18",
+   "number": 44153,
+   "title": "Use the unified constants class for sd-jwt/oid4vc standard data and c\u2026"
+  },
+  "44176": {
+   "body_chars": 1668,
+   "closing_issues": [
+    {
+     "number": 43570,
+     "title": "Identity provider, which acts only as \"trust relationship\" provider for RFC 7523"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "Closes #43570\n\nAdded new Identity Provider \"JWT Authorization Grant Identity Provider\", to be used only for assertion validation and user link verification, not for login.\n\nSome key points about this PR:\n\n* The configuration has been refactored so it can be used by both `OIDCIdentityProvider` and `JWTAuthorizationGrantIdentityProvider`.\n* For the admin UI, there is a `JWTAuthorizationGrantAssertionSettings` containing the configuration related only to the jwt assertion shared between `JWTAuthorizationGrantIdentityProvider` and `OIDCIdentityProvider`, and a `JWTAuthorizationGrantSettings` class containing the basic config such as alias, JWKS, and issuer.\n  The switch to disable JWT Authorization Grant is available only for the `OIDCIdentityProvider`.\n* In `OIDCIdentityProvider` the method `validateAuthorizationGrantAssertion` is not reused by `JWTAuthorizationGrantIdentityProvider` because the way the public key is configured ad obtained can be different. For example `OIDCIdentityProvider` might have validation disabled or load the public key manually instead of use the JWKS URL. There is probably room for improvement here, maybe by abstracting how the key is obtained.\n* In `JWTAuthorizationGrantTest`, the `OIDCIdentityProvider` has been replaced by `JWTAuthorizationGrantIdentityProvider`, the `OIDCIdentityProvider` is now used only in two tests: `testNotAllowedIdentityProvider()` and `testSuccessGrant()`.  Is this enough, or we should run all the tests with both identity providers?",
+   "kept": "whole body",
+   "merged": "2025-11-19",
+   "number": 44176,
+   "title": "New JWT Authorization Grant Identity provider"
+  },
+  "44227": {
+   "body_chars": 2392,
+   "closing_issues": [
+    {
+     "number": 42091,
+     "title": "[OID4VCI] SD-JWT implementation ignores Keybinding JWT"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "fixes #42091\n\nRedesigns the SdJwt API to be usable like this:\n\n```java\nKeyBindingJWT keyBindingJWT = KeyBindingJWT.builder()\n                                                   /* header */\n                                                   .withKid(holderKeybindingKey.getKeyId())\n                                                   /* body */\n                                                   .withIat(iat)\n                                                   .withNbf(nbf)\n                                                   .withExp(exp)\n                                                   .withNonce(nonce)\n                                                   .withAudience(audience)\n                                                   .build();\n\n        String disclosurePayload = \"\"\"\n            {\n              \"given_name\": \"Carlos\",\n              \"family_name\": \"Norris\"\n            }\n            \"\"\";\n        ObjectNode disclosures = JsonSerialization.readValue(disclosurePayload, ObjectNode.class);\n        DisclosureSpec disclosureSpec = DisclosureSpec.builder()\n                                                      .withUndisclosedClaim(\"given_name\", \"123456789\")\n                                                      .withUndisclosedClaim(\"family_name\", \"987654321\")\n                                                      .build();\n        IssuerSignedJWT issuerSignedJWT = IssuerSignedJWT.builder()\n                                                         /* header */\n                                                         .withKid(issuerJwk.getKeyId())\n                                                         /* body */\n                                                         .withClaims(disclosures, disclosureSpec)\n                                                         .withKeyBinding(holderKeybindingKey)\n                                                         .withIat(iat)\n                                                         .withNbf(nbf)\n                                                         .withExp(exp)\n                                                         .build();\n\n        SdJwt sdJwt = SdJwt.builder()\n                           .withIssuerSignedJwt(issuerSignedJWT)\n                           .withKeybindingJwt(keyBindingJWT)\n                           .build(issuerSignerContext, holderSignerContext);\n```",
+   "kept": "whole body",
+   "merged": "2025-11-24",
+   "number": 44227,
+   "title": "[OID4VCI] Redesign SDJwt API and handle keybinding JWT"
+  },
+  "44255": {
+   "body_chars": 3973,
+   "closing_issues": [
+    {
+     "number": 44116,
+     "title": "[OID4VCI] Credential Offer must be created by Issuer not Holder"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "closes #44116\n\nThis PR introduces CredentialOfferState that is decoupled from the any login session. It is acted upon getCredentialOffer and (later) upon getCredential. To create a credential offer, one must have the credential-offer-create role i.e. this is an issuer admin task and not something anybody can do. The credential offer is potentially bound to a target clientId and/or a target userId. Other constraints could also be enforced through this mechanism.\n\nOnce, the credential-offer-uri has been created successfully and (somehow) delivered to the wallet. There is no pre-requisite of any existing login session to redeem the credential-offer.\n\nCredential Offer Validity Matrix\n| pre-auth | clientId | userId | Valid | Notes                                               |\n|----------|----------|--------|-------|-----------------------------------------------------|\n| no       | no       | no     | yes   | Generic offer; any logged-in user may redeem.       |\n| no       | no       | yes    | yes   | Offer restricted to a specific user.                |\n| no       | yes      | no     | yes   | Bound to client; user determined at login.          |\n| no       | yes      | yes    | yes   | Bound to both client and user.                      |\n|----------|----------|--------|-------|-----------------------------------------------------|\n| yes      | no       | no     | no    | Pre-auth requires a user subject; missing userId.   |\n| yes      | yes      | no     | no    | Same as above; userId required.                     |\n| yes      | no       | yes    | yes   | Pre-auth for a specific user; client unconstrained. |\n| yes      | yes      | yes    | yes   | Fully constrained: user + client.                   |\n\nIn the pre-auth offer case, the AccessTokenResponse does contain one AuthorizationDetail with both properties (i.e. credential_identifiers, credential_configuration_id). This is now natively supported in AccessTokenResponse.\n\nThe spec talks about what the wallet has to use in the CredentialRequest. It must use a  credential identifier in the pre-auth case - this is now enforced in the endpoint.\n\nUsing the credential_configuration_id in the CredentialRequest is still supported.\nUsing the credential scope as credential identifier is (imho) a hack that was used by many test cases - support for that has been removed and tests have been migrated to credential_configuration_id.\n\nThe credential endpoint now does this ...\n\n```\n        // When the CredentialRequest contains a credential identifier the caller must have gone through the\n        // CredentialOffer process or otherwise have set up a valid CredentialOfferState\n\n        if (credentialRequestVO.getCredentialIdentifier() != null) {\n            var credId = credentialRequestVO.getCredentialIdentifier();\n\n            // Retrieve the associated credential offer state\n            //\n            var offerStorage = session.getProvider(CredentialOfferStorage.class);\n            var offerState = offerStorage.findOfferStateByCredentialId(session, credId);\n            if (offerState == null) {\n                var errorMessage = \"No credential offer state for credential id: \" + credId;\n                throw new BadRequestException(getErrorResponse(UNKNOWN_CREDENTIAL_IDENTIFIER, errorMessage));\n            }\n\n            var authDetails = offerState.getAuthorizationDetails();\n            String credConfigId = (String) authDetails.getOtherClaims().get(\"credential_configuration_id\");\n\n            if (credConfigId == null) {\n                var errorMessage = \"Cannot credential configuration mapping for: \" + credId;\n                throw new BadRequestException(getErrorResponse(UNKNOWN_CREDENTIAL_CONFIGURATION, errorMessage));\n            }\n```\n\nIn short, a credential identifier can (currently) only be obtained through a pre-auth credential offer.\n\nThe tests that have a credential identifier, now also use it.",
+   "kept": "whole body",
+   "merged": "2025-11-27",
+   "number": 44255,
+   "title": "[OID4VCI] Credential Offer must be created by Issuer not Holder"
+  },
+  "44325": {
+   "body_chars": 88,
+   "closing_issues": [
+    {
+     "number": 42987,
+     "title": "Consider reuse and proof of possession with SPIFFE"
+    },
+    {
+     "number": 44063,
+     "title": "Consider not allowing Kubernetes Services Accounts with client credential grant"
+    },
+    {
+     "number": 44253,
+     "title": "How to handle multiple Kubernetes clusters in a realm"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "Closes #44253, Closes #42987, Closes #44063\n\nSigned-off-by: stianst <stianst@gmail.com>",
+   "kept": "whole body",
+   "merged": "2025-11-22",
+   "number": 44325,
+   "title": "Refactoring around federated client authenticator to better handling lookup of IdPs and clients. Also, introducing updates to documentation."
+  },
+  "44471": {
+   "body_chars": 145,
+   "closing_issues": [
+    {
+     "number": 43801,
+     "title": "[OID4VCI] Handling KeyAttestationRequired properly"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "fixes #43801\n\nDoes also allow to use custom key_attestations by removing the enum ISO18045ResistanceLevel and replace it with simple strings.",
+   "kept": "whole body",
+   "merged": "2025-12-05",
+   "number": 44471,
+   "title": "[OID4VCI] Handle key_attestation_required in metadata endpoint"
+  },
+  "44506": {
+   "body_chars": 71,
+   "closing_issues": [
+    {
+     "number": 42900,
+     "title": "Move the logic of scanning Kubernetes CA to Keycloak"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "## Summary\n\nFixes https://github.com/keycloak/keycloak/issues/42900",
+   "kept": "sections",
+   "merged": "2026-03-04",
+   "number": 44506,
+   "title": "Moved adding Kubernetes/OpenShift CAs to the server"
+  },
+  "44705": {
+   "body_chars": 163,
+   "closing_issues": [
+    {
+     "number": 35040,
+     "title": "Migrate admin package to new test framework"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "Closes #35040",
+   "kept": "whole body",
+   "merged": "2025-12-17",
+   "number": 44705,
+   "title": "Move AdminClientTest to the new testsuite"
+  },
+  "44765": {
+   "body_chars": 221,
+   "closing_issues": [
+    {
+     "number": 44621,
+     "title": "[OID4VCI] Realign naming of attribute configuring algorithms for credential signing"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "This PR renames the credential signing algorithm attribute for clarity and updates the default filter settings to match the new naming. No functional changes beyond renaming and filtering adjustments.\n\nCloses #44621",
+   "kept": "whole body",
+   "merged": "2025-12-16",
+   "number": 44765,
+   "title": "[OID4VCI] Realign naming of attribute configuring algorithms for credential"
+  },
+  "44775": {
+   "body_chars": 912,
+   "closing_issues": [
+    {
+     "number": 43972,
+     "title": "Ability to limit access-token lifespan to the JWT assertion expiration"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "Closes #43972\n\nI see as primary requirement the need to prevent issuing access tokens with an expiration longer than the expiration of the JWT assertion, more than \"auto limiting\" the duration of the access token based of the JWT assertion.\n\nIn this PR, I added a switch to the JWT auth grant settings of the IdP to block the request when the expiration of the JWT assertion is less than the access token expiration configured the client (or the realm).\n\nAn additional improvement or follow-up could be to automatically adjust the access token expiration for clients when using jwt authorization grant, by adding an option in the advanced client settings such as \u201caccess token expiration for jwt auth grant,\u201d or through an Executor with client policies.",
+   "kept": "whole body",
+   "merged": "2025-12-18",
+   "number": 44775,
+   "title": "Limit access Token expiration for jwt authorization grant"
+  },
+  "44950": {
+   "body_chars": 13,
+   "closing_issues": [
+    {
+     "number": 42223,
+     "title": "Create a LocalCacheProvider SPI"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "Closes #42223",
+   "kept": "whole body",
+   "merged": "2025-12-17",
+   "number": 44950,
+   "title": "Create a LocalCacheProvider SPI"
+  },
+  "45007": {
+   "body_chars": 164,
+   "closing_issues": [
+    {
+     "number": 42695,
+     "title": "Workflows: Add OpenAPI annotations to all API methods"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "Closes #42695",
+   "kept": "whole body",
+   "merged": "2025-12-19",
+   "number": 45007,
+   "title": "Add OpenAPI annotations to workflows resources"
+  },
+  "45190": {
+   "body_chars": 9230,
+   "closing_issues": [
+    {
+     "number": 40026,
+     "title": "Support subdomain matching for Organizations in IdP redirect logic"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "## Problem Statement\n\nCloses #40026\n\nThis addresses this [issue](https://github.com/keycloak/keycloak/issues/40026). When using the Organizations feature in Keycloak, domain-based redirection to Identity Providers (IdPs) only works with exact domain matches. This creates problems in real-world scenarios where users authenticate with email addresses containing subdomains (e.g., `user@sub.example.com`) while the organization is configured with the base domain (`example.com`).\n\n**Common use cases that were previously unsupported:**\n- Microsoft 365 tenant subdomains: `user@contoso.onmicrosoft.com` when org is configured for `onmicrosoft.com`\n- University departments: `user@cs.university.edu` when org uses `university.edu`\n- Multi-tenant SaaS environments with customer-specific subdomains\n- Corporate environments with regional or departmental subdomains\n\nThis resulted in authentication failures, NullPointerExceptions, or users being unable to access their organization.\n\n## Solution\n\nAdded a new `matchSubdomains` boolean flag to organization domains that enables hierarchical subdomain matching. When enabled for a domain like `example.com`, it will match:\n- \u2705 `example.com` (exact match still works)\n- \u2705 `sub.example.com`\n- \u2705 `deep.sub.example.com`\n- \u2705 Any level of subdomain nesting\n\nThe feature is **opt-in per domain** and **backward compatible** - all existing domains default to exact matching.\n\n## Implementation Details\n\n### Architecture\n\nThe implementation follows a simple, performant approach:\n\n```java\n// Core matching logic\nif (email.equals(domain)) return true;  // Exact match\nif (domain.matchSubdomains) {\n    return email.endsWith(\".\" + domain);  // Subdomain match\n}\nreturn false;\n```\n\n### Files Modified\n\n**1. Data Model Layer (3 files)**\n- `server-spi/src/main/java/org/keycloak/models/OrganizationDomainModel.java`\n  - Added `matchSubdomains` boolean field with default value `false`\n  - Added new constructor overload maintaining backward compatibility\n  - Added `isMatchSubdomains()` getter\n\n- `core/src/main/java/org/keycloak/representations/idm/OrganizationDomainRepresentation.java`\n  - Added `matchSubdomains` field to REST API representation\n  - Added getter/setter methods\n\n- `model/jpa/src/main/java/org/keycloak/models/jpa/entities/OrganizationDomainEntity.java`\n  - Added `MATCH_SUBDOMAINS` column mapping\n  - Added getter/setter for JPA entity\n\n**2. Database Layer (2 files)**\n- `model/jpa/src/main/resources/META-INF/jpa-changelog-27.0.0.xml` *(new)*\n  - Liquibase changeset to add `MATCH_SUBDOMAINS` column with default `false`\n\n- `model/jpa/src/main/resources/META-INF/jpa-changelog-master.xml`\n  - Included new changelog\n\n**3. Data Mapping Layer (3 files)**\n- `model/jpa/src/main/java/org/keycloak/organization/jpa/OrganizationAdapter.java`\n  - Updated `toModel()` to include `matchSubdomains` when converting entity to model\n  - Updated `setDomains()` to persist `matchSubdomains` flag\n\n- `model/jpa/src/main/java/org/keycloak/organization/jpa/JpaOrganizationProvider.java`\n  - Enhanced `getByDomainName()` with hierarchical lookup:\n    1. Try exact match first (fast path)\n    2. Parse email domain into parent domains\n    3. Check each parent domain for wildcard enabled\n  - Example: `deep.sub.example.com` checks `example.com`, `sub.example.com`\n\n- `server-spi-private/src/main/java/org/keycloak/models/utils/RepresentationToModel.java`\n  - Updated `toModel()` conversion to include `matchSubdomains` field\n\n**4. Business Logic Layer (3 files)**\n- `services/src/main/java/org/keycloak/organization/utils/Organizations.java`\n  - Added `domainMatches(String emailDomain, OrganizationDomainModel orgDomain)` helper method\n  - Centralized matching logic used throughout the codebase\n  - Updated `matchesOrganizationDomain()` to use new helper\n\n- `services/src/main/java/org/keycloak/organization/authentication/authenticators/browser/OrganizationAuthenticator.java`\n  - Updated `redirect()` method to use wildcard-aware domain matching\n  - Enables automatic IdP redirect for subdomain emails\n\n- `services/src/main/java/org/keycloak/organization/validator/OrganizationMemberValidator.java`\n  - Updated `validateEmailDomain()` to support wildcard matching\n  - Added `validateEmailDomainMatch()` helper method\n  - Ensures subdomain emails pass validation when wildcard is enabled\n\n### Database Schema\n\n```sql\nALTER TABLE ORG_DOMAIN\nADD COLUMN MATCH_SUBDOMAINS BOOLEAN DEFAULT FALSE NOT NULL;\n```\n\n### Unit Tests (1 new file)\nCreated `OrganizationDomainMatchingTest.java` with 8 comprehensive unit tests:\n- Exact domain matching (default behavior)\n- Wildcard subdomain matching\n- Case insensitivity\n- Real-world scenarios (Microsoft 365, universities)\n- Null/empty value handling\n- Edge cases (special characters, deep nesting)\n- Backward compatibility verification\n\n### Integration Tests (10 new tests)\nAdded to existing test classes:\n\n**OrganizationTest.java:**\n- `testDomainWithWildcardSubdomains()` - CRUD operations for wildcard flag\n\n**AbstractBrokerSelfRegistrationTest.java:**\n- `testRedirectToIdentityProviderWithWildcardSubdomainMatching()` - Subdomain redirect\n- `testRedirectToIdentityProviderWithDeepSubdomain()` - Multi-level subdomain redirect\n- `testNoRedirectWithoutWildcardSubdomainMatching()` - Verify disabled wildcard blocks subdomains\n- `testExactDomainStillWorksWithWildcardEnabled()` - Exact match with wildcard enabled\n- `testEmailDomainValidationWithWildcardSubdomains()` - Member creation with subdomain\n- `testEmailDomainValidationRejectsSubdomainWithoutWildcard()` - Rejection when disabled\n- `testDeepSubdomainValidationWithWildcard()` - Multi-level validation\n\nAll tests pass and follow Keycloak testing patterns.\n\n## Usage\n\n### REST API\n\n**Create organization with wildcard subdomain matching:**\n```json\nPOST /admin/realms/{realm}/organizations\n{\n  \"name\": \"Example Corp\",\n  \"domains\": [\n    {\n      \"name\": \"example.com\",\n      \"verified\": true,\n      \"matchSubdomains\": true\n    }\n  ]\n}\n```\n\n**Update existing domain:**\n```json\nPUT /admin/realms/{realm}/organizations/{id}\n{\n  \"domains\": [\n    {\n      \"name\": \"example.com\",\n      \"verified\": true,\n      \"matchSubdomains\": true\n    }\n  ]\n}\n```\n\n### Admin Console\nThe `matchSubdomains` field will be available in the organization domain configuration UI (requires separate UI changes).\n\n### Behavior\n\n**With `matchSubdomains: false` (default):**\n- User `john@example.com` \u2192 Matches \u2705\n- User `john@sub.example.com` \u2192 Does not match \u274c\n\n**With `matchSubdomains: true`:**\n- User `john@example.com` \u2192 Matches \u2705\n- User `john@sub.example.com` \u2192 Matches \u2705\n- User `john@team.dev.example.com` \u2192 Matches \u2705\n\n## Backward Compatibility\n\n\u2705 **Fully backward compatible:**\n- Existing domains automatically default to `matchSubdomains: false`\n- No behavior changes for existing deployments\n- Database migration adds column with safe default value\n- Old API calls without `matchSubdomains` field continue to work\n- Existing constructors maintained with new overloads\n\n## Migration Notes\n\n**For administrators:**\n- Existing organizations are unaffected - all domains use exact matching\n- To enable subdomain matching, update domain configuration via REST API or Admin Console\n- Consider enabling for domains like `onmicrosoft.com` or organizational base domains\n- Test thoroughly before enabling in production\n\n**For developers:**\n- New `OrganizationDomainModel` constructor available with `matchSubdomains` parameter\n- Old constructors still work (default to `false`)\n- Use `Organizations.domainMatches()` helper for custom domain matching logic\n\n## Performance Considerations\n\n- **Exact match**: Single database query (no performance impact)\n- **Wildcard match**: Additional queries only when exact match fails\n  - Parses domain into parent domains (`sub.example.com` \u2192 `example.com`)\n  - Queries each parent domain sequentially\n  - Short-circuits on first match\n- **Optimization**: Most common case (exact match) remains fast\n- **Caching**: Existing organization cache applies\n\n## Security Considerations\n\n\u2705 **Safe by default** - wildcard matching must be explicitly enabled\n\u2705 **Domain validation** - existing domain validation rules still apply\n\u2705 **No new attack vectors** - only matches legitimate DNS subdomain hierarchy\n\u2705 **Verification required** - verified domains should be verified before enabling wildcards\n\n## Related Issues\n\nResolves issues with:\n- Microsoft 365 multi-tenant scenarios\n- University/enterprise subdomain structures\n- SaaS platforms with customer-specific subdomains\n- Any environment where email addresses use subdomains of a managed domain",
+   "kept": "whole body",
+   "merged": "2026-05-05",
+   "number": 45190,
+   "title": "Add Wildcard Subdomain Matching Support for Organization Domains"
+  },
+  "45316": {
+   "body_chars": 2958,
+   "closing_issues": [
+    {
+     "number": 45047,
+     "title": "Consider having the explicit discriminator field in Client v2 representations"
+    },
+    {
+     "number": 46022,
+     "title": "Initial Client CR implementation"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "Closes #46022\n\n- Creates base controller logic that is really just performing puts or deletes.\n   - Delete handling is enforced via a finalizer\n   - These operations are in response to CR changes only - the state of the server side client is not actively monitored.\n   - It is not clear yet how the notion of ownership / control factors in here. Since we always are just performing a PUT we aren't differentiating the case of whether the client already exists - if it already exists, are we somehow asserting ownership of it?\n\n- Differences between the CRD and admin api resources are handled via subclasses that add targeted JsonIgnores and new fields. There may be a way to do this Jackson views, but none of the serialization logic is view aware.\n  - The OIDC Auth.secret field is not present in the CRD. Instead there is a \"secretRef\" field. The naming can of course change - e.g. secretSecret?\n\n- Once set, the CRD enforces that you cannot change the Keycloak instance nor the realm name in the client CRs because these should effectively trigger cleanups, which we're not guaranteed to get the event for.\n\n- Assumes that a \"keycloak cr name\"-admin Secret will contain a clientId and clientSecret. This is just a placeholder - it is likely that it will get refined, such as the operator invoking bootstrap admin to create the necessary service account.\n\n- Puts only a minimal amount of information in the status. If the returned representation (because of defaulting or normalizations) is of interest, then we'll need to add a sanitized version of that to the status.\n\n- Getting the admin client is hacked in.\n  - I'm temporarily using reflection to get at the client WebTarget, then use that along with our rest interfaces to make the remote calls.\n  - There's no optimization yet for pooling the client\n  - https trust has been added, and as discussed below - hostname verification is disabled, rather than introducing hostname overrides and additional logic.\n  - mTLS handling is TDB - we can add an new admin.tlsSecret or even http.adminTlsSecret (if we want it close to the existing http tlsSecret).\n\n- No attempt has been made to separate the client crds from the existing ones.\n\n- We are always attempting to use the service hostname and http if available. This may not always be desirable. A user has even requested targeting arbitrary Keycloak instances: https://github.com/keycloak/keycloak/issues/44613\n\n- Do we need a validation that the client-admin-api:v2 feature is enabled?\n  - How does this relate to resource ownership - if I create some client CRs, then toggle client-admin-api:v2 from enabled to disabled, does that effectively lock the state of those clients on the server-side and prevent the deletion of the CRs?\n\nLet me know your early thoughts.",
+   "kept": "whole body",
+   "merged": "2026-02-05",
+   "number": 45316,
+   "title": "Operator logic for clients in admin api v2"
+  },
+  "45978": {
+   "body_chars": 1666,
+   "closing_issues": [
+    {
+     "number": 45712,
+     "title": "SCIM support in the test framework"
+    },
+    {
+     "number": 46218,
+     "title": "Expose supported resource types from the `ResourceTypes` endpoint"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "Closes #45712\nCloses #46218\n\n* Adds a new module `scim` and sub-modules as a repository for all SCIM-related APIs, client, mode, services, and tests\n* The testsuite is based on the idea of providing a TCK for both SCIM client and server, so that we can make sure Keycloak is fully compliant with SCIM when integrating with other SCIM servers or acting as one.\n* The SCIM client is not intended to be used as a standalone client, but within the project code base or, eventually, by extensions.\n* The `model` module was created with flexibility in mind in order to make it easier to support additional resource types. There is a new SPI that provides the main hooks to automatically expose a resource type endpoint.\n* The `services` module was created based on the idea of keeping the protocol bits (server side) isolated from how we process resource types, so that it is only about processing SCIM requests and responses.\n* Initial support for `User`, `Group`, and `ServiceConfigProvider` resource types and their respective schemas\n* For the `User` resource type, the mechanism relies on the user profile metadata to map user attributes to a SCIM schema (core and enterprise schemas, basically) based on annotations, as well as to validate attribute values.\n* For the `Group` resource type, only the `displayName` is returned.\n* SCIM API protected using bearer authorization where the subject (e.g.: a service account) must be granted with admin roles such as `manage|view-users` and `manage|view-groups`.",
+   "kept": "whole body",
+   "merged": "2026-02-23",
+   "number": 45978,
+   "title": "Initial code for SCIM core and testsuite"
+  },
+  "46048": {
+   "body_chars": 735,
+   "closing_issues": [
+    {
+     "number": 49005,
+     "title": "ID-JAG: initial support"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "closes #49005\n\nThis PR is for ID-JAG receiver, which receives ID-JAG and send back access token working as a part of token endpoint.\n\nID-JAG is one type of JWT, which can be used as Authorization Grant(https://www.rfc-editor.org/rfc/rfc7523.html#section-2.1).\nAFAIK, the type for JWTAuthorizationGrant clearly mentioned in the standard specs or the draft of those  is only one, for now.\nBut in the future there could be more types coming.\nSo here in this PR, we make validators for every types of JWT pluggable  by introducing brand new SPI:JWTAuthorizationGrantValidatorSpi.",
+   "kept": "whole body",
+   "merged": "2026-05-29",
+   "number": 46048,
+   "title": "Customization for JWTAuthorizationGrantType  to support ID-JAG"
+  },
+  "46124": {
+   "body_chars": 731,
+   "closing_issues": [
+    {
+     "number": 46123,
+     "title": "Add v2 admin event support to Client Admin API"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "## Summary\n\n- Add `AdminEventV2Builder` class for creating v2 admin events with an `apiVersion=v2` detail marker\n- Modify `DefaultClientService` to fire v2 admin events when clients are created/updated\n- Pass `AdminAuth` through the API chain so events have proper authentication context\n- Add tests verifying v2 events are fired with correct operation type and representation format\n\nThis allows consumers to distinguish v2 API events from v1 events in the admin event log.",
+   "kept": "sections",
+   "merged": "2026-02-25",
+   "number": 46124,
+   "title": "Add v2 admin event support to Client Admin API"
+  },
+  "46155": {
+   "body_chars": 164,
+   "closing_issues": [
+    {
+     "number": 46145,
+     "title": "CVE-2026-1529 Forged invitation JWT enables cross-organization self-registration"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "Closes #46145",
+   "kept": "whole body",
+   "merged": "2026-02-10",
+   "number": 46155,
+   "title": "Make sure registration tokens are verified before processing registration"
+  },
+  "46171": {
+   "body_chars": 570,
+   "closing_issues": [
+    {
+     "number": 43701,
+     "title": "Improve SimpleHttp API"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "- Expose configured HTTP method from SimpleHttpRequest - needed by extensions / libraries that wants to enrich the SimpleHTTP call based on the configured method.\n- Use same ObjectMapper configuration as in JsonSerialization used by the deprecated SimpleHTTP to produce consistent json output.\n- Allow to configure the ObjectMapper to use by SimpleHttp - this enables custom JSON formats\n- Expose ObjectMapper factory methods in JsonSerialization - allows consistent JSON serialization.\n\nFixes https://github.com/keycloak/keycloak/issues/43701\n\nFollowup to #43702",
+   "kept": "whole body",
+   "merged": "2026-02-18",
+   "number": 46171,
+   "title": "Improve SimpleHttp API"
+  },
+  "46257": {
+   "body_chars": 59,
+   "closing_issues": [
+    {
+     "number": 46136,
+     "title": "Support for generating client secret in Client v2"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "* Closes: https://github.com/keycloak/keycloak/issues/46136",
+   "kept": "whole body",
+   "merged": "2026-03-09",
+   "number": 46257,
+   "title": "Admin API V2: allow to generate secret for clients with authentication method 'client-secret'"
+  },
+  "46327": {
+   "body_chars": 1833,
+   "closing_issues": [
+    {
+     "number": 46196,
+     "title": "[OID4VCI] User self-issued credential: Issuance initiated from web portal application"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "\u2026rtal application and credential-offer displayed on Keycloak\n\ncloses #46196\n\nPR for the flow described in the #46196 . Similar to what I've presented on OAuth SIG meeting on Feb 4 with the different that it is user self-initiated flow.\n\nThe initial OIDC authentication request sent from some \"portal application\" contains `kc_action` parameter (KC parameter used for application-initiated actions ). The `kc_action` parameter has format like `verifiable_credential_offer:eyJjcmVkZW50aWFsX2NvbmZpZ3VyYXRpb25faWQiOiJzZC1qd3QtY3JlZGVudGlhbC1jb25maWctaWQiLCJjbGllbnRfaWQiOiJ0ZXN0LWFwcCIsInByZV9hdXRob3JpemVkIjp0cnVlfQ` . The first part `verifiable_credential_offer` denotes the name of AIA. The parameter after `:` is the Base64-encoded value of the details, which should credential-offer has. In this case, it is something like `{\"credential_configuration_id\":\"sd-jwt-credential-config-id\",\"client_id\":\"test-app\",\"pre_authorized\":true}`\n\nSo far, parameters like `credential_configuration_id` , `pre_authorized` and `client_id` are supported. Those are same names like credential-offer creation endpoint is using ( `OID4VCIssuerEndpoint.getCredentialOfferURI` )\n\nAs a follow-up, this might be further improved, so that \"dataholder / portal\" application does not need to use Base64 with all the parameters, but can somehow reference the \"configuration template\", which would point to some pre-defined configuration on KC side. Also we might have built-in support for `scope` parameter, which could do this (Similar to what @Captain-P-Goldfish showed the demo on last OAuth SIG meeting), but that would be also a follow-up (not 100% sure if it could be supported OOTB or with custom authenticator, which would emulate adding `kc_action` with appropriate configuration to current request based on the value of `scope` parameter).",
+   "kept": "whole body",
+   "merged": "2026-03-17",
+   "number": 46327,
+   "title": "[OID4VCI] User self-issued credential: Issuance initiated from web po\u2026"
+  },
+  "46534": {
+   "body_chars": 265,
+   "closing_issues": [
+    {
+     "number": 46445,
+     "title": "Org Groups API does not return subGroupCount"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "Closes #46445\n\nBy default subGroupsCount is not returned, it is needed to send a request with `subGroupsCount=true`",
+   "kept": "whole body",
+   "merged": "2026-02-24",
+   "number": 46534,
+   "title": "Ability to retrieve subgroups count for organization groups"
+  },
+  "46561": {
+   "body_chars": 739,
+   "closing_issues": [
+    {
+     "number": 46214,
+     "title": "Support for SCIM `PATCH`"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "Closes #46214\n\n* Initial support for SCIM PATCH operations, considering most of the key capabilities from RFC7644\n* What it does not provide yet:\n   * Support for multivalued attributes, it is a general concern that should be handled by a separate task\n   * Support for filters in the `path`, it will be addressed after [the filtering and pagination task](https://github.com/keycloak/keycloak/issues/46221)\n   * Validations are still based on the user profile for users and for groups there is no validation based on the schema. Schema validation should be handled by a separate task",
+   "kept": "whole body",
+   "merged": "2026-03-03",
+   "number": 46561,
+   "title": "Support for PATCH operations"
+  },
+  "46629": {
+   "body_chars": 410,
+   "closing_issues": [
+    {
+     "number": 46304,
+     "title": "SPIFFE Identity Provider default TTL too low"
+    },
+    {
+     "number": 46626,
+     "title": "Allow to configure Client Assertion max expiration for Kubernetes Identity Provider"
+    },
+    {
+     "number": 46627,
+     "title": "Allow to configure Client Assertion max expiration for OIDC Identity Provider"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "We now support the configuration of max client assertion expiration time for the following providers:\n- OIDC Identity Provider\n- SPIFFE Identity Provider\n- Kubernetes Identity Provider\n\nFixes #46304 (SPIFFE)\nFixes #46626 (Kubernetes)\nFixes #46627 (OIDC)",
+   "kept": "whole body",
+   "merged": "2026-02-27",
+   "number": 46629,
+   "title": "Allow specifying max allowed expiration of federated client assertion in the Identity Provider settings"
+  },
+  "46803": {
+   "body_chars": 178,
+   "closing_issues": [
+    {
+     "number": 46574,
+     "title": "Make it possible that external token can be obtained from user session"
+    },
+    {
+     "number": 46582,
+     "title": "Make sure refreshing external tokens possible"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "Closes #46574\nCloses #46582",
+   "kept": "whole body",
+   "merged": "2026-03-10",
+   "number": 46803,
+   "title": "Persist federated token in user session"
+  },
+  "46886": {
+   "body_chars": 2536,
+   "closing_issues": [
+    {
+     "number": 46612,
+     "title": "Migrate RefreshTokenTest to new testsuite"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "closes #46612\n\nMigration of `RefreshTokenTest` to the new testsuite. PR turned to be a bit bigger as it needs some changes in the new testsuite and test-framework for some utilities, which were not yet available there.\n\n- `RefreshTokenTest` was quite big in the old testsuite (around 2350 lines). I've split it into 3 dedicated tests to make it more manageable (`RefreshTokenTest`, `RefreshTokenRevokeTest` for tests functionalities related to \"revoke refresh token\", `RefreshTokenTimeoutsTest` for tests various functionalities related to timeouts like session idle or session max timeouts etc).\n\n- Just `RefreshTokenTimeoutsTests` added to the DB testsuite and clusterless + volatile testsuites. This tests most of the \"interesting\" functionality from the perspective of DB and cluster and hence provides a way to reduce the time needed for special suites (like DB), but at the same time, makes sure that coverage of the important functionality is still tested in the DB environment and clusterless + volatile environments.\n\n### Test framework updates (worth to mention)\n\n- Added `InfinispanTimeService` and related supplier and annotation. This is to make sure that tests are able to integrate infinispan on Keycloak server side with Keycloak `time offset` functionality (This was provided by `InfinispanTestUtils` in the old testsuite)\n\n- Migrated `BrowserTabUtils` to the new testsuite to deal with the tests, which needs to test multiple browser tabs. This is accessible in the new testsuite by `managedDriver.tabs()` method. Test framework makes sure that all browser tabs (with the exception of the single original tab) are closed after each test method in case that some tab was opened.\n\n- Minor change in `RunOnServer` to fix `fetchString` method. Before this PR, when `fetchString` is used in the tests like for example:\n```\nreturn runOnServer.fetchString(session -> {\n    return \"foo\";\n});\n```\nThen the returned result is not string `foo`, but rather un-encoded string like `\"foo\"` (including quotations at the beginning and end). This is confusing IMO and not useful for callers of this method. So rather renamed existing method to `private` method `fetchStringInternal` and updated `fetchString` to return decoded form (so would return `foo` for the example above as one would expect). Method `fetchString` was not used in any tests until now, so did not need any updates.\n\n- Other changes only minor (like adding new property methods to `RealmConfigBuilder` or some updates to page objects etc).",
+   "kept": "whole body",
+   "merged": "2026-03-10",
+   "number": 46886,
+   "title": "Migrate RefreshTokenTest to new testsuite"
+  },
+  "46950": {
+   "body_chars": 93,
+   "closing_issues": [
+    {
+     "number": 47100,
+     "title": "Initial support for issuer_state in the credential offer. Align credential_identifiers in authorization details"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "closes #47100\n\nrelated #46385\n\n[OID4VCI] Add support for authorization_code grant - Part4",
+   "kept": "whole body",
+   "merged": "2026-03-12",
+   "number": 46950,
+   "title": "[OID4VCI] Add support for `authorization_code` grant - Part4"
+  },
+  "46994": {
+   "body_chars": 178,
+   "closing_issues": [
+    {
+     "number": 46531,
+     "title": "Consider exposing UUID for admin api v2 resources"
+    },
+    {
+     "number": 47034,
+     "title": "Validations when updating Client v2"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "Closes #46531\nCloses #47034",
+   "kept": "whole body",
+   "merged": "2026-03-18",
+   "number": 46994,
+   "title": "UUIDs and update validations for Client v2"
+  },
+  "47087": {
+   "body_chars": 1624,
+   "closing_issues": [
+    {
+     "number": 46589,
+     "title": "Double-check broker API for retrieve tokens work for SAML external tokens"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "Closes #46589\n\nDraft PR for the moment to see what we do with the TODO. I have added a test class very similar to the OIDC one (maybe I can improve it to remove some shared code, but I wanted to send this for comments). The current status adds the same `samlResponse` that was added to the database but to the session. But we have two problems here:\n\n1. The current data is the SAML response as it reaches the method. It's the base64 received by the binding. So it's different for redirect and post, the assertions could be encrypted and so on and so forth. IMO this token is more or less useless. Probably what we should return here is the Assertion element, that can be used as a token (as it is commented for example in the Token Exchange spec for the `urn:ietf:params:oauth:token-type:saml2` type, and TE v1 is doing for the internal to internal exchange using a SAML client). But the assertion would be returned normally, not encrypted or inside the saml response.\n2. I don't like the idea of always adding the data in the session as we are doing for OIDC now. I was thinking about changing the store token option to not be a boolean but something more complex like none, session, database, both... But this is a problem for compatibility, specially for token exchange v1. Note that I think that this is not used for SAML providers because of the previous point, so we are adding a long attribute to sessions when it's probably not used at all.\n\nWhat do you think? Maybe we can just maintain what it is done now for 1. But I don't know what to do with point 2. Do you see OK adding the response to the session?",
+   "kept": "whole body",
+   "merged": "2026-03-17",
+   "number": 47087,
+   "title": "Broker token API for saml"
+  },
+  "47257": {
+   "body_chars": 902,
+   "closing_issues": [
+    {
+     "number": 45724,
+     "title": "[OID4VCI] Inconsistencies in OID4VCI metadata related to cryptographic bindings and proofs"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "Align issuer metadata with OID4VCI 12.2.4 by only emitting `cryptographic_binding_methods_supported` and `proof_types_supported` when binding is explicitly configured as required for a credential configuration; otherwise omit both.\n\nAdd per-credential configuration flags to `CredentialScopeModel` (`vc.binding_required`, `vc.binding_required_proof_types`) and wire them into `SupportedCredentialConfiguration.parse(...)` and the proof validators so that only configured methods and proof types are enforced.\n\nExtend the admin ui OID4VCI client scope form with a **\u201cCryptographic binding required\u201d** toggle plus fields for binding methods and required proof types, including validation and cleanup, so admins can configure this behavior explicitly.\n\n- addresses: https://github.com/keycloak/keycloak/issues/45724#issuecomment-3889109716\n\ncloses https://github.com/keycloak/keycloak/issues/45724",
+   "kept": "whole body",
+   "merged": "2026-04-01",
+   "number": 47257,
+   "title": "[OID4VCI] Make cryptographic binding & proofs explicitly configurable and spec-compliant"
+  },
+  "47273": {
+   "body_chars": 163,
+   "closing_issues": [
+    {
+     "number": 46861,
+     "title": "Metadata check: cacheEmbedded.configFile always incompatible because of path"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "Closes #46861",
+   "kept": "whole body",
+   "merged": "2026-03-20",
+   "number": 47273,
+   "title": "Add ISPN config file checksum to compatibility metadata"
+  },
+  "47281": {
+   "body_chars": 660,
+   "closing_issues": [
+    {
+     "number": 47254,
+     "title": "Add feature for new capabilities around retrieve-token brokering API"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "Closes #47254\n\nCreated two new features called IDENTITY_BROKERING_API_V[12]. The first one is the default (current behavior), the second one is the new one in experimental. I did not introduce any spi or different method for the moment, when doing different authentication maybe it's useful, but I think that V1 is not going to be there for long. The tests have been refactored because I tried to not repeat the code. It's a bit convoluted but there are different interfaces that are implement by four final classes (saml-v1, saml-v2, oidc-v1, oidc-v2). Using the interfaces I can separate the test methods correctly among them. Let me know what you think.",
+   "kept": "whole body",
+   "merged": "2026-03-20",
+   "number": 47281,
+   "title": "Add versioning to identity brokering api feature"
+  },
+  "47674": {
+   "body_chars": 41,
+   "closing_issues": [
+    {
+     "number": 47662,
+     "title": "[OID4VCI-HAIP] Pass oid4vci-1_0-issuer-happy-flow (encrypted)"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "closes #47662\n\ndepends on\n\n1. #47962",
+   "kept": "whole body",
+   "merged": "2026-04-21",
+   "number": 47674,
+   "title": "[OID4VCI-HAIP] Pass oid4vci-1_0-issuer-happy-flow (encrypted)"
+  },
+  "47751": {
+   "body_chars": 257,
+   "closing_issues": [
+    {
+     "number": 47750,
+     "title": "cache-embedded-mtls-enabled maps to a build time property, but is a runtime option"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "closes: #47750\n\nWe also don't want to advertise spi options that we already have first-class options for.",
+   "kept": "whole body",
+   "merged": "2026-04-07",
+   "number": 47751,
+   "title": "fix: mapping mtls enabled to a runtime option"
+  },
+  "47874": {
+   "body_chars": 411,
+   "closing_issues": [
+    {
+     "number": 48114,
+     "title": "Restructor the client admin api v2 logic"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "close: #48114\n\nRather than relying on dependency exclusion, we can refactor to have a cleaner layer for clients to use. Basically the representations, validation annotations, and rest interfaces are now in the \"api\" module, with everything else in \"services\".",
+   "kept": "whole body",
+   "merged": "2026-04-16",
+   "number": 47874,
+   "title": "fix: creating a cleaner module for use by java clients"
+  },
+  "47962": {
+   "body_chars": 13,
+   "closing_issues": [
+    {
+     "number": 48265,
+     "title": "[ABCA] Introduce initial authenticator and building-blocks"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "closes #48265",
+   "kept": "whole body",
+   "merged": "2026-04-20",
+   "number": 47962,
+   "title": "Add support for OAuth 2.0 Attestation-based client authentication"
+  },
+  "48091": {
+   "body_chars": 523,
+   "closing_issues": [
+    {
+     "number": 47426,
+     "title": "Remove default client v2 service"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "- Closes https://github.com/keycloak/keycloak/issues/47426\n- Remove the legacy Client service\n- Remove the workarounds for Operator\n- Need to add the https://github.com/keycloak/keycloak/pull/48091/changes#diff-226b89fef493191617383e6a89fd93ca12854e2d5f5a52140be09e7a259c897aR338 to fulfill the requirement for PATCH and generate the client secret automatically - we had the createOrUpdate private, so for patch, it was always the legacy logic executed - so, the client secret was automatically created underhood in v1",
+   "kept": "whole body",
+   "merged": "2026-04-21",
+   "number": 48091,
+   "title": "Remove legacy Client API V2 service"
+  },
+  "48095": null,
+  "48165": {
+   "body_chars": 205,
+   "closing_issues": [
+    {
+     "number": 46903,
+     "title": "A User belonging to multiple organization should be allowed to change his organization choice during login"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "\u2026 his organization choice during login\n\nCloses #46903",
+   "kept": "whole body",
+   "merged": "2026-04-21",
+   "number": 48165,
+   "title": "A User belonging to multiple organization should be allowed to change\u2026"
+  },
+  "48166": {
+   "body_chars": 215,
+   "closing_issues": [
+    {
+     "number": 47966,
+     "title": "Client admin v2 API: service account role management fails for client roles"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "fixes: #47966\nSigned-off-by: Erik Jan de Wit <erikjan.dewit@gmail.com>",
+   "kept": "whole body",
+   "merged": "2026-05-21",
+   "number": 48166,
+   "title": "fix for service account role management in admin v2"
+  },
+  "48342": {
+   "body_chars": 1722,
+   "closing_issues": [
+    {
+     "number": 48765,
+     "title": "Initial implementation of Querying for Client v2"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "Closes #48765\n\nThe query string is parsed using the SCIM filter grammar from `scim/core`, reusing `FilterUtils.parseFilter()` and the ANTLR4-generated `ScimFilterParserBaseVisitor`. This avoids maintaining a separate grammar - the same parse tree that SCIM uses for user/group filtering is now used for client filtering, with a thin `ClientQueryEvaluator` visitor that evaluates expressions in-memory against `BaseClientRepresentation` objects.\n\nSupported operators: `eq`, `ne`, `co`, `sw`, `ew`, `pr` with `and`, `or`, `not`, and parenthesized grouping (SCIM gave us this for free, comparison operators `gt`, `ge`, `lt`, `le` rejected during validation for now, until type handling is designed). `extractCompValue()` and `unescapeJsonString()` were extracted to `FilterUtils` as shared utilities - `ScimJPAPredicateEvaluator` now delegates to them as well.\n\nQueryable fields are restricted to a whitelist in `FieldResolver`, which delegates to the projection PR's `ClientModelMappers` field registry as the single source of truth - unknown fields return 400. This mirrors the `JpaClientProviderFactory.searchableAttributes` pattern where the set of searchable attributes is explicitly controlled. The only manually maintained entry is `auth.method` (a dot-notation nested accessor with no direct mapper equivalent).\n\nFiltering happens in-memory after all clients are loaded. The pipeline was reordered to filter **before** projection (`fromModel()` -> filter -> `applyProjection()`), so `?fields=clientId&q=enabled eq true` works correctly - the filtered field doesn't need to be in the projection set. The query is validated upfront (`QueryParseUtils.validate()`) so errors surface before the stream is consumed.",
+   "kept": "whole body",
+   "merged": "2026-06-02",
+   "number": 48342,
+   "title": "Querying MVP in Client v2"
+  },
+  "48343": {
+   "body_chars": 1669,
+   "closing_issues": [
+    {
+     "number": 48340,
+     "title": "Release a version of the java admin client that supports client admin api v2"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "I see the intent behind the ClientsWrapper class, but I don't think we're ready yet to commit to an api like that as it obsures the versioning and is a different realm paradigm than the existing methods.\n\nFor now I'd propose opening up the proxy method, as that won't unnecessarily expose anything that we wish to change later with the understanding that the client v2 interfaces aren't yet considered supported (I'm not sure if / where that needs documented).\n\nComparing with the fabric8 logic you have both methods, such as client.apps().statefulsets() - specifically for v1 statefulsetets, or you can also do client.resources(StatefulSets.class) for the general api.\n\nAnother set of changes is to set a lower source compatiblity level. The admin client is using 8, but setting the admin api v2 interfaces to v2 to 11 seems sufficient to have things compile, so I'd start there instead.\n\nAs noted in other issues, we still have to make it clearer how we're differentiating between admin api v2 (the new url structure) from the resource specific versions clients v2, v3, etc. - or even if the latter is still a good idea :) cc @michalvavrik\n\nRelated to that, our api structuring is not correct. Having a general \"ClientsApi clients(String version)\" endpoint means that  we'll only ever have things that conform to the ClientsApi (v2) contract. It's not even possible to have a truly breaking change.\n\nAfter this pr, I have changes for the admin client repo that will add the v2 classes.\n\ncloses: #48340",
+   "kept": "whole body",
+   "merged": "2026-04-24",
+   "number": 48343,
+   "title": "fix: updates to create a java admin client build"
+  },
+  "48363": {
+   "body_chars": 714,
+   "closing_issues": [
+    {
+     "number": 48707,
+     "title": "Refactor and unify RunOnServer modules"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "Closes #48707\n\nTo make migrating tests easier for RunOnServer added `TestingResource` methods to `RunHelpers`. To have only one copy, I removed legacy test suite's runonserver code and added a dependency to the new test framework.\n\n  What changed:\n\n  - Deleted the old `RunOnServer`, `FetchOnServer`, `SerializationUtil`, etc. from testsuite/integration-arquillian/\n  - Made `testsuite-providers` depend on `keycloak-test-framework-remote-providers`\n  - Updated the Quarkus test server build to copy the framework's run-on-server JAR into the providers directory\n\n  Other cleanup:\n\n  - Moved RunHelpers to tests/utils-shared so both test suites can use it\n  - Updated imports throughout the codebase",
+   "kept": "whole body",
+   "merged": "2026-05-06",
+   "number": 48363,
+   "title": "Refactor and unify RunOnServer modules"
+  },
+  "48422": {
+   "body_chars": 163,
+   "closing_issues": [
+    {
+     "number": 48185,
+     "title": "Deleted workflow still attempting to run"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "Closes #48185",
+   "kept": "whole body",
+   "merged": "2026-04-27",
+   "number": 48422,
+   "title": "Synchronize workflow scheduled settings using cluster events"
+  },
+  "48454": {
+   "body_chars": 61,
+   "closing_issues": [
+    {
+     "number": 48452,
+     "title": "Refactor builders in testsuite part 2"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "Closes #48452\n\nSigned-off-by: stianst <stianst@gmail.com>",
+   "kept": "whole body",
+   "merged": "2026-04-28",
+   "number": 48454,
+   "title": "Refactor builders in testsuite part 2"
+  },
+  "48495": {
+   "body_chars": 215,
+   "closing_issues": [
+    {
+     "number": 48010,
+     "title": "Move the phishing check to the REST layer"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "fixes: #48010\nSigned-off-by: Erik Jan de Wit <erikjan.dewit@gmail.com>",
+   "kept": "whole body",
+   "merged": "2026-05-05",
+   "number": 48495,
+   "title": "move phishing check"
+  },
+  "48499": {
+   "body_chars": 163,
+   "closing_issues": [
+    {
+     "number": 48464,
+     "title": "Incomplete SCIM schema definition for objects"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "Closes #48464",
+   "kept": "whole body",
+   "merged": "2026-04-27",
+   "number": 48499,
+   "title": "Add id and description when building ResourceType representation"
+  },
+  "48535": {
+   "body_chars": 2265,
+   "closing_issues": [
+    {
+     "number": 43741,
+     "title": "Parametrized client_id in the organization invite link and invite token"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "## Description\n\nCloses #43741\n\nAdds an optional `client_id` query parameter to the organization `invite-user` admin REST endpoint (`POST /admin/realms/{realm}/organizations/{id}/members/invite-user`).\n\n### Problem\n\nWhen an organization invitation email is sent, the registration/login link embedded in the email always targets the default client (`account-console`). This makes it impossible to configure invitations so users land on a specific application after completing registration.\n\n### Solution\n\nThe endpoint now accepts an optional `client_id` query parameter selecting the client to use as the redirect target after registration/login. The redirect URI is resolved server-side from that client's configured home (base) URL - it is never taken from the request.\n\n- If `client_id` is provided, the user is redirected to that client's configured home URL after accepting the invitation.\n- For the account client, the organization redirect URL is used instead when configured.\n- If the client is disabled or doesn't exist, a `400 Bad Request` is returned.\n- If no `client_id` is provided, existing behaviour is preserved (no breaking change).\n\n> **Note on `redirect_uri`:** an earlier revision of this PR also accepted a `redirect_uri` query parameter (mirroring `execute-actions-email`). It was dropped following review feedback: allowing a caller-supplied redirect URI on this endpoint is an open-redirect risk. The redirect target is now derived solely from the client's configured home URL. This keeps the endpoint stricter than the org-level redirect URL (#51138), which may itself be restricted later.\n\n### Changes\n\n- **`OrganizationInvitationResource`** - core logic: `resolveInvitationTarget()` validates the client and resolves the redirect URI from its configured home URL; token generation and registration link creation carry the resolved client/URI.\n- **`OrganizationMemberResource`** - JAX-RS endpoint updated with `@QueryParam(\"client_id\")`.\n- **`OrganizationMembersResource` (admin-client)** - new `inviteUser` overload accepting `client_id`.\n- **`organizations.ts` (JS admin client)** - `invite()` now accepts an optional `clientId`.\n- **Tests** - integration tests covering the custom-client redirect flows and client validation error cases.",
+   "kept": "sections",
+   "merged": "2026-08-24",
+   "number": 48535,
+   "title": "feat(org): add client_id param to invite-user endpoint"
+  },
+  "48550": {
+   "body_chars": 2570,
+   "closing_issues": [
+    {
+     "number": 48412,
+     "title": "Add option to specify the CA Subject DN in the Client X.509 Authenticator"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "Closes #48412\n\nInitial draft to also check the CA Subject DN in the client X.509 authenticator. The main ideas are the following:\n\n* There is a new multi attribute to specify the Subject DN for the CA in the client authenticator. It is multi because when the chain is not complete you can configure the intermediate CA too (the chain is trusted until the intermediate CA that should be included in the truststore).\n* The truststore is read in keycloak using the `TruststoreBuilder`. This part is nasty and I don't like it (I uses `System.setProperty` following what it's done today for the common TLS properties). We can improve it, I accept ideas (maybe creating a truststore directly in the builder? But for the moment I want to receive some feedback for the whole PR).\n* The new attribute is required for the X.509 authenticator. I modified the JS to force the Subject DN and the CA Subject DN. It is also validated in the client validator at creation/update time in the server. So if you modify the client you need to configure both attributes. Old clients work as before. This is the way I'm trying to manage backwards compatibility (we cannot update anything here, as the CA subject DN is something we cannot know in the upgrade). We can be less restrictive and just do it in the JS part (not in the validator), if you think that it is enough.\n* There is another issue here. The TODO in the `X509ClientAuthenticator` class. Currently the class is using `certificate.getSubjectDN().getName()` to match the regex (when using regex), which is deprecated and in the javadoc mentions that is internal implementation that should not be used (I have even checked that the result is different for Sun or BCFIPS implementation for example). I don't know what to do here, it only affects when the regular expression is used. I would say that we need to use RFC2253 (`getX500Principal().getName(X500Principal.RFC2253, CUSTOM_OIDS)`). But this is totally a breaking change. And we cannot adapt the regexp at upgrade or similar. For the moment I'm maintaining the same `getSubjectDN`, but it's incorrect for sure. Maybe we can just change and add a switch in the factory to revert to previous (incorrect) behavior.\n* Test updated to new TS, and the `ManagedCertificates` helper now allows you to configure stores directly (instead of creating them). This way we can add complex configurations with CA, intermediate,... I'm re-using the certificates from the old TS. I have not removed the old test in the draft.\n\n@stianst @mposolda @ahus1 @vmuzikar @shawkins WDYT?",
+   "kept": "whole body",
+   "merged": "2026-06-05",
+   "number": 48550,
+   "title": "Initial draft to check CA subject DN in X.509 client authenticator"
+  },
+  "48551": {
+   "body_chars": 1497,
+   "closing_issues": [
+    {
+     "number": 48539,
+     "title": "Update WebAuthn Metadata service data"
+    },
+    {
+     "number": 48540,
+     "title": "Support icons for Passkeys credentials"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "- Closes #48539\n- Closes #48540\n\n### Details\n- Update the WebAuthn medata service data from the [community passkeys project](https://github.com/passkeydeveloper/passkey-authenticator-aaguids) (recommended) - we previously used a proxy library that used the same, but striped out icons + not up-to-date)\n- Add authenticator provider icons (light/dark theme) to WebAuthn credentials, displayed in the Account Console and login page\n- Parse the `keycloak-webauthn-metadata.json` at Quarkus build time\n- Removed transport type from the login theme\n- More info in the issues\n\n### Account UI\n#### Old\n<img width=\"1605\" height=\"375\" alt=\"Screenshot From 2026-04-28 11-32-26\" src=\"https://github.com/user-attachments/assets/921c6081-b4c0-40a2-919a-7624fd514e71\" />\n\n#### New\n<img width=\"1602\" height=\"302\" alt=\"Screenshot From 2026-04-28 14-45-10\" src=\"https://github.com/user-attachments/assets/666292eb-b976-4631-918a-f88aa1a61cfe\" />\n\n### Login UI\n\n| Old | New |\n  |-------|------|\n  | <img width=\"400\" alt=\"Screenshot From 2026-04-28 11-30-59\" src=\"https://github.com/user-attachments/assets/86fecd06-fb11-4c31-a9d5-f43383efb9e7\" /> | <img width=\"400\" alt=\"Screenshot From 2026-04-28 14-45-34\" src=\"https://github.com/user-attachments/assets/b62ff05d-794b-412b-9f36-d1673b2f44af\" /> |",
+   "kept": "whole body",
+   "merged": "2026-05-11",
+   "number": 48551,
+   "title": "Update WebAuthn Metadata service and show icons"
+  },
+  "48670": {
+   "body_chars": 163,
+   "closing_issues": [
+    {
+     "number": 47327,
+     "title": "Support mapping existing Realm and Client roles to Organization Groups"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "Closes #47327",
+   "kept": "whole body",
+   "merged": "2026-05-28",
+   "number": 48670,
+   "title": "Support mapping existing Realm and Client roles to Organization Groups"
+  },
+  "48700": {
+   "body_chars": 381,
+   "closing_issues": [
+    {
+     "number": 48680,
+     "title": "Realm display name localization placeholder is not expanded when resolving OTP issuer name"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "Resolve the realm display name before it is used as the issuer name when configuring TOTP credentials. This allows values that use localization placeholder syntax (e.g., ${realm.displayName}) to be resolved using the LOGIN theme messages and the user\u2019s resolved locale, so authenticator applications show the localized display name instead of the raw placeholder.\n\nFixes #48680",
+   "kept": "whole body",
+   "merged": "2026-05-12",
+   "number": 48700,
+   "title": "Resolve realm display name localization placeholders in TOTP issuer name"
+  },
+  "48798": {
+   "body_chars": 133,
+   "closing_issues": [
+    {
+     "number": 48744,
+     "title": "Input validation/ Unhandled NullPointerException on alg:none JWT in Bearer Authentication"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "- Closes #48744\n- just check if the SignatureProvider is not null\n- Abstract test class for util tests requiring a Keycloak session",
+   "kept": "whole body",
+   "merged": "2026-05-12",
+   "number": 48798,
+   "title": "Unhandled NPE with alg:none JWT in Bearer Authentication"
+  },
+  "48869": {
+   "body_chars": 307,
+   "closing_issues": [
+    {
+     "number": 48269,
+     "title": "[ABCA] Doublecheck how to configure valid keys for client attestation authentication"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "closes #48269\n\nThis PR illustrates a possible approach for #48269\n\n@mposolda @Captain-P-Goldfish @VinodAnandan @tdiesler @dteleguin @thomasdarimont WDYT?",
+   "kept": "whole body",
+   "merged": "2026-05-25",
+   "number": 48869,
+   "title": "Introduce mechanism for different trust material sources"
+  },
+  "48901": null,
+  "48943": {
+   "body_chars": 1700,
+   "closing_issues": [
+    {
+     "number": 48892,
+     "title": "SSF: Track if stream was created by Keycloak or ssfReceiver"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "Adds a `ManagedBy` ownership marker to SSF streams so the admin UI can tell\nreceiver-registered streams (`RECEIVER`, via `POST /streams`) from admin-created\nones (`KEYCLOAK`), and lets admins edit the latter.\n\n- **`ManagedBy` marker**  persisted under `ssf.stream.managedBy`, stamped at\ncreation (defaults to `RECEIVER`), exposed on `SsfClientStreamRepresentation`.\nInformational only; the dispatcher doesn't gate on it.\n- **Admin Stream tab** adds \"Managed by\" badge, and an editable `description` /\n`events_requested` / `events_delivered` form with a single **Save / Revert**\nrow (editing offered only for `KEYCLOAK`-managed streams).\n- **`PATCH \u2026/ssf/clients/{clientId}/stream`** allows partial update of those three\nfields; recomputes `events_delivered = events_requested intersected with events_supported`\nwhen omitted and evicts now-undeliverable outbox rows.\n- **Fix:** admin updates never persisted, fixed `updateStreamAsAdmin` saved to the\nsession-context (admin-console) client instead of the receiver; now swaps in the receiver client.\n- **Fix:** admin validation errors returned an opaque `500` (untyped thrown response masked\nby the security-headers filter); they now return a JSON `SsfErrorRepresentation`, surfaced as a\nreadable message in the UI.\n- **Storage:** per-stream attributes moved under the `ssf.stream.` prefix\n(`streamId`/`status`/`status_reason`/`lastVerifiedAt`/`lastActivityTimeslot`),\nwith the matching `JpaClientProviderFactory` searchable-attribute update.\nNo migration (experimental), users must recreate existing streams after upgrade.\n- **Fix:** emit-event error rendering for unknown subjects (+ `subject_not_found` code).\n\nFixes #48892",
+   "kept": "whole body",
+   "merged": "2026-06-15",
+   "number": 48943,
+   "title": "SSF: Track stream origin via ManagedBy marker"
+  },
+  "49015": {
+   "body_chars": 477,
+   "closing_issues": [
+    {
+     "number": 49014,
+     "title": "Rename \"Dynamic scopes\" feature to \"Parameterized scopes\""
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "- Closes #49014\n- Change the feature name from 'Dynamic scopes' to 'Parameterized scopes'\n- Provide DB migration step to update the scopes notes\n- Deprecate method on the ClientScopeModel in the `server-spi` module for backwards compatibility\n- Remove deprecations issue: https://github.com/keycloak/keycloak/issues/49568",
+   "kept": "whole body",
+   "merged": "2026-06-02",
+   "number": 49015,
+   "title": "Rename 'Dynamic scopes' feature to 'Parameterized scopes'"
+  },
+  "49066": {
+   "body_chars": 456,
+   "closing_issues": [
+    {
+     "number": 48578,
+     "title": "[OID4VCI] Support for user attributes and updating them"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "Add user attribute snapshot support\nfor verifiable credentials\n\nVerifiable credentials now capture\nand store a snapshot of user\nattributes at creation time\nAdministrators can refresh the\nsnapshot via an update endpoint\nwhich also increments the\ncredential's revision identifier.\n\nCloses #48578",
+   "kept": "whole body",
+   "merged": "2026-05-21",
+   "number": 49066,
+   "title": "Issues/48578 support for user attributes and updating them"
+  },
+  "49138": {
+   "body_chars": 1547,
+   "closing_issues": [
+    {
+     "number": 49083,
+     "title": "Error while removing expired entries from database"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "closes: #49083\n\n@pruivo @ahus1 @pedroigor @vmuzikar @michalvavrik handling a ContextNotActiveException from async work keeps coming up. There are a couple of places we're catching ContextNotActiveException already, and now it looks like it's needed for session expiration logic.\n\nThe changes in this initial commit were to see what in our existing tests fail if we more comprehensively throw exceptions from our connection, request, and response methods. We currently have a mixture of behaviors depending upon whether quarkus or resteasy is being used. Even for quarkus there are times when the request context will be active, but the ResteasyReactiveRequestContext is not available (for example if you simply manually activate the context via Arc.container().requestContext().activate())\n\nWhat I'm wondering is:\n- should we just continue the pattern of catching the ContextNotActiveException as we hit this problem, and probably add more javadocs about this possibility\n- begin the process of migrating the api to methods that return Optional - if we do this completely interally, it would also eventually address things like HostnameProvider logic #42450\n- or should the methods acutally return dummy connection, request, and response values (which the logic in QuarkusHttpResponse already allows for). This could be taken further so that we're also returning a dummy UriInfo.\n\nWDYT?",
+   "kept": "whole body",
+   "merged": "2026-06-24",
+   "number": 49138,
+   "title": "fix: normalizing logic when context is not available"
+  },
+  "49155": {
+   "body_chars": 30,
+   "closing_issues": [
+    {
+     "number": 48267,
+     "title": "[ABCA] Remove reference of ABCA from ClientAuthenticationFlow class"
+    },
+    {
+     "number": 49153,
+     "title": "[OID4VCI-HAIP] Treat attestation-based clients as confidential"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "closes #49153\ncloses #48267",
+   "kept": "whole body",
+   "merged": "2026-05-20",
+   "number": 49155,
+   "title": "[OID4VCI-HAIP] Treat attestation-based clients as confidential"
+  },
+  "49201": {
+   "body_chars": 321,
+   "closing_issues": [
+    {
+     "number": 46204,
+     "title": "[OID4VCI] Update DB schema and view of admin REST API"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "feat(oid4vci): add issued VC tracking and admin REST endpoint\n\n- Introduce new DB table and JPA/Model API for issued verifiable credentials via Liquibase.\n- Expose an admin REST API endpoint to list issued VCs for a specific user.\n- Persist a record to the tracking table upon successful VC issuance.\n\nCloses #46204",
+   "kept": "whole body",
+   "merged": "2026-05-25",
+   "number": 49201,
+   "title": "Issues/46204 update db schema and admin rest api"
+  },
+  "49420": {
+   "body_chars": 530,
+   "closing_issues": [
+    {
+     "number": 49532,
+     "title": "Ability to add parameterized scope type"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "- Closes #49532\n  - New `ParameterizedScopeTypeProvider` SPI with built-in types: `string`, `integer`, `boolean`, `username`, and `custom`\n  - Built-in types match by scope name prefix; only `custom` type stores a regex pattern\n  - Admin API rejects old-style regexp-only requests when the feature is enabled; a parameter type is now required\n  - Migration: `{name}:*` regexp \u2192 `string` type (regexp removed), custom regexp \u2192 `custom` type (prefix stripped), no regexp \u2192 `string` type\n  - Admin API and migration tests added",
+   "kept": "whole body",
+   "merged": "2026-06-04",
+   "number": 49420,
+   "title": "Ability to add parameterized scope type"
+  },
+  "49522": {
+   "body_chars": 163,
+   "closing_issues": [
+    {
+     "number": 49520,
+     "title": "Store authentication session in the database"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "Closes #49520",
+   "kept": "whole body",
+   "merged": "2026-06-02",
+   "number": 49522,
+   "title": "Store authentication session in the database"
+  },
+  "49541": {
+   "body_chars": 396,
+   "closing_issues": [
+    {
+     "number": 49431,
+     "title": "[CVE-2026-9791] Organization data exposed in tokens and account API when Organizations feature is disabled at realm level"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "\u2026hen Organizations feature is disabled at realm level\n\nCloses #49431\n\nChange in the `isValidScope` change means disabling orgs at realm level is a non-breaking change for clients - they don't get 400 errors, they just stop getting org claims.",
+   "kept": "whole body",
+   "merged": "2026-06-04",
+   "number": 49541,
+   "title": "[CVE-2026-9791] Organization data exposed in tokens and account API w\u2026"
+  },
+  "49695": {
+   "body_chars": 1084,
+   "closing_issues": [
+    {
+     "number": 47410,
+     "title": "More flexibility for client policies in identity-broker-api:v2"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "closes #47410\n\nPR introduces \"Mode\" option on client policy configuration. The \"mode\" is multi-select with options:\n`DEFAULT` - client policy conditions are evaluated the same way as before this PR (at least one condition must be `yes`, none of the conditions must be `no`, conditions evaluated to `abstain` are ignored)\n`STRICT` - all conditions must evaluate to `yes` (so `abstain` conditions are considered to not trigger policy, which is the difference in comparison to `DEFAULT` mode)\n\nThis allows to address use-cases like: Internal-to-external identity-broker API request for retrieve external token from IDP `facebook` is allowed just if internal token has scope `foo` . This is possible when `identity-provider-condition` is combined with the `client-scope-condition` (negative condition for the target scope) and together with client profile, which reject requests. See the test-case for the details (planning to document this as an example in the follow-up PR in the documentation).\n\nIf this approach is approved, I will follow with the documentation PR for this.",
+   "kept": "whole body",
+   "merged": "2026-06-08",
+   "number": 49695,
+   "title": "More flexibility for client policies in identity-broker-api:v2"
+  },
+  "49892": {
+   "body_chars": 163,
+   "closing_issues": [
+    {
+     "number": 48636,
+     "title": "Review how realm admin accounts are returned from a realm"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "Closes #48636",
+   "kept": "whole body",
+   "merged": "2026-06-24",
+   "number": 49892,
+   "title": "SCIM: Prevent admin users to be modified"
+  },
+  "49900": {
+   "body_chars": 661,
+   "closing_issues": [
+    {
+     "number": 49862,
+     "title": "[OID4VCI] Adding \"Updated at\" column for the verifiable credential"
+    },
+    {
+     "number": 50000,
+     "title": "[OID4VCI] Adding \"version\" column to the verifiable credentials table"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "Add UPDATED_DATE column to USER_VER_CREDENTIAL table and display it in admin console and account console. The field is set to creation time initially and updated when credential attributes are refreshed.\n\n  - Add UPDATED_DATE column to database schema\n  - Update JPA entity, model, and representation layers\n  - Display updated date in admin and account UI tables\n  - Add translations for credentialUpdatedDate in 8 locales\n  - Update tests to verify updated date behavior\n\nCloses #49862\ncloses #50000",
+   "kept": "whole body",
+   "merged": "2026-06-15",
+   "number": 49900,
+   "title": "Add updated date column to verifiable credentials"
+  },
+  "50050": null,
+  "50129": {
+   "body_chars": 328,
+   "closing_issues": [
+    {
+     "number": 48414,
+     "title": "[OID4VCI] Replace realm options `Trusted Key IDs` and `Trusted Keys (JSON)` with the trusted-idp option on the client"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "Closes https://github.com/keycloak/keycloak/issues/48414\n\n<img width=\"1055\" height=\"383\" alt=\"image\" src=\"https://github.com/user-attachments/assets/6ebf6630-42dd-47e8-a76b-7cb5ea247fcf\" />\n\n<img width=\"1055\" height=\"482\" alt=\"image\" src=\"https://github.com/user-attachments/assets/f2bb01d0-4ae1-49de-90be-12f664ecd891\" />",
+   "kept": "whole body",
+   "merged": "2026-06-19",
+   "number": 50129,
+   "title": "[OID4VCI] Replace realm options Trusted Key IDs and Trusted Keys (JSON) with trust-material IdPs configured on the client"
+  },
+  "50149": {
+   "body_chars": 422,
+   "closing_issues": [
+    {
+     "number": 50110,
+     "title": "Keycloak doesn't honor `--https-trust-store-type` when automatically creating the Trust Store"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "## Summary\n\nThis Pull Request changes the way the automatic Trust Store is generated in FIPS (strict) mode.\n\nHighlights:\n* Generate BCFKS system truststores in strict FIPS mode\n* Keep PKCS12 generation for default mode\n* Add PKCS12 and FIPS BCFKS coverage",
+   "kept": "sections",
+   "merged": "2026-07-24",
+   "number": 50149,
+   "title": "Generate BCFKS truststore in strict FIPS"
+  },
+  "50160": {
+   "body_chars": 215,
+   "closing_issues": [
+    {
+     "number": 50159,
+     "title": "Make UuidUnmodified more generic so that we can use it on multiple fields"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "fixes: #50159\nSigned-off-by: Erik Jan de Wit <erikjan.dewit@gmail.com>",
+   "kept": "whole body",
+   "merged": "2026-07-08",
+   "number": 50160,
+   "title": "make uuid unmodified more generic"
+  },
+  "50324": {
+   "body_chars": 225,
+   "closing_issues": [
+    {
+     "number": 50271,
+     "title": "SCIM based prototype for Client v2"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "reference: #50271\nSigned-off-by: Erik Jan de Wit <erikjan.dewit@gmail.com>",
+   "kept": "whole body",
+   "merged": "2026-07-27",
+   "number": 50324,
+   "title": "scim prototype"
+  },
+  "50348": {
+   "body_chars": 366,
+   "closing_issues": [
+    {
+     "number": 45048,
+     "title": "Workflows: ensure error messages are localized"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "- extracted shared resolveMessage() and error() helpers into ErrorResponse to eliminate duplicated message resolution logic across WorkflowResource,WorkflowsResource, UserResource, and UsersResource.\n\nCloses #45048",
+   "kept": "whole body",
+   "merged": "2026-07-17",
+   "number": 50348,
+   "title": "Localize workflow error messages via server-side i18n resolution"
+  },
+  "50417": {
+   "body_chars": 163,
+   "closing_issues": [
+    {
+     "number": 50382,
+     "title": "Add admin events for Workflows admin API operations"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "Closes #50382",
+   "kept": "whole body",
+   "merged": "2026-07-15",
+   "number": 50417,
+   "title": "Add admin events for Workflows admin API operations"
+  },
+  "50430": {
+   "body_chars": 608,
+   "closing_issues": [],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "Initial implementation for #49415 that passes almost all modules of the OID4VP conformance test plan, for the SD-JWT, direct_post, x509_hash variant. The negative testcases are all passed by previous work already present to verify SD-JWTs and KB-JWTs.\n\nSome shortcuts are still made to keep the scope relatively small, while still having a working slice. Thats why there are a lot of TODO comments.\n\n@rmartinc @tdiesler @mposolda could you please review?",
+   "kept": "whole body",
+   "merged": "2026-07-10",
+   "number": 50430,
+   "title": "[OID4VP] Initial verifier implementation"
+  },
+  "50592": {
+   "body_chars": 470,
+   "closing_issues": [
+    {
+     "number": 50533,
+     "title": "Identity Broker v2: Wrong-IdP token returned after account-linking due to un-namespaced session note"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "Closes #50533\n\nFixed an issue where linking multiple identity providers would cause tokens to get mixed up, asking for IdP A's token could return IdP B's token instead.\n\nAll federated token notes now use colon-separated keys (FEDERATED_ACCESS_TOKEN:{alias}). Fallback reads to old noted for backward compatibility.",
+   "kept": "whole body",
+   "merged": "2026-07-14",
+   "number": 50592,
+   "title": "Add idp alias to store federated tokens in user session notes"
+  },
+  "50720": null,
+  "50812": null,
+  "50848": {
+   "body_chars": 495,
+   "closing_issues": [
+    {
+     "number": 48216,
+     "title": "KeyCloak Admin Client - Support Jackson 3"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "* Closes: https://github.com/keycloak/keycloak/issues/48216\n* introduces a new Keycloak Admin client that relies on Jackson 3\n* adds a PR CI tests for Jackson 3-based module for both Admin API v1 and v2\n* Jackson-2 still exist, but a core Jackson-version-agnostic client module was extracted to a new module\n* Keycloak core representations are now using Jackson-version-agnostic abstractions only and there is a test that enforces no Jackson 2 specific classes are used in the representation",
+   "kept": "whole body",
+   "merged": "2026-08-05",
+   "number": 50848,
+   "title": "Add Jackson 3 support for Keycloak Admin Client"
+  },
+  "50887": {
+   "body_chars": 163,
+   "closing_issues": [
+    {
+     "number": 50471,
+     "title": "SCIM: Missing lower-bound validation on count parameter in list operations"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "Closes #50471",
+   "kept": "whole body",
+   "merged": "2026-07-15",
+   "number": 50887,
+   "title": "Add lower-bound validation on SCIM count parameter"
+  },
+  "50932": {
+   "body_chars": 1617,
+   "closing_issues": [
+    {
+     "number": 50644,
+     "title": "[OID4VP] Support direct_post.jwt (encrypted) response mode"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "@rmartinc @vaceksimon\n\nCloses #50644\n\n## Conformance results\n\nSingle run on the final state of this branch. Common variant:\n`credential_format=sd_jwt_vc`, `client_id_prefix=x509_hash`, `request_method=request_uri_signed`.\n\n### Plan `oid4vp-1final-verifier-test-plan`\n\n| Variant | Modules | Result |\n|---|---|---|\n| `vp_profile=plain_vp`, `response_mode=direct_post` | happy-flow, minimal-cnf-jwk, invalid-kb-jwt-{signature, nonce, aud}, invalid-credential-signature, invalid-sd-hash, kb-jwt-iat-in-{past, future} | 9 passed |\n| `vp_profile=plain_vp`, `response_mode=direct_post.jwt` | happy-flow, invalid-kb-jwt-nonce | 2 passed |\n\n### Plan `oid4vp-1final-verifier-haip-test-plan` (new in 5.2.0, mandates `direct_post.jwt`)\n\nRan locally, has to be implemented in main as soon as the suite version has been bumped (see #51060 )\n\n| Variant | Modules | Result |\n|---|---|---|\n| `response_mode=direct_post.jwt` (`vp_profile=haip`) | same 9 modules as the plain plan | 9 passed |\n\n**Totals: 20 modules passed, 0 failed, 2 disabled.**\n\nDisabled (`@Disabled` with TODO, same module in both plans): `verifier-request-uri-method-post` \u2014\nrequest_uri retrieval via POST is not implemented, the request object endpoint answers GET only.\nThese can be enabled as soon as #50661 is implemented.\n\nNot run (plan variants for unimplemented features): `credential_format=iso_mdl`,\n`client_id_prefix=x509_san_dns|redirect_uri`, `request_method=url_query`.",
+   "kept": "whole body",
+   "merged": "2026-07-23",
+   "number": 50932,
+   "title": "[OID4VP] Add support for direct_post.jwt response mode"
+  },
+  "50943": {
+   "body_chars": 608,
+   "closing_issues": [
+    {
+     "number": 50911,
+     "title": "Ensure consistent transaction rollback across all error response paths"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "- Closes #50911\n- Always rollback TX when the error is thrown by default - It helps to make Keycloak more consistent and not persist any side data that can change the state during the bad request phase\n- For some cases, we need to persist(commit TX) some data - brute force detector, error events, token revocations,...\n- most of them already run in a separate TX that does the commit, but for some of them, we needed to wrap them in a separate TX as well",
+   "kept": "whole body",
+   "merged": "2026-07-24",
+   "number": 50943,
+   "title": "Ensure consistent transaction rollback across all error response paths"
+  },
+  "51272": {
+   "body_chars": 1357,
+   "closing_issues": [
+    {
+     "number": 51185,
+     "title": "[OID4VCI] Uniqueness of credential configuration ID"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "## Summary\n\nEnforces explicit and unique OID4VCI credential configuration IDs when client scopes are created, updated, or imported.\n\n## Changes\n\n- Remove the client-scope name fallback from `CredentialScopeModel.getCredentialConfigurationId()`.\n- Default missing or blank credential configuration IDs to the client-scope name during creation, update, and realm import.\n- Reject creation, update, or realm import when the effective credential configuration ID is already used by another OID4VCI client scope.\n- Return HTTP 409 for duplicate credential configuration IDs.\n- Serialize concurrent uniqueness checks using realm-scoped transactional locking.\n- Ensure update validation cannot be bypassed by omitting the representation ID or protocol.\n- Apply defaults using the target protocol when changing a client scope\u2019s protocol.\n- Apply protocol-specific validation and defaults when importing client scopes.\n- Remove the additional scope-name fallback when generating issuer metadata.\n- Add coverage for:\n  - explicit and implicit duplicate IDs;\n  - duplicate updates;\n  - concurrent duplicate creation;\n  - blank-ID defaulting;\n  - updates with an omitted protocol or representation ID;\n  - switching client scopes to OID4VCI;\n  - realm-import defaulting and duplicate rejection;\n  - removal of the model fallback.\n\nCloses #51185",
+   "kept": "sections",
+   "merged": "2026-07-30",
+   "number": 51272,
+   "title": "[OID4VCI] Ensure credential configuration IDs are unique"
+  },
+  "51410": {
+   "body_chars": 61,
+   "closing_issues": [
+    {
+     "number": 49964,
+     "title": "Malformed Content-Type header causes HTTP 500 on token endpoints instead of RFC 6749 \u00a75.2 compliant 400"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "* closes: https://github.com/keycloak/keycloak/issues/49964",
+   "kept": "whole body",
+   "merged": "2026-08-07",
+   "number": 51410,
+   "title": "Respond with 400 status code and `invalid_request` for malformed content types where specifications require it"
+  },
+  "51456": {
+   "body_chars": 850,
+   "closing_issues": [
+    {
+     "number": 51326,
+     "title": "SCIM based prototype for Client v2 - phase 2"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "It seems better to get the changes in incrementally. As described here https://github.com/keycloak/keycloak/issues/51326#issuecomment-5184383081 there would be several more phases of refactoring beyond this.\n\nThis first PR is to mainly eliminate the need for ClientJPAQuerySchema, and to make the usage of the schema logic more consistent - full removal of our mapping logic, and any refinements of the Attribute metadata, will come in subsequent PRs.\n\nIt also relaxes the type restriction of the scim logic so that we don't have to use ResourceTypeRepresentation as a base type.\n\nAlternatively if it seems preferable, I can keep layering additional commits on top of this PR.\n\ncloses: #51326",
+   "kept": "whole body",
+   "merged": "2026-08-12",
+   "number": 51456,
+   "title": "fix: smaller scope of an initial refactoring to bridge scim and admin v2"
+  },
+  "51511": {
+   "body_chars": 4358,
+   "closing_issues": [
+    {
+     "number": 51506,
+     "title": "Skip unnecessary provider initialization for non-server commands"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "- Closes #51506\n- The DBUS check is done at build time, and it might require more effort - left as is\n- No more logs for timers:\n```\nNext time you run the server, just add --optimized to the command to ensure this build is used.\n2026-08-06 14:53:14,844 INFO  [org.infinispan.CONTAINER] (main) ISPN000974: Virtual threads support: enabled\n2026-08-06 14:53:16,153 INFO  [org.hibernate.orm.jdbc.batch] (JPA Startup Thread) HHH100501: Automatic JDBC statement batching enabled (maximum batch size 32)\n2026-08-06 14:53:16,200 WARN  [org.keycloak.common.Profile] (main) Deprecated features identity-brokering-api:v1, twitter-broker:v1 enabled by default. Check the upgrading guide for steps to use later versions if available.\n2026-08-06 14:53:17,377 INFO  [org.keycloak.quarkus.runtime.storage.database.liquibase.QuarkusJpaUpdaterProvider] (main) Initializing database schema. Using changelog META-INF/jpa-changelog-master.xml\n2026-08-06 14:53:21,919 INFO  [org.infinispan.CONTAINER] (main) ISPN000556: Starting user marshaller 'org.infinispan.commons.marshall.ImmutableProtoStreamMarshaller'\n2026-08-06 14:53:22,307 INFO  [org.keycloak.connections.infinispan.DefaultInfinispanConnectionProviderFactory] (main) Node name: node_878793, Site name: null, Cluster name: ISPN\n2026-08-06 14:53:22,472 INFO  [org.keycloak.quarkus.runtime.storage.database.jpa.DatabaseIndexChecker] (db-index-checker) Running database index checker\n2026-08-06 14:53:22,575 INFO  [org.keycloak.services] (main) KC-SERVICES0050: Initializing master realm\n2026-08-06 14:53:24,583 INFO  [org.keycloak.services] (main) KC-SERVICES0033: Full model export requested\n2026-08-06 14:53:24,583 INFO  [org.keycloak.exportimport.singlefile.SingleFileExportProvider] (main) Exporting model into file /home/mabartos/Documents/RH/keycloak/quarkus/dist/target/keycloak-999.0.0-SNAPSHOT/bin/test-realm.json\n2026-08-06 14:53:25,316 INFO  [org.keycloak.services] (main) KC-SERVICES0035: Export finished successfully\n2026-08-06 14:53:25,342 INFO  [org.keycloak.services.resources.KeycloakApplication] (main) Bootstrap completed in 9.141 seconds\n2026-08-06 14:53:25,365 INFO  [io.quarkus] (main) Keycloak 999.0.0-SNAPSHOT on JVM (powered by Quarkus 3.38.0) started in 14.869s. Listening on:\n2026-08-06 14:53:25,365 INFO  [io.quarkus] (main) Profile nonserver activated.\n2026-08-06 14:53:25,365 INFO  [io.quarkus] (main) Installed features: [agroal, cdi, hibernate-orm, jdbc-h2, keycloak, narayana-jta, opentelemetry, rest, rest-jackson, smallrye-context-propagation, vertx]\n2026-08-06 14:53:26,390 INFO  [com.arjuna.ats.jbossatx] (main) ARJUNA032014: Stopping transaction recovery manager\n2026-08-06 14:53:26,504 INFO  [io.quarkus] (main) Keycloak stopped in 1.132s\n\n```\n\nAnd these timers are skipped for the non-server command:\n\n```\n2026-08-06 14:54:47,737 DEBUG [org.keycloak.timer.basic.BasicTimerProvider] (main) Ignoring scheduled task 'ClearExpiredRevokedTokens' in non-server mode\n2026-08-06 14:54:48,170 INFO  [org.keycloak.services] (main) KC-SERVICES0033: Full model export requested\n2026-08-06 14:54:48,170 INFO  [org.keycloak.exportimport.singlefile.SingleFileExportProvider] (main) Exporting model into file /home/mabartos/Documents/RH/keycloak/quarkus/dist/target/keycloak-999.0.0-SNAPSHOT/bin/test-realm.json\n2026-08-06 14:54:48,947 INFO  [org.keycloak.services] (main) KC-SERVICES0035: Export finished successfully\n2026-08-06 14:54:48,958 DEBUG [org.keycloak.timer.basic.BasicTimerProvider] (main) Ignoring scheduled task 'ClearExpiredEvents' in non-server mode\n2026-08-06 14:54:48,959 DEBUG [org.keycloak.timer.basic.BasicTimerProvider] (main) Ignoring scheduled task 'ClearExpiredAdminEvents' in non-server mode\n2026-08-06 14:54:48,959 DEBUG [org.keycloak.timer.basic.BasicTimerProvider] (main) Ignoring scheduled task 'ClearExpiredClientInitialAccessTokens' in non-server mode\n2026-08-06 14:54:48,959 DEBUG [org.keycloak.timer.basic.BasicTimerProvider] (main) Ignoring scheduled task 'ClearExpiredUserSessions' in non-server mode\n2026-08-06 14:54:48,959 DEBUG [org.keycloak.timer.basic.BasicTimerProvider] (main) Ignoring scheduled task 'ClearExpiredIssuedVerifiableCredentials' in non-server mode\n```",
+   "kept": "whole body",
+   "merged": "2026-08-10",
+   "number": 51511,
+   "title": "Skip unnecessary provider initialization for non-server commands"
+  },
+  "51520": {
+   "body_chars": 446,
+   "closing_issues": [
+    {
+     "number": 51481,
+     "title": "Introduce dedicated delegation permission for token exchange delegation"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "- Closes #51481\n- New `delegate` scope on USERS resource type and `delegate-members` on GROUPS (mirrors impersonate/impersonate-members pattern)\n- Delegation permissions managed exclusively through FGAP V2 (no admin roles)\n- canDelegate() only supported in FGAP V2, V1 throws UnsupportedOperationException - which is handled as warn log and ignored for client scopes\n- DelegationScopeType now calls canDelegate() instead of canImpersonate()",
+   "kept": "whole body",
+   "merged": "2026-08-19",
+   "number": 51520,
+   "title": "Introduce dedicated delegation permission for token exchange delegation"
+  },
+  "51571": null,
+  "51615": {
+   "body_chars": 312,
+   "closing_issues": [
+    {
+     "number": 51527,
+     "title": "Admin v2 API PATCH bypasses client secret rotation policy"
+    },
+    {
+     "number": 51535,
+     "title": "Admin API v2 client update does not clean up stale rotated secret attributes"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "Closes #51535\nCloses #51527\n\nAdding the client secret rotation bits for the admin API v2. I also needed to change the builders to make the test work with jackson3 (configuration for policies and profiles was not serialized OK). A simple test class added to check the rotation works OK with the admin API v2.",
+   "kept": "whole body",
+   "merged": "2026-08-18",
+   "number": 51615,
+   "title": "Integrate client secret rotation with client admin api v2"
+  },
+  "51632": {
+   "body_chars": 905,
+   "closing_issues": [
+    {
+     "number": 51427,
+     "title": "[OID4VP] Implement identity provider mapper for SD-JWT"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "Closes #51427\n\n@rmartinc @vaceksimon @mabartos Could you please review?\n\nNote that we do not support to select array indices other than 0 (or the whole array), because we a) do not know if the whole array or just the element will be disclosed (depends on how the data in the requested credential is modeled) and b) in case of selectively disclosing array elements, the other elements are not present at all... so adding two mappers for the same array but different indices would never work (at least not without synchronization between the mappers which is messy). Furthermore i really can't think of a good reason to select for example the 3rd index of an array... you generally don't even know how much elements an array has or how they are ordered.",
+   "kept": "whole body",
+   "merged": "2026-08-24",
+   "number": 51632,
+   "title": "[OID4VP] Introduce SD-JWT User Attribute / Session mappers"
+  },
+  "51695": {
+   "body_chars": 547,
+   "closing_issues": [],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "This does not yet use any of extended Attribute metadata nor the validation method hook.\n\nHere again the goal is to minimize the changes in the scim classes - but there are now several TODOs where we may want to extend the Attribute class more, or use a holder rather than using a switch.\n\nIt will probably be good at some point to create field name constants, rather than repeating the value.",
+   "kept": "whole body",
+   "merged": "2026-08-14",
+   "number": 51695,
+   "title": "Next refactoring of v2 to scim logic - removing the mapper classes"
+  },
+  "51700": {
+   "body_chars": 215,
+   "closing_issues": [
+    {
+     "number": 51699,
+     "title": "Missing security headers on root-path redirect when http-relative-path is configured"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "fixes: #51699\nSigned-off-by: Erik Jan de Wit <erikjan.dewit@gmail.com>",
+   "kept": "whole body",
+   "merged": "2026-08-18",
+   "number": 51700,
+   "title": "Added http header on root redirect"
+  },
+  "51758": {
+   "body_chars": 2207,
+   "closing_issues": [
+    {
+     "number": 51326,
+     "title": "SCIM based prototype for Client v2 - phase 2"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "This removes any of the in memory queryability. It simply removes support for using the list endpoint if fgap v2 is not enabled the clients canView permission is not granted.\n\nThere are many fields that are fully mapped, but not yet added to the list of what is queryable - the support in this PR is just around making the tests pass. Captured: #51799\n\nThere is a growing list of TODOs, which includes work that should be done in scim - in particular the handling of joins vs subqueries for multi-valued attributes, which is discussed in #50865. Things like that should be able to be addressed concurrently with any additional refactoring.\n\nThe searchability of auth.method is a little hacked in at this point. We may be able to take more advantage of complex attributes with a little more effort. It is also affected by #51796.\n\nFinally I didn't implement the searchability of loginFlows - we'll have to decide if that's something we want to support.\n\nThe usage of BaseClientModelSchema utility methods for creating attributes will likely need to go away as it's getting unwieldy - especially if we start making use of other Attribute metadata, and eventually the usage of string constants will need to be addressed.\n\nAlso it's simpler for us to align to the notion of the representation attribute names (getAttributeValue), rather than exposing anything based upon the model attribute names. It does still seem to make sense to use additional fields on the Attribute class, rather than using map lookups. However this could eventually make it difficult to share logic with AbstractModelSchema. Relates also to https://github.com/keycloak/keycloak/issues/51757.\n\nThere is an initial ClientResourceTypeProvider, but it's not being used as the service layer just yet - instead it's needed for tweaking the query expressions - with the caveat that the join strategy is not currently correct, but the predicate logic doesn't yet allow for something that is correct.\n\nAgain the impact to the existing scim classes is minimized.\n\ncloses: #51326",
+   "kept": "whole body",
+   "merged": "2026-08-18",
+   "number": 51758,
+   "title": "refactor: converts all existing queryability over to scim"
+  },
+  "51818": null,
+  "51907": {
+   "body_chars": 193,
+   "closing_issues": [
+    {
+     "number": 51905,
+     "title": "Rename `delegation` scope to better reflect the intent"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "- Closes #51905\n- cc @keycloak/core-authn",
+   "kept": "whole body",
+   "merged": "2026-08-25",
+   "number": 51907,
+   "title": "Rename 'delegation' scope to better reflect the intent"
+  },
+  "51909": {
+   "body_chars": 524,
+   "closing_issues": [
+    {
+     "number": 51712,
+     "title": "Logout URL does not allow OIDC response parameters in its redirect_url"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "Key changes:\n\n- Allow configurable forbidden parameters in RedirectUtils.verifyRedirectUri()\n- Allow OIDC auth parameters in post-logout redirects while blocking malicious parameters\n- Use KeycloakUriBuilder.replaceQueryParam() to prevent query parameter duplication\n- Add tests for OIDC parameters, state deduplication, and custom forbidden parameters\n\nCloses #51712",
+   "kept": "whole body",
+   "merged": "2026-08-25",
+   "number": 51909,
+   "title": "Fixes #51712 by improving post-logout redirect URI validation."
+  },
+  "51910": {
+   "body_chars": 1844,
+   "closing_issues": [
+    {
+     "number": 51326,
+     "title": "SCIM based prototype for Client v2 - phase 2"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "This is about halfway towards the remaining realignment. Basically we want to get to the point where ClientService is removed, and instead we're using as much of the scim type provider logic as possible to represent the client type.\n\nThere is a small difference in delete permission evaluation due to this refactoring - manage clients is required to get a 404 on a non-existing client. Instead a forbidden response is now seen without manage clients.\n\nAt first glance it looks like scim (not v2) will produce a 404 in the rest layer on get / update / delete when the resource doesn't exist - without first checking for view or manage which would allow for phishing.\n\nAttempting to reuse the base logic from the scim type provider highlights an issue with how the v2 logic is relying on setting the realm on the session context, but session.getPermissions() will then use that realm when creating the  AdminAuth which causes checks to fail. There's a hack around that in ClientResourceTypeProvider.hasPermission, but it would be good to better understand the expectations here.\n\nThere are a little bit more scim changes this time to create a better set of common logic for create, update, delete operations (with only delete wired in here) - this includes authorization checks by adding clients to DefaultPermissions. Hopefully we can standardize / centralize as much as possible these kinds of checks.\n\nAdditional refactorings of our rest layer (which is not very extensive) will also come later once we are looking to add other types. And still other lower priority refactorings and considerations will be deferred: https://github.com/keycloak/keycloak/issues/51906\n\ncloses: #51326",
+   "kept": "whole body",
+   "merged": "2026-08-26",
+   "number": 51910,
+   "title": "refactor: migrating more logic to the type provider"
+  },
+  "51916": {
+   "body_chars": 164,
+   "closing_issues": [
+    {
+     "number": 51797,
+     "title": "Keycloak with jdbc-ping stack failed to create a cluster after the MariaDB restore procedure"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "Closes: #51797",
+   "kept": "whole body",
+   "merged": "2026-09-17",
+   "number": 51916,
+   "title": "Set bounded network timeout on JDBC_PING2 connections"
+  },
+  "52008": {
+   "body_chars": 176,
+   "closing_issues": [
+    {
+     "number": 51790,
+     "title": "Java Distribution IT/UT (windows-latest, temurin, 21) times out regularly"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "\u2026 is slow\n\nCloses #51790",
+   "kept": "whole body",
+   "merged": "2026-08-25",
+   "number": 52008,
+   "title": "Fix DistributionKeycloakServer hanging on Windows when server startup\u2026"
+  },
+  "52213": {
+   "body_chars": 61,
+   "closing_issues": [
+    {
+     "number": 51121,
+     "title": "Migrate default `persistence.xml` to Quarkus Hibernate properties"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "* closes: https://github.com/keycloak/keycloak/issues/51121",
+   "kept": "whole body",
+   "merged": "2026-09-24",
+   "number": 52213,
+   "title": "Migrate default persistence unit to Quarkus Hibernate ORM properties"
+  },
+  "52304": {
+   "body_chars": 2870,
+   "closing_issues": [
+    {
+     "number": 51326,
+     "title": "SCIM based prototype for Client v2 - phase 2"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "This is unfortunately larger than I would have liked.\n\nThe main goal was to remove DefaultClientService and use the type provider as much as possible.\n\nA good bit of the sort logic was removed from the api layer as we generally won't expect client logic to include the services module, so we just want it to be simple there.\n\nThere are now some additional differences between what we are doing in v2 and scim:\n\n* SearchOptions was added to account for the difference between v2 and scim sorting. This was just a quick copy-paste, but the general idea is that we'll want what the framework utilizes to be free from the respective rest layers.\n  * I know I pushed for supporting multiple sort fields, but there is already a compromise that was put in the code that automatically adds a sort on clientId (also marked with a TODO in the code). Perhaps that is good enough to ensure sorting is unique for additional pagination support later. If we want to minimize the initial difference with scim, then we initially should just enforce the sort list can only be a single field - and expand it later only if needed.\n* the base hasPermission logic was changed so that we can continue to use our workaround for all signatures until #52099 is addressed. Doing more consolidation / encapsulation around AdminPermissionEvaluator would be good, and will likely be handled as part of #52099\n* v2 does not use the resource provider `populate(model, representation)` method due to the complexity we have in create/update logic.\n\nOther changes:\n\n* timestamp handling no longer enforces that the values must match. We're differentiating that the timestamps are read-only and simply ignored in put / patch / post (this is similar to scim handling) - otherwise the updated timestamp acts as a defacto resource version. A flush was also added to the server side logic to provide the most up-to-date values, but we may eventually want to revisit this.\n* minor changes were made to the patch error handling now that we have more consolidated logic.\n* the PUT behavior with the secret was not idempotent. I'd vote to start off with the changes here that make the secret required on a PUT, rather than allowing for missing with special handling depending on whether the resource exists or not. We can always change it later without it being breaking.\n\n* Error handling is called out in #51906\n* The rest layer still contains a good bit of client central logic. There are other issues for making this look more like a generic framework that will cover making this logic more generic while also accounting for type specific custom endpoints.\n\ncloses: #51326\n\nActually this could be associated instead with closing #50273",
+   "kept": "whole body",
+   "merged": "2026-09-18",
+   "number": 52304,
+   "title": "refactor: remove clientdefaultservice / move logic to the type provider"
+  },
+  "52334": {
+   "body_chars": 15,
+   "closing_issues": [
+    {
+     "number": 52333,
+     "title": "Remove the tests module dependency on the legacy testsuite"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "- Closes #52333",
+   "kept": "whole body",
+   "merged": "2026-09-04",
+   "number": 52334,
+   "title": "Remove tests module dependency on arquillian"
+  },
+  "52456": {
+   "body_chars": 575,
+   "closing_issues": [
+    {
+     "number": 52421,
+     "title": "[OID4VCI] Server-side validations for \"Supported proof types\" and \"Cryptographic binding methods\""
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "\u2026yptographioc binding methods\"\n\ncloses #52421\n\n- Added server-side validations to `OID4VCLoginProtocolFactory` for validate supported binding methods and proof types for the credential configuration\n\n- Cleanup of `CredentialBuilder` provider. The `CredentialBuilderFactory` incorrectly inherited from `ComponentFactory` even if it the `CredentialBuilder` provider type does not use components (`ComponentModel` stuff) at all. Removing this inheritance allowed some cleanup in the `CredentialBuilder` implementations as well as in some methods, which used that provider.",
+   "kept": "whole body",
+   "merged": "2026-09-08",
+   "number": 52456,
+   "title": "[OID4VCI] Server-side validations for \"Supported proof types\" and \"Cr\u2026"
+  },
+  "52624": {
+   "body_chars": 163,
+   "closing_issues": [
+    {
+     "number": 52625,
+     "title": "Conformance Test - mdl/mdoc support (update setup), test execution cleanup"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "Closes #52625",
+   "kept": "whole body",
+   "merged": "2026-09-14",
+   "number": 52624,
+   "title": "Conformance tests - support for mdl/mdoc, configuration cleanup."
+  },
+  "52731": {
+   "body_chars": 166,
+   "closing_issues": [
+    {
+     "number": 52197,
+     "title": "Admin API v2 returns plaintext client secret to view-clients role holders"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "When a user lacks manage permission on a client, strip client secrets from GET /clients/{client} and GET /clients responses to match v1 behavior.\n\nCloses #52197",
+   "kept": "whole body",
+   "merged": "2026-09-25",
+   "number": 52731,
+   "title": "Admin v2: Mask client secrets for view-only users"
+  },
+  "52833": {
+   "body_chars": 677,
+   "closing_issues": [
+    {
+     "number": 51757,
+     "title": "Base implementation of AbstractModelSchema.getAttributeMappers is keyed by model attribute name"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "## Summary\n- Fixes the base `AbstractModelSchema.getAttributeMappers()` implementation to key the returned map by SCIM schema attribute name (`attribute.getName()`) instead of model attribute name.\n- Aligns the default implementation with subclass behavior and the contract implied by `getAttributes()` usage throughout the SCIM schema layer.\n\nCloses #51757",
+   "kept": "sections",
+   "merged": "2026-09-17",
+   "number": 52833,
+   "title": "Key AbstractModelSchema attribute mappers by schema attribute name"
+  },
+  "52892": {
+   "body_chars": 944,
+   "closing_issues": [
+    {
+     "number": 52870,
+     "title": "Realm import: JSON representation migration fails with LazyInitializationException when a users file is present (regression in 26.3)"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "Closes #52870\n\nWhen importing a realm from a directory that contained both a realm and user json file, json migrations older than 24.0.0 log an error and fail silently. The unmanagedAttributePolicy was not being ENALBED and the hmac-generated-hs512 key was not being created.\n\nIt failed because `DirImportProvider.importUsers` replaced the session's current realm with one loaded in the batch user-import (#37926). The new session was subsequently detached at the end of the user import. `RealmManager.importRealm` then tried to access the detached session during the migration and so failed with `LazyInitializationException`.\n\nThe previous realm is now restored after the users are imported. The fix was tested by checking that unmanagedAttributePolicy is correctly ENABLED when a realm and user json file are imported and the realm file has a version lower than 24.0.0.\n\nAdded `ExportImportTest#testDirImportMigrationWithUsersFile`.",
+   "kept": "whole body",
+   "merged": "2026-10-14",
+   "number": 52892,
+   "title": "Restore realm context after importing users from dir"
+  },
+  "52898": {
+   "body_chars": 447,
+   "closing_issues": [
+    {
+     "number": 52159,
+     "title": "Provide client policy to restrict may_act claims in access token"
+    },
+    {
+     "number": 53034,
+     "title": "GrantTypeCondition misses some event types"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "Closes #52159\nCloses #53034\n\nClient policy that gives realm admins the option of reject `may_act` claim in some situations:\n\n* Any (any `may_act` is rejected).\n* If user or client defined in the `sub` claim does not have the delegation permission.\n* If the consent is not given by the user.\n* Some other general checks are also performed.\n\nNo documentation is added for the moment. Method tests added for user, client and ciba classes.",
+   "kept": "whole body",
+   "merged": "2026-09-22",
+   "number": 52898,
+   "title": "Client policy to reject may_act claim"
+  },
+  "53021": {
+   "body_chars": 407,
+   "closing_issues": [
+    {
+     "number": 50493,
+     "title": "Client API v2: Operator disables TLS hostname verification for admin connection"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "and will only disable hostname verification if the service name is not valid\n\n@abstractj this incorporates the two suggestions from the issue to both limit when hostname verification is disabled, and to ensure that a leaf-cert is in use.\n\ncloses: #50493",
+   "kept": "whole body",
+   "merged": "2026-09-29",
+   "number": 53021,
+   "title": "fix: verifies that the server cert is a leaf"
+  },
+  "53062": {
+   "body_chars": 896,
+   "closing_issues": [
+    {
+     "number": 52099,
+     "title": "Reconcile authorization differences with SCIM logic"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "Adding a simple caching of the AdminRoot AdminAuth.\n\nWe're expecting to create that at the root of the admin api calls, then reuse that in the resource type, and the DefaultPermissions.\n\nAlso from the issue:\n\n> without manage, but with view, the old v2 logic would return a 404, while the new scim based logic will return a 403. I think either behavior is fine in this case, but wanted it to be captured here for further review\n\nThis just requires moving the resource existence check into the rest layer - this is more expensive than it needs to be, but it adds some complexity to do this in the resource type delete method. It would need to return a record with both the resource and a flag if it were actually deleted.\n\ncloses: #52099",
+   "kept": "whole body",
+   "merged": "2026-09-29",
+   "number": 53062,
+   "title": "fix: re-using the AdminRoot authentication"
+  },
+  "53077": {
+   "body_chars": 475,
+   "closing_issues": [
+    {
+     "number": 51796,
+     "title": "Scim complex type attributes are forced to be case-insenitive"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "For consistency we want the auth.method to be case sensitive.\n\nNarrowed the scope of the change so that it's only affecting the case exact metadata.\n\nAlso I'm just using a seperate options fluent as making a nested fluent available from the withAttribute methods seems like more trouble than it's worth.\n\ncloses: #51796",
+   "kept": "whole body",
+   "merged": "2026-09-22",
+   "number": 53077,
+   "title": "fix: allowing for complex attributes to specify metadata"
+  },
+  "53109": {
+   "body_chars": 536,
+   "closing_issues": [
+    {
+     "number": 52982,
+     "title": "Non-critical X.509 KeyUsage mismatch bypasses authentication policy"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "Closes #52982\n\nNow the key usage and extended key usage validations checks the extensions no matter the extension is critical or not. The PR adds a legacy provider option to revert to the previous (and wrong) behavior (just in case there is a incompatibility problem with the certificates). Let me now if you think the option is not necessary.\n\nThe PR also migrates both x509 tests to the new CI. I decided to do this because this is one of the areas that was missing in the CI. With this, we can migrate the rest x509 tests later.",
+   "kept": "whole body",
+   "merged": "2026-10-06",
+   "number": 53109,
+   "title": "Do not chek critical status for key usage validations"
+  },
+  "53214": {
+   "body_chars": 179,
+   "closing_issues": [
+    {
+     "number": 53107,
+     "title": "SSF discovery document (.well-known/ssf-configuration) omits /realms/{realm} path when realm frontendUrl is set"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "\u2026dUrl is set\n\nCloses #53107",
+   "kept": "whole body",
+   "merged": "2026-09-29",
+   "number": 53214,
+   "title": "Fix SSF discovery document omitting /realms/{realm} path when fronten\u2026"
+  },
+  "53215": {
+   "body_chars": 163,
+   "closing_issues": [
+    {
+     "number": 53212,
+     "title": "Promote Client v2 to preview"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "Closes #53212",
+   "kept": "whole body",
+   "merged": "2026-09-30",
+   "number": 53215,
+   "title": "Promote Client v2 to preview"
+  },
+  "53242": null,
+  "53246": {
+   "body_chars": 659,
+   "closing_issues": [
+    {
+     "number": 53159,
+     "title": "[CVE-2026-95503] Potential KDC spoofing attack when Kerberos password authentication is enabled"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "Closes #53159\n\nAdding a service ticket round trip for username/password authentication. One test added for the invalid keytab case, all the previous tests should work without an error for the happuy path. Added a provider property to avoid the round-trip (just in case some weird configuration results in an error). If you think that the property for the previous behavior is not needed just let me know.\n\nI have not migrated the tests because the change is minimal (but I need to add an invalid keytab file, that's the reason for the failure in the deprecation test). The LDAP server is not migrated yet to the new CI. And that's for core-iam. :smile:",
+   "kept": "whole body",
+   "merged": "2026-10-01",
+   "number": 53246,
+   "title": "Perform local service-ticket round trip after kerberos authentication"
+  },
+  "53284": {
+   "body_chars": 15,
+   "closing_issues": [
+    {
+     "number": 53283,
+     "title": "[Test Framework] Migrate AuthorizationTokenEncryptionTest.java"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "Closes #53283",
+   "kept": "whole body",
+   "merged": "2026-10-22",
+   "number": 53284,
+   "title": "Updating AuthorizationTokenEncryptionTest.java to the new tests framework"
+  },
+  "53299": {
+   "body_chars": 879,
+   "closing_issues": [
+    {
+     "number": 53112,
+     "title": "[CVE-2026-96445] Conditional OTP trusts skip headers on untrusted proxy paths"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "Closes #53112\n\nThe Conditional OTP authenticator has a feature where an administrator can configure a header pattern, for example, a trusted internal IP address that, when present in a login request, causes Keycloak to skip the OTP step for that user.\n\nKeycloak was checking the header value but not checking where the request came from. Any attacker who knew the pattern could include that header in their own login request and it would be accepted at face value, skipping the second factor entirely. [CVE-2026-96445]\n\nThe fix adds one check.  Before trusting any skip-header rule, code now first verifies that the request arrived through a trusted proxy. If it didn't, the header is ignored, no matter what value it contains. The force-OTP direction was left unchanged as forcing a user to provide OTP is always safe to do regardless of where the request came from.",
+   "kept": "whole body",
+   "merged": "2026-10-06",
+   "number": 53299,
+   "title": "ConditionalOtpFormAuthenticator skip-header rule behind isProxyTrusted()"
+  },
+  "53524": {
+   "body_chars": 994,
+   "closing_issues": [
+    {
+     "number": 53522,
+     "title": "ipa-tuura federation does not escape the value in its SCIM search filter"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "Closes #53522\n\nRepro: with the experimental ipa-tuura federation provider, look up a user whose name contains a double quote or a backslash; the SCIM search request carries a filter that is no longer the single `userName eq \"<value>\"` comparison.\nCause: `Ipatuura.setupSearch` formats the looked-up value straight into the filter string literal, while RFC 7644 section 3.4.2.2 defines filter string values as JSON strings.\nFix: JSON-encode the value where the filter is built, so every lookup path (username, email, first/last name) gets it without callers having to sanitize. Plain values produce the same filter as before.\n\nThe module had no unit tests, so this adds the `junit` test dependency the sibling federation modules already use and one test for the filter construction. It fails on main for the quote and backslash cases and passes with the change. Checked at the unit level only; I did not run it against a live ipa-tuura backend.\n\nAI tooling was used to help prepare this change.",
+   "kept": "whole body",
+   "merged": "2026-10-07",
+   "number": 53524,
+   "title": "escape scim filter value in ipatuura user lookup"
+  },
+  "53559": {
+   "body_chars": 455,
+   "closing_issues": [
+    {
+     "number": 53545,
+     "title": "[CVE-2026-105302] SECURITY] Keycloak 26.7.3: User Session Note mapper exposes upstream access tokens to managed clients"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "Fixes a security vulnerability (CVE-2026-105302 / #53545) where OIDC and SAML UserSessionNoteMapper could expose sensitive broker credentials stored in user session notes (such as FEDERATED_ACCESS_TOKEN, FEDERATED_REFRESH_TOKEN, etc.) to unauthorized clients.\n\nCloses #53545\n\nFixed with help of Claude",
+   "kept": "whole body",
+   "merged": "2026-11-05",
+   "number": 53559,
+   "title": "Add validation for blocked session note names in UserSessionNoteMapper"
+  },
+  "53613": {
+   "body_chars": 1993,
+   "closing_issues": [
+    {
+     "number": 53612,
+     "title": "BCFIPS imports only the first certificate from a multi-certificate PEM trust bundle"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "## Summary\n\nWith BCFIPS, `CertificateFactory.generateCertificate()` can consume an entire multi-certificate PEM file when given a non-markable `FileInputStream`. `TruststoreBuilder` then imports only the first certificate without reporting an error.\n\nThis change wraps the input in `BufferedInputStream`, allowing the existing import loop to read each certificate. It also adds a regression test that loads two distinct certificates from one PEM file and verifies both appear in the generated BCFKS truststore in BCFIPS approved-only mode.",
+   "kept": "sections",
+   "merged": "2026-10-13",
+   "number": 53613,
+   "title": "Import all PEM certificates with BCFIPS"
+  },
+  "53627": null,
+  "53758": {
+   "body_chars": 348,
+   "closing_issues": [
+    {
+     "number": 53751,
+     "title": "CVE-2026-107604: Incomplete fix for CVE-2026-89298 - view-clients role allows client secret retrieval via installation providers"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "This also extends the masking to SAML private keys. Those are not persisted any more (see https://github.com/keycloak/keycloak/issues/49239) but existing clients still could contain those.\n\nCloses #53751",
+   "kept": "whole body",
+   "merged": "2026-10-19",
+   "number": 53758,
+   "title": "Mask secrets in client installations when view-only permissions are used"
+  },
+  "53765": {
+   "body_chars": 364,
+   "closing_issues": [
+    {
+     "number": 53695,
+     "title": "SSF: missing per-user authorization in subject management allows any receiver to monitor any realm user"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "Any SSF receiver with ssf.manage could subscribe to security events for every user in the realm, since subjects/add only verified stream ownership. Receiver adds are now gated by ssf.receiverSubjectAddPolicy (AUTHENTICATED by default, ANY, NONE), and can no longer override a subject an administrator explicitly ignored.\n\nFixes #53695\n\nAssisted-by: Claude Opus 5.5",
+   "kept": "whole body",
+   "merged": "2026-10-14",
+   "number": 53765,
+   "title": "Authorize receiver-driven SSF subject adds per subject"
+  },
+  "53852": {
+   "body_chars": 158,
+   "closing_issues": [
+    {
+     "number": 53845,
+     "title": "Ensure all streams are closed"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "Closes #53845",
+   "kept": "whole body",
+   "merged": "2026-11-13",
+   "number": 53852,
+   "title": "Close all streams in the Keycloak production code"
+  },
+  "53858": {
+   "body_chars": 158,
+   "closing_issues": [
+    {
+     "number": 53815,
+     "title": "Unverified broker email can satisfy an organization domain gate"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "Closes #53815",
+   "kept": "whole body",
+   "merged": "2026-10-14",
+   "number": 53858,
+   "title": "Unverified broker email can satisfy an organization domain gate"
+  },
+  "53923": {
+   "body_chars": 429,
+   "closing_issues": [
+    {
+     "number": 52875,
+     "title": "Readiness probe can hang indefinitely and exhaust the dedicated health-check executor when an Oracle DB connection goes stale"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "closes: #52875\n\nTo make this testable in a quarkus integration test where lazyInit may not be called in the infinispan logic, a null check was added. An alternative would be to remove this usage of lazyInit and use postInit instead - with all the needed providers added to depends on.",
+   "kept": "whole body",
+   "merged": "2026-10-19",
+   "number": 53923,
+   "title": "fix: remove the healthcheck managedexecutor bounds"
+  },
+  "54017": {
+   "body_chars": 1125,
+   "closing_issues": [
+    {
+     "number": 53729,
+     "title": "[26.8.0] Startup fails reading generated data/keycloak-truststore.p12: \"Cannot find any provider supporting PBEWithSHA1AndRC2_40\" (writer/reader crypto-provider mismatch, regression vs 26.7.3)"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "## Summary\n\nPublish and honor `javax.net.ssl.trustStoreProvider` when loading system truststores. Preserve explicit SPI and HTTPS truststore loading.",
+   "kept": "sections",
+   "merged": "2026-10-26",
+   "number": 54017,
+   "title": "fix: use configured crypto provider to read generated truststores"
+  },
+  "54062": {
+   "body_chars": 1427,
+   "closing_issues": [
+    {
+     "number": 54046,
+     "title": "Trusted Hosts client registration policy does not constrain post_logout_redirect_uris"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "Closes #54046\n\nThis PR adds `ClientUriField`, a single catalog of the client URI fields with the common code to read and validate them, and makes all validators use it. Existing configuration keys, field names, patterns, wildcard options and the handling of relative URIs, `data:` logos and the `+`, `*`, `-` and `null` markers are unchanged.\n\n- Add `ClientUriField` as the shared list of client URI fields, with common code to read values and run validation.\n- Update `DefaultClientValidationProvider` to use the shared list and keep existing validation rules and error messages.\n- Update `TrustedHostClientRegistrationPolicy` to check all listed URI fields on creation and update, including post-logout redirects.\n- Update `SecureClientUrisExecutor` to also check sector identifier attributes and SAML endpoint and metadata URLs.\n- Update `SamlSecureClientUrisExecutor` to check the shared list for SAML clients, including stored URLs during login and logout.\n- Update `SecureClientUrisPatternExecutor` and its factory to use the shared list while keeping field selection and literal regex matching.\n- Keep existing configuration names, wildcard options and relative URI behavior.\n- Add regression tests and upgrade notes for values that the new checks now reject.",
+   "kept": "whole body",
+   "merged": "2026-11-02",
+   "number": 54062,
+   "title": "Client uris validation improvements"
+  },
+  "54138": {
+   "body_chars": 482,
+   "closing_issues": [],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "Three javadoc blocks in StreamService and one in SecurityEventTokenMapper had become detached from their methods and sat stacked on top of other methods' documentation. Move them back onto the methods they describe, correct the return description of generateVerificationEvent, and give the SsfEventsConfig record a complete javadoc.",
+   "kept": "whole body",
+   "merged": "2026-10-20",
+   "number": 54138,
+   "title": "SSF: reattach orphaned javadoc blocks to their methods"
+  },
+  "54159": {
+   "body_chars": 447,
+   "closing_issues": [
+    {
+     "number": 54122,
+     "title": "SAML endpoint /realms/{realm}/protocol/saml responses are served without browser security headers (clickjacking, no CSP)"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "Return Response synchronously from /protocol/saml GET/POST (including\nartifact resolution) so KeycloakSecurityHeadersFilter can apply realm\nbrowser security headers. Previously @Suspended AsyncResponse closed the\nsession before the filter ran, omitting CSP and X-Frame-Options.\n\nCloses #54122",
+   "kept": "whole body",
+   "merged": "2026-10-30",
+   "number": 54159,
+   "title": "Apply browser security headers on SP-initiated SAML endpoints"
+  },
+  "54194": {
+   "body_chars": 439,
+   "closing_issues": [
+    {
+     "number": 54134,
+     "title": "Authorization endpoint JSON error responses put message text in `error` instead of an OAuth error code"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "Fixes #54134\n\nAuthorization endpoint JSON errors currently put localized message text in `error`. Return an OAuth error code in `error` and the localized message in `error_description` so clients can handle failures reliably.\n\nPreserves existing HTTP statuses, HTML responses, validated redirects, and direct-grant error formatting. Includes upgrade documentation and regression coverage for GET/POST requests and localized descriptions.",
+   "kept": "whole body",
+   "merged": "2026-11-02",
+   "number": 54194,
+   "title": "fix: return OAuth error codes in authorization endpoint JSON responses"
+  },
+  "54297": {
+   "body_chars": 60,
+   "closing_issues": [
+    {
+     "number": 54045,
+     "title": "SSF receiver can bypass an administrator's \"Ignore\" by removing then re-adding a subject (SubjectManagementService.removeSubject)"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "* closes: https://github.com/keycloak/keycloak/issues/54045",
+   "kept": "whole body",
+   "merged": "2026-10-26",
+   "number": 54297,
+   "title": "Keep an admin ignore when an SSF receiver removes the subject"
+  },
+  "54312": {
+   "body_chars": 1351,
+   "closing_issues": [
+    {
+     "number": 54300,
+     "title": "Realm display name placeholder not parsed in web page title"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "The change from #48276 that moved the page title into `FreeMarkerLoginFormsProvider` dropped the message-placeholder resolution the `msg` FreeMarker method applies to its parameters. A realm whose display name is a localization key such as `${myRealmDisplayNameKey}` (defined in the realm localization texts or the theme message bundle) now shows the raw key in the browser tab title, while the same key still resolves in the page header because that path still goes through `msg(\"loginTitleHtml\", ...)`. Reported in #54300, and it is a regression compared to 26.5 and earlier.\n\nThis resolves the display name with `TemplatingUtil.resolveVariables` against the enhanced message bundle before formatting `loginTitle`, which is the same lookup `MessageFormatterMethod` applies to `msg()` parameters. A display name without `${}` placeholders is untouched, and unknown keys keep the existing `TemplatingUtil` fallback behavior.\n\nAdded a regression test to `ThemeSelectorTest` that stores a realm localization text, sets a placeholder display name and asserts the tab title, plus the plain display-name case.\n\nVerified on a locally built distribution: on the pre-fix server the new test fails with title `Sign in to ${myRealmDisplayNameKey}` while the existing `clientOverride` test keeps passing, and with the fix both tests pass (`2/2`).\n\nCloses #54300",
+   "kept": "whole body",
+   "merged": "2026-10-29",
+   "number": 54312,
+   "title": "Resolve placeholders in the realm display name used for the login page title"
+  },
+  "54320": {
+   "body_chars": 1873,
+   "closing_issues": [
+    {
+     "number": 54319,
+     "title": "SSF push outbox stalls when a receiver's error response cannot be stored in LAST_ERROR"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "Closes #54319\n\n`OutboxStore.truncateError` now makes sure `LAST_ERROR` can always be stored:\n\n- it removes U+0000, which PostgreSQL cannot store in text;\n- it limits the message to 2048 UTF-8 bytes instead of 2048 characters, because Oracle (byte semantics) and SQL Server with a UTF-8 collation measure `VARCHAR(2048)` in bytes. It cuts at a code point boundary and keeps the `...` marker.\n\nMessages without U+0000 that fit in 2048 bytes are stored unchanged. No schema change.\n\n`SsfPushDeliveryHandler.truncateDetail` no longer splits a surrogate pair, and its Javadoc now says the final cap is the store's, in UTF-8 bytes.\n\nTests:\n\n- `OutboxStoreTests.recordFailure_storesErrorWithNullCharacterAndMultiByteCharacters`, tagged `@DatabaseTest` so Store IT runs it (disabled on Oracle until #54139, see #54319). Once `recordFailure` succeeds, the drainer tick has nothing to roll back.\n- `recordFailure_bumpsAttemptsAndSchedulesRetryAndTruncatesLongError` now checks the UTF-8 byte length.\n- `SsfPushDeliveryHandlerTruncateDetailTest` (unit test).\n\n| `OutboxStoreTests#recordFailure*` | dev-mem | postgres | mssql |\n|---|---|---|---|\n| without the change | fails (assertion only; H2 stores the value) | fails (`invalid byte sequence for encoding \"UTF8\": 0x00`) | fails (string truncation) |\n| with the change | pass | pass | pass |\n\nEnd to end, before the change, a receiver answering `500` with such a body made the healthy receiver of the same event get the push 10 extra times in 5 s (PostgreSQL with U+0000, SQL Server with 1,100 \u00d7 `\u00e9`). I checked that locally with SSF tests that are not part of this PR, as `ssf/tests/base` runs only on dev-mem in CI.\n\nThis also applies on top of #54139, which keeps `truncateError` as it is.\n\nAI disclosure: Claude Code was used to assist with analysis, reproduction and implementation. I understand every change and can revise it.",
+   "kept": "whole body",
+   "merged": "2026-10-27",
+   "number": 54320,
+   "title": "Store outbox errors that contain null characters or exceed the column in bytes"
+  },
+  "54342": null,
+  "54394": {
+   "body_chars": 294,
+   "closing_issues": [
+    {
+     "number": 54430,
+     "title": "TruststoreBuilder does not work in non-strict mode"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "closes: #54430\n\nOriginal was targeting this at #28526 because of #54171 - but a new issue is warranted as it clearly articulates the scenario.",
+   "kept": "whole body",
+   "merged": "2026-11-02",
+   "number": 54394,
+   "title": "fix: allowing cacerts and passwordless pkcs12 in non-strict"
+  },
+  "54556": {
+   "body_chars": 146,
+   "closing_issues": [
+    {
+     "number": 50085,
+     "title": "Upgrade WebAuthn4j to a version with ML-DSA support"
+    },
+    {
+     "number": 50086,
+     "title": "Add ML-DSA COSE algorithm IDs to WebAuthn policies"
+    },
+    {
+     "number": 52820,
+     "title": "WebAuthn: Update WebAuthnRegister and WebAuthnAuthenticator for ML-DSA"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "- Closes #50085\n- Closes #50086\n- Closes #52820\n- 0.32.0 version uses Jackson 3, so we need to go with that\n- In the process of productization",
+   "kept": "whole body",
+   "merged": "2026-11-26",
+   "number": 54556,
+   "title": "Upgrade WebAuthn4j to 0.32.0 with ML-DSA support"
+  },
+  "54774": {
+   "body_chars": 2748,
+   "closing_issues": [
+    {
+     "number": 54744,
+     "title": "Periodic user storage sync tasks are not cancelled when the realm is deleted"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "## What was changed\n\nWhen a realm with a user storage provider (e.g. LDAP) that has periodic full or changed users sync enabled was deleted, its `UserStorageSyncTask` timers stayed scheduled and kept failing with `ModelIllegalStateException: Realm with id ... not found` once per period until restart. This PR implements both fixes suggested in the issue analysis:\n\n### 1. Systemic fix: realm removal cancels the tasks\n\n* `JpaRealmProvider.removeRealm` now calls `session.users().preRemove(realm, component)` for every `UserStorageProvider` component of the realm \u2014 the same call `RealmAdapter.removeComponent` makes. This way `UserStorageManager.preRemove(RealmModel, ComponentModel)` fires `StoreSyncEvent(removed=true)` for each provider, and the timers are cancelled when the removal transaction commits.\n* `UserStorageEventListener` previously returned early in its `StoreSyncEvent` branch (and in the cluster-event branch) when the realm could not be found \u2014 which is exactly the situation right after a realm removal, so the event was swallowed. It now still cancels the tasks for the removed provider in that case and notifies the other cluster nodes (`notifyStoreSyncClusterUpdate` now takes `realmId` so it works without a loaded realm).\n\n### 2. Defensive fix: self-cancel on the next tick\n\n* `UserStorageSyncTask.getStorageModel` now calls `cancel(session)` in the `realm == null` branch, the same way the `component == null` branch already does. Even if the event path is missed (e.g. a node that was down during the notification), a task fires at most once after the realm is deleted instead of once per period.",
+   "kept": "sections",
+   "merged": "2026-11-09",
+   "number": 54774,
+   "title": "Cancel periodic user storage sync tasks when the realm is removed"
+  },
+  "54830": {
+   "body_chars": 1336,
+   "closing_issues": [
+    {
+     "number": 54829,
+     "title": "Log multi-line output of the managed Keycloak server in the test framework as a single record"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "Closes #54829\n\nParsing structured JSON output avoids the buffering and timer heuristics that reassembling multi-line plain-text records would need, and adds no delay when the server stops.\n\n**Decisions and assumptions**\n\n* The managed server is always started with ECS JSON console logging, overriding any `KC_LOG_CONSOLE_OUTPUT` and `KC_LOG_CONSOLE_JSON_FORMAT` in the environment, as the output handler depends on its documented field names.\n* A line is treated as a record only if it is a JSON object with a textual `message` and `log.logger`, a known `log.level`, and a textual `error.stack_trace` if present. Everything else, including JSON that merely contains a `message`, is logged unchanged at INFO so no output is lost.\n* Records are logged under `managed.keycloak.<original logger name>`. Child loggers inherit the level of `managed.keycloak`, so the configured test log filter behaves as before, and this follows the `managed.keycloak.<index>` naming of the clustered server.\n* The \"started in\" detection also runs on plain lines as a fallback.\n* `ManagedServerLogTest` is skipped unless the distribution server is selected, and when `KC_TEST_SERVER_REUSE=true`, as the output of a re-used server is not read by the current JVM. The default server is `distribution`, so the test runs in the regular \"Test Framework\" CI job.",
+   "kept": "whole body",
+   "merged": "2026-11-11",
+   "number": 54830,
+   "title": "Log multi-line output of the managed Keycloak server as a single record"
+  },
+  "54948": {
+   "body_chars": 163,
+   "closing_issues": [
+    {
+     "number": 54712,
+     "title": "[CVE-2026-92856] Keycloak SAML Identity Broker Ignores `ProxyRestriction`, Allowing Forbidden Downstream Assertion Issuance"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "Closes #54712",
+   "kept": "whole body",
+   "merged": "2026-11-10",
+   "number": 54948,
+   "title": "Reject SAML assertions with an unsupported ProxyRestriction condition"
+  },
+  "55315": {
+   "body_chars": 467,
+   "closing_issues": [
+    {
+     "number": 51619,
+     "title": "Unify padding and spacing across login and welcome themes"
+    },
+    {
+     "number": 55313,
+     "title": "Default welcome theme extends new login theme"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "- Closes #55313\n- https://github.com/keycloak/keycloak/issues/51619\n\nThe UI is consistent with the Login UI:\n<img width=\"1005\" height=\"1386\" alt=\"image\" src=\"https://github.com/user-attachments/assets/3ee7872f-199e-419c-bd6d-388fd085e74d\" />\n\n@edewit @vaceksimon @kathari00 Could you please check it? Thanks!",
+   "kept": "whole body",
+   "merged": "2026-11-19",
+   "number": 55315,
+   "title": "Default welcome theme extends new login theme"
+  },
+  "55328": {
+   "body_chars": 159,
+   "closing_issues": [
+    {
+     "number": 54684,
+     "title": "Prohibit same field names in polymorphic representations"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "closes: #54684",
+   "kept": "whole body",
+   "merged": "2026-11-25",
+   "number": 55328,
+   "title": "fix: adding a check to prevent path collisions"
+  },
+  "55424": {
+   "body_chars": 788,
+   "closing_issues": [
+    {
+     "number": 50667,
+     "title": "[OID4VP] Support for multi-credential DCQL"
+    },
+    {
+     "number": 55456,
+     "title": "[Security] Keycloak OID4VP identity provider: cross-issuer account takeover (experimental feature oid4vc-vp)"
+    }
+   ],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "Closes #50667\nCloses #55456\n\nAdds support to request multiple credentials and define credential sets (part of DCQL).\nAlso improves the Admin UI for OID4VP identity providers to support these features a lot more intuitively:\n\n<img width=\"1071\" height=\"897\" alt=\"image\" src=\"https://github.com/user-attachments/assets/8d0b4afc-761d-418f-ac68-f86cc21dade5\" />\n\n<img width=\"1083\" height=\"723\" alt=\"image\" src=\"https://github.com/user-attachments/assets/f0cfc6ca-6d75-418f-8d80-9b5bd3690d16\" />\n\n<img width=\"1099\" height=\"691\" alt=\"image\" src=\"https://github.com/user-attachments/assets/b014714a-d10b-4878-888b-909b1c9079fe\" />",
+   "kept": "whole body",
+   "merged": "2026-11-26",
+   "number": 55424,
+   "title": "[OID4VP] Add Multi-Credential Support"
+  },
+  "694": {
+   "body_chars": 0,
+   "closing_issues": [],
+   "fetched_at": "2026-11-28T20:15:30Z",
+   "intent_text": "",
+   "kept": "empty",
+   "merged": "2014-09-12",
+   "number": 694,
+   "title": "Fixes to KEYCLOAK-682"
+  }
+ },
+ "slug": "keycloak/keycloak",
+ "version": 1
+}

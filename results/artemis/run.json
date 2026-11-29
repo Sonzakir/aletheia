@@ -1,0 +1,162 @@
+{
+ "cold": {
+  "analyze_s": 93.3,
+  "cpus": 10,
+  "date": "2026-11-28 20:47",
+  "drift_s": 197.3,
+  "head": "d8fc4519563de28366e80edd77d2020a2c7a5157",
+  "judge": {
+   "caches_at_start": [],
+   "date": "2026-11-29 01:45",
+   "head": "d8fc4519563de28366e80edd77d2020a2c7a5157",
+   "judge_seconds": 529.5,
+   "llm": {
+    "cache_hits": 0,
+    "calls": 58,
+    "errors": 11,
+    "ledger": "llm_usage_cold.json",
+    "model": "gpt-6-luna",
+    "tokens_in": 115027,
+    "tokens_out": 28324,
+    "usd": 0.030514
+   },
+   "llm_cache_entries_at_start": 0,
+   "load": [
+    [
+     3.45,
+     3.86,
+     3.76
+    ],
+    [
+     5.67,
+     4.67,
+     4.25
+    ]
+   ],
+   "seconds": 595.1
+  },
+  "llm_cache_entries_at_start": 0,
+  "llm_calls": 12,
+  "llm_usage": {
+   "completion_tokens": 4018,
+   "cost": 0.008266,
+   "prompt_tokens": 49116
+  },
+  "load": [
+   [
+    1.11,
+    1.44,
+    1.47
+   ],
+   [
+    1.39,
+    1.48,
+    1.48
+   ],
+   [
+    1.23,
+    1.39,
+    1.44
+   ]
+  ],
+  "out_empty": true,
+  "seconds": 290.6
+ },
+ "cold_start": false,
+ "drift_seconds": 224.3,
+ "head": "d8fc4519563de28366e80edd77d2020a2c7a5157",
+ "llm_calls_this_run": 0,
+ "llm_top": 10,
+ "llm_usage_this_run": {
+  "completion_tokens": 0,
+  "cost": 0.0,
+  "prompt_tokens": 0
+ },
+ "repo_path": "/private/tmp/ra/Artemis",
+ "robust": {
+  "against_sha": "16bc1008ed10c913658d183d00d5e7b04cd6e234",
+  "fix_first": {
+   "a": "93eba08f0530257383bf23c00d3a258b9a2b4e52",
+   "head": "d8fc4519563de28366e80edd77d2020a2c7a5157",
+   "identical": true,
+   "judge_hash": "fcf9b103a05205f1",
+   "judge_top": [
+    "file:4354d112",
+    "file:0dc58104",
+    "file:6f4670d4",
+    "file:d7384177",
+    "file:ae9671fb"
+   ],
+   "matches_judge_json": true,
+   "method": "`repojudge judge` in separate processes (PYTHONHASHSEED 1, 2), LLM off, GitHub answers and caches frozen from OUT; top = the judge top 5 in DEC-003 order, hash = the judge result hash",
+   "runs": [
+    {
+     "a": "93eba08f0530257383bf23c00d3a258b9a2b4e52",
+     "b": "d8fc4519563de28366e80edd77d2020a2c7a5157",
+     "hash": "fcf9b103a05205f1",
+     "pid": 11841,
+     "run_id": "2eb89d81172f",
+     "seconds": 71.3,
+     "seed": 1,
+     "started": "2026-11-29T00:45:20.764990+00:00",
+     "top": [
+      "file:4354d112",
+      "file:0dc58104",
+      "file:6f4670d4",
+      "file:d7384177",
+      "file:ae9671fb"
+     ]
+    },
+    {
+     "a": "93eba08f0530257383bf23c00d3a258b9a2b4e52",
+     "b": "d8fc4519563de28366e80edd77d2020a2c7a5157",
+     "hash": "fcf9b103a05205f1",
+     "pid": 13965,
+     "run_id": "7354839baea1",
+     "seconds": 71.5,
+     "seed": 2,
+     "started": "2026-11-29T00:46:32.066677+00:00",
+     "top": [
+      "file:4354d112",
+      "file:0dc58104",
+      "file:6f4670d4",
+      "file:d7384177",
+      "file:ae9671fb"
+     ]
+    }
+   ]
+  },
+  "head": "d8fc4519563de28366e80edd77d2020a2c7a5157",
+  "same_commit": {
+   "same_order": true,
+   "top10_jaccard": 1.0
+  },
+  "top10": [
+   "cycle:169f0d24",
+   "cycle:3abef270",
+   "cycle:03d57ab2",
+   "complex_function:a4337b83",
+   "complex_function:2ccf3e78",
+   "quick_win:0911b9b5",
+   "quick_win:32f9268b",
+   "complex_function:8327ea96",
+   "hotspot_file:3181d534",
+   "quick_win:cce89925"
+  ],
+  "vs_HEAD~20": {
+   "same_order": false,
+   "top10_jaccard": 0.818
+  }
+ },
+ "seconds": 53.2,
+ "stages_cache": "warm (LLM cache hit)",
+ "stages_s": {
+  "1_repository": 5.0,
+  "2_parse": 46.8,
+  "3_model": 0.8,
+  "4+7_visualize_explain": 0.8,
+  "5_analyze": 0.7,
+  "6_llm": 0.0
+ },
+ "window_months": 6
+}

@@ -1,0 +1,59 @@
+{
+ "calls": 15,
+ "est_tokens_in": 7647,
+ "est_tokens_out": 2250,
+ "est_usd": {
+  "claude-haiku-5-5": 0.002245,
+  "claude-sonnet-5-5": 0.037794,
+  "gpt-5-mini": 0.006412
+ },
+ "heuristic": "input = ceil(chars / 4); output = 150 per call",
+ "prompts": [
+  {
+   "est_tokens_in": 508,
+   "est_tokens_out": 150,
+   "finding": "unstable_interface:028797c9",
+   "prompt_sha": "70aaa44903dacc9d",
+   "samples": 3,
+   "title": "Unstable interface: instance-ai-approval.schema.ts",
+   "user": "{\"evidence\": [{\"code\": \"    7  export const DATA_TABLE_CHANGE_SEVERITY = {\", \"end\": 7, \"file\": \"packages/@n8n/api-types/src/schemas/instance-ai-approval.schema.ts\", \"start\": 7, \"why\": \"34 dependents, 8 change with it\"}, {\"code\": \" 1080  export {\", \"end\": 1080, \"file\": \"packages/@n8n/api-types/src/index.ts\", \"start\": 1080, \"why\": \"imports instance-ai-approval.schema.ts, co-changed 5x\"}, {\"code\": \"    3  import {\", \"end\": 3, \"file\": \"packages/@n8n/api-types/src/schemas/instance-ai.schema.ts\", \"start\": 3, \"why\": \"imports instance-ai-approval.schema.ts, co-changed 4x\"}, {\"code\": \"    8  import { instanceAiApprovalAskReasonSchema } from '@n8n/api-types';\", \"end\": 8, \"file\": \"packages/@n8n/instance-ai/src/approval-review/approval-review.ts\", \"start\": 8, \"why\": \"imports instance-ai-approval.schema.ts, co-changed 2x\"}], \"facts\": {\"co_changing_dependents\": 8, \"examples\": [\"packages/@n8n/api-types/src/index.ts\", \"packages/@n8n/api-types/src/schemas/instance-ai.schema.ts\", \"packages/@n8n/instance-ai/src/approval-review/approval-review.ts\", \"packages/@n8n/instance-ai/src/approval-review/pending-approval.ts\", \"packages/@n8n/instance-ai/src/stream/map-chunk.ts\", \"packages/@n8n/instance-ai/src/types.ts\", \"packages/frontend/editor-ui/src/features/ai/instanceAi/alwaysAllow.ts\", \"packages/frontend/editor-ui/src/features/ai/instanceAi/approvalDetails.ts\"], \"fan_in\": 34}, \"kind\": \"unstable_interface\", \"title\": \"Unstable interface: instance-ai-approval.schema.ts\"}"
+  },
+  {
+   "est_tokens_in": 499,
+   "est_tokens_out": 150,
+   "finding": "file:59bb4840",
+   "prompt_sha": "7908ac482d8ddbc1",
+   "samples": 3,
+   "title": "dto.ts: crossing, unstable interface",
+   "user": "{\"evidence\": [{\"code\": \"   59  export class AgentsSettingsDto extends Z.class({\", \"end\": 59, \"file\": \"packages/@n8n/api-types/src/agents/dto.ts\", \"start\": 59, \"why\": \"fan-in 56, fan-out 19, co-changes both ways\"}, {\"code\": \"   24  export * from './dto';\", \"end\": 24, \"file\": \"packages/@n8n/api-types/src/agents/index.ts\", \"start\": 24, \"why\": \"imports dto.ts, co-changed 13x\"}, {\"code\": \"   33  import { clientMintedAgentIdSchema } from '../agents/dto';\", \"end\": 33, \"file\": \"packages/@n8n/api-types/src/schemas/instance-ai.schema.ts\", \"start\": 33, \"why\": \"imports dto.ts, co-changed 4x\"}, {\"code\": \"   20  import type {\", \"end\": 20, \"file\": \"packages/@n8n/instance-ai/src/types.ts\", \"start\": 20, \"why\": \"imports dto.ts, co-changed 3x\"}], \"facts\": {\"crossing\": {\"co_in\": 31, \"co_out\": 5, \"fan_in\": 56, \"fan_out\": 19}, \"unstable_interface\": {\"co_changing_dependents\": 31, \"examples\": [\"packages/@n8n/api-types/src/agents/index.ts\", \"packages/@n8n/api-types/src/schemas/instance-ai.schema.ts\", \"packages/@n8n/instance-ai/src/types.ts\", \"packages/cli/src/modules/agents/agent-chat.controller.ts\", \"packages/cli/src/modules/agents/agent-draft.contracts.ts\", \"packages/cli/src/modules/agents/agent-execution.service.ts\", \"packages/cli/src/modules/agents/agent-integrations.controller.ts\", \"packages/cli/src/modules/agents/agent-mcp-access.service.ts\"], \"fan_in\": 56}}, \"kind\": \"crossing\", \"title\": \"dto.ts: crossing, unstable interface\"}"
+  },
+  {
+   "est_tokens_in": 531,
+   "est_tokens_out": 150,
+   "finding": "file:ca778acd",
+   "prompt_sha": "14a198d3f72e9a39",
+   "samples": 3,
+   "title": "frontend-settings.ts: crossing, hidden coupling, unstable interface",
+   "user": "{\"evidence\": [{\"code\": \"   84  export interface FrontendSettings {\", \"end\": 84, \"file\": \"packages/@n8n/api-types/src/frontend-settings.ts\", \"start\": 84, \"why\": \"fan-in 23, fan-out 7, co-changes both ways\"}, {\"code\": \"    7  export * from './frontend-settings';\", \"end\": 7, \"file\": \"packages/@n8n/api-types/src/index.ts\", \"start\": 7, \"why\": \"imports frontend-settings.ts, co-changed 28x\"}, {\"code\": \"    5  import type {\", \"end\": 5, \"file\": \"packages/cli/src/events/maps/relay.event-map.ts\", \"start\": 5, \"why\": \"imports frontend-settings.ts, co-changed 2x\"}, {\"code\": \"    1  import type { FrontendModuleSettings } from '@n8n/api-types';\", \"end\": 1, \"file\": \"packages/cli/src/modules/knowledge/knowledge.module.ts\", \"start\": 1, \"why\": \"imports frontend-settings.ts, co-changed 2x\"}], \"facts\": {\"crossing\": {\"co_in\": 10, \"co_out\": 3, \"fan_in\": 23, \"fan_out\": 7}, \"modularity_violation\": {\"co_changes\": 3, \"modules\": [\"client/@n8n/api-types\", \"client/@n8n/config\"]}, \"unstable_interface\": {\"co_changing_dependents\": 10, \"examples\": [\"packages/@n8n/api-types/src/index.ts\", \"packages/cli/src/events/maps/relay.event-map.ts\", \"packages/cli/src/modules/knowledge/knowledge.module.ts\", \"packages/cli/src/modules/scim/scim.module.ts\", \"packages/cli/src/services/frontend.service.ts\", \"packages/frontend/@n8n/frontend-test-utils/src/defaults.ts\", \"packages/frontend/@n8n/stores/src/settings.store.ts\", \"packages/frontend/editor-ui/src/Interface.ts\"], \"fan_in\": 23}}, \"kind\": \"crossing\", \"title\": \"frontend-settings.ts: crossing, hidden coupling, unstable interface\"}"
+  },
+  {
+   "est_tokens_in": 420,
+   "est_tokens_out": 150,
+   "finding": "unstable_interface:71c9e333",
+   "prompt_sha": "871b25d464d69db6",
+   "samples": 3,
+   "title": "Unstable interface: mcp.schema.ts",
+   "user": "{\"evidence\": [{\"code\": \"    5  export const MCP_APPS_FLAG = '087_mcp_apps';\", \"end\": 5, \"file\": \"packages/@n8n/api-types/src/schemas/mcp.schema.ts\", \"start\": 5, \"why\": \"12 dependents, 5 change with it\"}, {\"code\": \"  911  export {\", \"end\": 911, \"file\": \"packages/@n8n/api-types/src/index.ts\", \"start\": 911, \"why\": \"imports mcp.schema.ts, co-changed 14x\"}, {\"code\": \"    1  import {\", \"end\": 1, \"file\": \"packages/cli/src/modules/mcp/mcp-protected-resource.ts\", \"start\": 1, \"why\": \"imports mcp.schema.ts, co-changed 10x\"}, {\"code\": \"    1  import type { McpScope } from '@n8n/api-types';\", \"end\": 1, \"file\": \"packages/cli/src/modules/mcp/mcp-scopes.ts\", \"start\": 1, \"why\": \"imports mcp.schema.ts, co-changed 12x\"}], \"facts\": {\"co_changing_dependents\": 5, \"examples\": [\"packages/@n8n/api-types/src/index.ts\", \"packages/cli/src/modules/mcp/mcp-protected-resource.ts\", \"packages/cli/src/modules/mcp/mcp-scopes.ts\", \"packages/cli/src/modules/mcp/mcp.service.ts\", \"packages/cli/src/modules/oauth-server/oauth-server.service.ts\"], \"fan_in\": 12}, \"kind\": \"unstable_interface\", \"title\": \"Unstable interface: mcp.schema.ts\"}"
+  },
+  {
+   "est_tokens_in": 591,
+   "est_tokens_out": 150,
+   "finding": "file:cdb1e722",
+   "prompt_sha": "5ef5f25ea8830edd",
+   "samples": 3,
+   "title": "instance-ai-settings.service.ts: crossing, unstable interface",
+   "user": "{\"evidence\": [{\"code\": \"  284  export class InstanceAiSettingsService {\", \"end\": 284, \"file\": \"packages/cli/src/modules/instance-ai/instance-ai-settings.service.ts\", \"start\": 284, \"why\": \"fan-in 18, fan-out 36, co-changes both ways\"}, {\"code\": \"   52  import type { AdminCredentialSelection as InstanceAiCredentialSelection } from '@/modules/instance-ai/instance-ai-settings.service';\", \"end\": 52, \"file\": \"packages/cli/src/events/maps/relay.event-map.ts\", \"start\": 52, \"why\": \"imports instance-ai-settings.service.ts, co-changed 2x\"}, {\"code\": \"   24  import { InstanceAiSettingsService } from './instance-ai-settings.service';\", \"end\": 24, \"file\": \"packages/cli/src/modules/instance-ai/instance-ai-model.service.ts\", \"start\": 24, \"why\": \"imports instance-ai-settings.service.ts, co-changed 6x\"}, {\"code\": \"   20  import {\", \"end\": 20, \"file\": \"packages/cli/src/modules/instance-ai/instance-ai-setup-telemetry.service.ts\", \"start\": 20, \"why\": \"imports instance-ai-settings.service.ts, co-changed 2x\"}], \"facts\": {\"crossing\": {\"co_in\": 10, \"co_out\": 9, \"fan_in\": 18, \"fan_out\": 36}, \"unstable_interface\": {\"co_changing_dependents\": 10, \"examples\": [\"packages/cli/src/events/maps/relay.event-map.ts\", \"packages/cli/src/modules/instance-ai/instance-ai-model.service.ts\", \"packages/cli/src/modules/instance-ai/instance-ai-setup-telemetry.service.ts\", \"packages/cli/src/modules/instance-ai/instance-ai-verification.service.ts\", \"packages/cli/src/modules/instance-ai/instance-ai.adapter.service.ts\", \"packages/cli/src/modules/instance-ai/instance-ai.controller.ts\", \"packages/cli/src/modules/instance-ai/instance-ai.module.ts\", \"packages/cli/src/modules/instance-ai/instance-ai.service.ts\"], \"fan_in\": 18}}, \"kind\": \"crossing\", \"title\": \"instance-ai-settings.service.ts: crossing, unstable interface\"}"
+  }
+ ],
+ "system": "You review software architecture. You get facts from static analysis and the exact code lines behind them (each code line starts with its line number). Write ONE judgment (max 2 sentences): what design problem these facts indicate, why it matters, and what to fix first. Use only the given facts and code. Copy numbers verbatim from the facts; never round them or compute new ones. Cite only line ranges that appear in the code you were given. Reply as JSON: {\"judgment\": str, \"cited\": [{\"file\": str, \"start\": int, \"end\": int}], \"confidence\": \"low\"|\"medium\"|\"high\"}"
+}

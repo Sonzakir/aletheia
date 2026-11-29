@@ -1,0 +1,29 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+out/
+.venv/
+__pycache__/
+.llm_cache/
+ai_risk_cache.json.gz
+
+# orchestration runtime
+orchestration/HEARTBEAT
+orchestration/logs/
+orchestration/resume.pid
+orchestration/STOP
+
+# secrets
+.env
+scripts/node_modules/
+
+# design-tool scratch
+.impeccable/
+PRODUCT.md

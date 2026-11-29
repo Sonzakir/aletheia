@@ -1,0 +1,11 @@
+# Directive (condensed from Soner's master directive, 2026-11-28 02:43)
+- Mission: win hackaTUM 2026 CHECK24 "visualise and judge a codebase" (1st place). Autonomous orchestrator; Soner is asleep, does not answer questions, decide + log + continue.
+- Loop until told to stop: ASSESS → RESEARCH → IDEATE → CHALLENGE → PRIORITIZE → DISPATCH → IMPLEMENT → TEST → REVIEW → INTEGRATE → REASSESS.
+- Use Codex (`codex exec`) heavily while its quota lasts; on limit/errors switch to Claude subagents, don't retry.
+- Zero AI slop: no chatbots, no generic dashboards, no meaningless metrics. One great capability > ten mediocre.
+- Every feature: own branch `soner/feat-*` + worktree `~/Vaults/HackaTUM-wt/<feat>`, tests, independent review, merge into integration branch `soner/counterproof-code` only when green.
+- Credentials (CHECK24 LLM key) arrive tomorrow: build full integration + mocks + `.env.example`; never fake API results as real.
+- Distinguish verified / mocked / externally blocked. Never claim untested things work.
+- Deliverable by morning: polished end-to-end product, 3 repos analysed, tests, README/run docs, demo flow, pitch of the innovation.
+- Soner's extra rules: update the vault (`06-Agents/runs/orchestrator-2026-11-28-Soner.md`) so he can see what was built and how to run/see it. **Never delete or modify Samet's branches (`samet/*`).**
+- Periodic adversarial reviews (skeptical judge, architect, designer, ML researcher, rival team, first-time user).

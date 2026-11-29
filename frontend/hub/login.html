@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aletheia · sign in</title>
+<link rel="stylesheet" href="/hub/aletheia.css">
+<link rel="stylesheet" href="/hub/hub.css">
+<script src="/hub/login.js" defer></script>
+</head>
+<body class="hb">
+<header class="top">
+  <div class="top-id">
+    <svg class="mark" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.25" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="10" cy="10" r="3.4" fill="currentColor"/></svg>
+    <span class="brand">Aletheia</span>
+  </div>
+</header>
+<main class="hb-main hb-center">
+  <form class="hb-card hb-login" id="login-form" novalidate>
+    <h1 class="hb-h1">Sign in</h1>
+    <p class="hb-sub">Repository analysis on this computer. Accounts are created in the terminal.</p>
+    <label class="hb-field"><span>User name</span>
+      <input id="login-user" name="user" autocomplete="username" required autofocus></label>
+    <label class="hb-field"><span>Password</span>
+      <input id="login-password" name="password" type="password" autocomplete="current-password" required></label>
+    <p class="hb-error" id="login-error" role="alert" hidden></p>
+    <p class="hb-note" id="login-nousers" hidden>No account yet. Stop the hub and run <code>repojudge hub --add-user NAME</code>, then start it again.</p>
+    <button class="hb-btn hb-primary" id="login-submit" type="submit">Sign in</button>
+  </form>
+</main>
+</body>
+</html>

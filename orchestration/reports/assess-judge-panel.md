@@ -1,0 +1,50 @@
+# Adversarial panel: Counterproof / repojudge (stable-main 313a305, results/ from 555e3c0)
+Personas: P1 CHECK24 judge (10 min) · P2 architect · P3 UX designer · P4 AI/ML researcher · P5 rival team · P6 first-time user.
+Checked in the browser (served results/, clicked the Artemis #1 evidence) and in judge.md/json, selftest.json, guardrails, llm_plan.json.
+
+## Scores (1-10)
+- **Actionability 5**: Artemis top 4 are FIX with a "copy the repo's own pattern" fix and an ArchUnit test (good). But 4/5 Keycloak and 5/5 n8n top findings are DECISION NEEDED, n8n has 2 FIX out of 597 and 0 guardrails, and their "Fix" block only lists open PRs.
+- **Traceability 5**: clicks open the code at SHA B, light up the module and link to GitHub. But 1,484 Artemis evidence items ("grounds") cite `:1`. Clicking `FileUploadSubmissionResource.java:1–41` shows the package line and imports, not the 8 routes or 4 services.
+- **Understandability 4**: "Start here: 5 steps" is a good idea. But the map folds 61 modules into "other" (431.9k LOC, the biggest box). "Largest module" has 3 answers (hyperion 59.5k / web:programming 68.3k / map hyperion 71.9k). n8n's backend `packages/cli` is labelled `client/src`. Heavy jargon (list below).
+- **Robustness 6**: a cached re-run gives the same hash. Our own numbers show a fragile ranking: dropping one of 5 ranking criteria leaves top-10 overlap (RBO) at only 0.06–0.29 (Keycloak "interest" 0.0). #1 is #1 in 35/100 weightings, and the rank intervals are 1–39 and 1–57. Keycloak/n8n hashes changed against the morning runs (results/README.md).
+- **Efficiency 4**: "0 tokens, $0" on all 3 repos. The LLM judge stage (slides 10–12) is absent, so we never show where AI adds value. A fresh run takes 545–614 s, mostly one `gh` call per PR.
+- **Bonus (before/after) 6**: "Today's rules applied to March 2025" (Artemis 201 → 1, each rule with PR + date) is strong. The AI-risk part is one bar: "AI co-author trailers 4/282".
+
+## Top 10 weaknesses (by judging impact)
+1. **No LLM judgment, token usage = 0** (judge.md "LLM off (no key)" ×3). The brief wants an LLM judgment on top of the facts (slide 12) and token usage per analysis. Cards show citation lists, not a judgment sentence. Fix: get the team key (or use the existing ANTHROPIC_API_KEY path), run all 3 repos with Haiku/Sonnet (<$1 total), show the paragraph on each card and in judge.md. **S** · P1 P4 P5
+2. **Evidence points at imports, not the problem.** All top-5 grounds are `:1`/`:1–41`. The real proof ("7 repositories imported") exists only in the comment of `guardrails/file-4354d112.java`. llm_plan.json sends lines 1–41 (imports) as "the exact code lines", so even the LLM could only cite imports. Fix: cite constructor-injection lines (services), `@*Mapping` lines (routes), repository import lines and the biggest method (WMC, a complexity sum). report.md already has real ranges, e.g. `Salesforce.node.ts:1125-3378`. **M** · P1 P2 P4 P6
+3. **Two contradicting products on one page.** The Architecture tab shows "Overall 47/100" and "Modularity 12/100", plus its own "Fix first #1: Cycle across 34 modules". The header says "Findings 998"; the Judge says 519. Devpost says "Instead of one 0–100 score". Fix: remove the scores, label the tab "raw map", and keep one "Fix first" list and one set of counts. **S** · P1 P3 P5 P6
+4. **"Fix first" is mostly not a fix.** Keycloak's #1 and n8n's #1 are DECISION NEEDED under a "fix first" headline and with an empty fix. Fix: split into "Fix (n)" and "Decide (n)". Give each DECISION one concrete question and option, e.g. "split AuthenticationManager (WMC 314, fan-in 80) into session vs token parts?". **M** · P1 P2
+5. **The verdict does not answer "better or worse?"** It leads with noise: "less local changes (2.106 -> 2.132)" (+1%), Keycloak "more local changes (1.653 -> 1.63)", unclear grammar. Artemis "better governed" hides "largest tangle 6 → 11 modules". Fix: one plain sentence per repo saying better/worse/mixed from the 2–3 strongest bars, and drop deltas under 5%. **S** · P1 P3 P6
+6. **The AI-risk tiebreaker is barely used.** n8n: 543/1271 commits touching the top findings carry AI trailers, and all 5 top findings were "born" after A in the agents/instance-ai modules. That story appears nowhere in the verdict. Fix: a bonus panel comparing AI-trailer and other commits on finding births, churn and fix-commit rate, plus an n8n headline "new hotspots = AI-agent code". **M** · P1 P4 P5
+7. **Our own numbers say the ranking is shaky** (see Robustness). A rival will say "your top 5 is a coin toss". Fix: present a "stable set" (in the top 5 in ≥40/100 weightings). Show top-5 overlap for B vs B−7 days. Replace "RBO" with "x of 10 stay". **M** · P4 P5
+8. **Weak #1 on the shared repo (direct comparison with all 10 teams).** FileUploadSubmissionResource is 463 LOC, 8 routes and 4 services, one of them AuthorizationCheckService, which almost every controller injects. Its "hidden coupling" partners are the sibling Programming/Modeling/Text submission classes (parallel by design). The team rule it cites ("should not execute business logic") does not match the claim "too many services". Fix: skip cross-cutting services, treat same-pattern siblings as expected co-change, and lead with the repository-access breach. **M** · P2 P5
+9. **The self-test is easy and circular.** The mutated run had only 4 survivors and 545 suppressed (selftest.json), so "4/4, 0 false alarms" is close to guaranteed. The plants copy our own detector rules, n=4, one seed, Artemis only. module_rule_break is rank 2 yet not in the top 5. Fix: plant into the real A→B window, report each plant's rank among the ~519, use ≥5 seeds plus Keycloak, and state the limits. **M** · P4 P5
+10. **Stale and broken polish.** Raw MDX `<Callout variant={CalloutVariant.danger}>` in Decisions. Empty "declared-dependency rule" table on Artemis (0→0, no rows). "Boundaries locked: 0 new module-access rule(s): " (Keycloak, n8n). Duplicate timeline items (hyperion, calendar, videosource ×2). Off-topic "PR says:" quotes (weaviate-cli, "malicious-looking participation"). results/ predate the what-if/appeal merge (0 hits in index.html). The demo path `HackaTUM-wt/results/results/` no longer exists. Fix: rerun all 3 after the last merge, strip MDX, hide empty sections, dedupe. **S** · P3 P5 P6
+
+## Most impressive thing
+"Today's rules applied to March 2025" (Artemis): 12 ArchUnit module rules added after A, each with PR and date, and import lines breaking them went 201 → 1. That is "drift is a decision, and it delivered", backed by checkable evidence, and it hits the tiebreaker. **Not visible in 30 s:** the verdict only says "module rules 0 -> 12", and the demo reaches the table at 1:35 (step 5, behind "Decisions"). Put "201 → 1 since the team locked 12 boundaries" in the verdict and open the demo with it.
+Second: the Appeals list with its reasons ("317 tempting findings we rejected"). It makes the short list believable, but the funnel does not add up: 1,463 − 519 − 317 = 627 candidates unexplained (Keycloak 207, n8n 390). Say "627 merged into same-file findings".
+
+## Confusing / jargon-heavy for a newcomer (exact labels seen)
+- Smell names: "promiscuous controller", "brain controller", "brain repository", "fat repository", "god class", "crossing", "unstable interface", "hidden coupling", "ungoverned integration surface", "spreading modules".
+- Card labels: "Warrant: 3 of 3 witnesses", "Published rule", "History cost", "Genealogy vs A: worsened/born", "tier 1", "developer-perceived severity 4/5" (no source given).
+- Ranking terms: "Rank interval 1–39 over history resamples (uncertain)", "Pareto tiers … SMAA", "Leave-one-criterion-out RBO", "SMAA 7, bootstrap 11", "Result hash".
+- Raw field names: "worse on interest, trend", "worse on witnesses, neg_effort", "blast".
+- Metrics: "WMC 57 > repo bar 46", "fan-in/fan-out", "co-changes both ways", "impact zone 11336 files", "Precision: fast".
+- Rule terms: "transitive-only", "leaves-package", "sanctioned exception(s)", "Frozen at B", "preventive lock", "locked with debt left", "Self-admitted debt", "service-level tangle", "modules per feature commit".
+- Citations with no explanation: "(Infer: >70% vs ~0% from lists)", "Mo et al., TSE 2021", "Aniche et al., EMSE 2018", "Khosravani & Mockus 2026". "A"/"B" are never defined on screen.
+- Two "Fix first" lists and two finding counts (998 vs 519) with no explanation of which one to trust.
+
+## Claims the outputs do not support
+- Demo script, n8n: "most suspects go to Appeals because the team already froze its known debt in a baseline file". Only 2 of 2,466 appeals cite the baseline; 2,332 are "not hidden: declared package dependency".
+- Devpost/README: "not a made-up 0–100 score". The same index.html shows "Overall 47/100" (Architecture tab).
+- README/judge.md: "ready-to-merge" guardrails. The guardrail file itself says "it fails until FileUploadSubmissionResource delegates to services".
+- Devpost: "click any file:line to read the code" plus "every citation verified". Verified, but mostly line 1, where the code shown is imports and not the cause.
+- Devpost: "Judge the judge 4/4, 0 false alarms". It does not say the mutated run kept only 4 survivors.
+- Demo: "The matrix shows every module pair: 387 new, 24 removed". The matrix covers 40 of 89 modules (the rest folded); judge.md says 653 new and 187 removed pairs.
+- Bonus "201 at A → 1 at B" called "cleaned": 73 frozen exceptions at B (exam 31, lecture 10, text 10, modeling 7…) are not in the headline. Qualify it.
+- README: "Rough real cost per repo … $0.30 with opus". No real call exists (llm_usage = 0), so it is an estimate.
+- Demo: "n8n 5.4 million lines". That is all files; production LOC is 2,170,126 (results.json `prod_loc`).
+- JUDGE.md is stale: "1,441 → 518, 312 Appeals, ~65 s" vs judge.json 1,463 → 519, 317, 110 s cached / 545 s fresh. Test count: README says "72+", Devpost "95".
+- Artemis verdict "better governed" leaves out the growing tangle (6 → 11 modules, 35% → 41%). judge.md and the UI disagree on n8n #1 (46 vs 47 of 100).

@@ -1,0 +1,32 @@
+[project]
+name = "repojudge"
+version = "0.1.0"
+description = "Deterministic repo analysis + Counterproof judge, LLM on top"
+authors = [
+    { name = "Samet Degirmenci", email = "152899900+sametd04@users.noreply.github.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "anthropic>=2.14.0",
+    "lizard>=1.26.1",
+    "networkx>=3.7",
+    "numpy>=2.5.5",
+    "pytest>=9.2.0",
+    "scipy>=1.18.1",
+    "tree-sitter>=0.27.0",
+    "tree-sitter-language-pack>=1.28.0",
+]
+
+[project.scripts]
+repojudge = "repojudge.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.12.3,<0.13.0"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-root = "backend/src"
+
+[tool.pytest.ini_options]
+testpaths = ["backend/tests"]
+pythonpath = ["backend/src", "backend", "."]

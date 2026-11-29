@@ -1,0 +1,3807 @@
+{
+ "repo": "n8n",
+ "a": {
+  "spec": "2025-03-01",
+  "sha": "2cb9d9e29fc961a417d06c1449b79d4a0a66658e",
+  "date": "2025-02-28"
+ },
+ "b": {
+  "spec": "HEAD",
+  "sha": "fb1aec9c267dcf5684ef1820c65635141666a4ca",
+  "date": "2026-11-27"
+ },
+ "bars": {
+  "controller_wmc": Infinity,
+  "repository_query": Infinity
+ },
+ "approximations": [
+  "Each file is re-analysed alone at each commit; imports resolve against the files at A and B (not the exact tree); TS barrel re-exports are not followed, so TS fan-out can differ from the full snapshot (see consistency_at_a).",
+  "Fast mode only: God Class uses the WMC>=47 and fan-out>5 approximation (no DesigniteJava TCC/ATFD).",
+  "First-parent commits only: a merge commit is credited as one change (the PR), its inner commits are not split.",
+  "Cosmetic signals are textual (type names still used after the import is removed, @SuppressWarnings added)."
+ ],
+ "seconds": 268.5,
+ "counts": {
+  "file_level_at_a": 221,
+  "history_based_at_a": 78,
+  "file_level_vanished": 15,
+  "history_based_vanished": 45,
+  "renamed_persisting": 97
+ },
+ "summary": {
+  "by_label": {
+   "real_fix": 4,
+   "cosmetic": 1,
+   "smell_moved": 3,
+   "code_deleted": 1,
+   "file_deleted": 2,
+   "measurement_effect": 47,
+   "unresolved": 2,
+   "renamed": 97
+  },
+  "by_kind": {
+   "god_class": {
+    "renamed": 97,
+    "real_fix": 4,
+    "smell_moved": 3,
+    "code_deleted": 1,
+    "file_deleted": 2,
+    "cosmetic": 1,
+    "measurement_effect": 2,
+    "unresolved": 2
+   },
+   "crossing": {
+    "measurement_effect": 14
+   },
+   "unstable_interface": {
+    "measurement_effect": 13
+   },
+   "modularity_violation": {
+    "measurement_effect": 18
+   }
+  },
+  "ai": {
+   "base_rate": {
+    "ai": 4149,
+    "of": 14949
+   },
+   "real_fix": {
+    "ai": 1,
+    "of": 4
+   },
+   "cosmetic": {
+    "ai": 0,
+    "of": 1
+   },
+   "smell_moved": {
+    "ai": 0,
+    "of": 3
+   },
+   "code_deleted": {
+    "ai": 0,
+    "of": 1
+   },
+   "file_deleted": {
+    "ai": 1,
+    "of": 2
+   }
+  }
+ },
+ "consistency_at_a": {
+  "reproduced": 184,
+  "of": 221
+ },
+ "first_parent_commits": 14949,
+ "cases": [
+  {
+   "kind": "god_class",
+   "file_at_a": "packages/@n8n/nodes-langchain/nodes/chains/ChainLLM/ChainLlm.node.ts",
+   "file_at_b": "packages/@n8n/nodes-langchain/nodes/chains/ChainLLM/ChainLlm.node.ts",
+   "finding_at_a": {
+    "title": "God class: ChainLlm.node.ts",
+    "why": "WMC 49, fan-out 11",
+    "file": "packages/@n8n/nodes-langchain/nodes/chains/ChainLLM/ChainLlm.node.ts",
+    "line": 1
+   },
+   "metric": "wmc",
+   "commit": {
+    "sha": "1bfd128717fd1411da30520dc72ac809439fd0f5",
+    "short": "1bfd128717",
+    "pr": 13850,
+    "date": "2025-03-14",
+    "subject": "refactor(Basic LLM Chain Node): Refactor Basic LLM Chain & add tests (#13850)",
+    "ai_class": "human",
+    "is_ai": false
+   },
+   "status": "M",
+   "metric_before": {
+    "wmc": 49,
+    "fan_out": 8
+   },
+   "metric_after": {
+    "wmc": 11,
+    "fan_out": 5
+   },
+   "flips": 1,
+   "label": "real_fix",
+   "reason": "wmc 49->11, fan_out 8->5; moved into config.ts, promptUtils.ts, imageUtils.ts (none became a finding)",
+   "evidence": [
+    {
+     "file": "packages/@n8n/nodes-langchain/nodes/chains/ChainLLM/ChainLlm.node.ts",
+     "line": 2,
+     "rev": "311553926a",
+     "why": "first removed hunk (before the commit)"
+    }
+   ]
+  },
+  {
+   "kind": "god_class",
+   "file_at_a": "packages/cli/src/controllers/community-packages.controller.ts",
+   "file_at_b": "packages/cli/src/modules/community-packages/community-packages.controller.ts",
+   "finding_at_a": {
+    "title": "God class: community-packages.controller.ts",
+    "why": "WMC 49, fan-out 12",
+    "file": "packages/cli/src/controllers/community-packages.controller.ts",
+    "line": 1
+   },
+   "metric": "wmc",
+   "commit": {
+    "sha": "dd599225ab1f9c166a4c35fb65fc6a4418e37fc5",
+    "short": "dd599225ab",
+    "pr": 27636,
+    "date": "2026-03-30",
+    "subject": "refactor(core): Extract CommunityPackagesLifecycleService from controller (#27636)",
+    "ai_class": "human",
+    "is_ai": false
+   },
+   "status": "M",
+   "metric_before": {
+    "wmc": 57,
+    "fan_out": 13
+   },
+   "metric_after": {
+    "wmc": 5,
+    "fan_out": 3
+   },
+   "flips": 1,
+   "label": "real_fix",
+   "reason": "wmc 57->5, fan_out 13->3; moved into community-packages.lifecycle.service.ts, npm-utils.ts (none became a finding)",
+   "evidence": [
+    {
+     "file": "packages/cli/src/modules/community-packages/community-packages.controller.ts",
+     "line": 2,
+     "rev": "5b989031c1",
+     "why": "first removed hunk (before the commit)"
+    }
+   ]
+  },
+  {
+   "kind": "god_class",
+   "file_at_a": "packages/cli/src/public-api/v1/handlers/workflows/workflows.handler.ts",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "God class: workflows.handler.ts",
+    "why": "WMC 55, fan-out 18",
+    "file": "packages/cli/src/public-api/v1/handlers/workflows/workflows.handler.ts",
+    "line": 1
+   },
+   "metric": "wmc",
+   "commit": {
+    "sha": "868a532b74f8791ba92ec8e57be91cee87861458",
+    "short": "868a532b74",
+    "pr": 35830,
+    "date": "2026-08-10",
+    "subject": "refactor(API): Migrate GET /workflows/{id} to the decorator pattern (no-changelog) (#35830)",
+    "ai_class": "ai",
+    "is_ai": true
+   },
+   "status": "M",
+   "metric_before": {
+    "wmc": 48,
+    "fan_out": 20
+   },
+   "metric_after": {
+    "wmc": 44,
+    "fan_out": 20
+   },
+   "flips": 1,
+   "label": "real_fix",
+   "reason": "wmc 48->44, fan_out 20->20; moved into workflows.public.controller.ts, workflow-public.dto.ts (none became a finding)",
+   "evidence": [
+    {
+     "file": "packages/cli/src/public-api/v1/handlers/workflows/workflows.handler.ts",
+     "line": 56,
+     "rev": "f0c507d638",
+     "why": "first removed hunk (before the commit)"
+    }
+   ]
+  },
+  {
+   "kind": "god_class",
+   "file_at_a": "packages/frontend/editor-ui/src/components/NodeExecuteButton.vue",
+   "file_at_b": "packages/frontend/editor-ui/src/app/components/NodeExecuteButton.vue",
+   "finding_at_a": {
+    "title": "God class: NodeExecuteButton.vue",
+    "why": "WMC 99, fan-out 17",
+    "file": "packages/frontend/editor-ui/src/components/NodeExecuteButton.vue",
+    "line": 1
+   },
+   "metric": "wmc",
+   "commit": {
+    "sha": "ba48c922c74c7c2c6627af15d8141dd3ab85063c",
+    "short": "ba48c922c7",
+    "pr": 25525,
+    "date": "2026-02-10",
+    "subject": "feat(editor): Implement partial execution from the Setup panel (no-changelog) (#25525)",
+    "ai_class": "human",
+    "is_ai": false
+   },
+   "status": "M",
+   "metric_before": {
+    "wmc": 101,
+    "fan_out": 19
+   },
+   "metric_after": {
+    "wmc": 32,
+    "fan_out": 7
+   },
+   "flips": 1,
+   "label": "real_fix",
+   "reason": "wmc 101->32, fan_out 19->7; moved into NodeSetupCard.vue, SetupPanelCards.vue (none became a finding)",
+   "evidence": [
+    {
+     "file": "packages/frontend/editor-ui/src/app/components/NodeExecuteButton.vue",
+     "line": 3,
+     "rev": "39e9a5f754",
+     "why": "first removed hunk (before the commit)"
+    }
+   ]
+  },
+  {
+   "kind": "god_class",
+   "file_at_a": "packages/frontend/editor-ui/src/plugins/i18n/index.ts",
+   "file_at_b": "packages/frontend/@n8n/i18n/src/index.ts",
+   "finding_at_a": {
+    "title": "God class: index.ts",
+    "why": "WMC 51, fan-out 7",
+    "file": "packages/frontend/editor-ui/src/plugins/i18n/index.ts",
+    "line": 1
+   },
+   "metric": "wmc",
+   "commit": {
+    "sha": "e704077864630df895bb97feb778e3b093bdd66c",
+    "short": "e704077864",
+    "pr": 15466,
+    "date": "2025-05-30",
+    "subject": "refactor(editor): Extract `@n8n/i18n` package for internationalization (no-changelog) (#15466)",
+    "ai_class": "human",
+    "is_ai": false
+   },
+   "status": "R",
+   "metric_before": {
+    "wmc": 51,
+    "fan_out": 7
+   },
+   "metric_after": {
+    "wmc": 52,
+    "fan_out": 3
+   },
+   "flips": 1,
+   "label": "cosmetic",
+   "reason": "still WMC 52 >= 47; only fan-out fell (7->3)",
+   "evidence": [
+    {
+     "file": "packages/frontend/@n8n/i18n/src/index.ts",
+     "line": 1,
+     "rev": "e704077864",
+     "why": "WMC 52"
+    }
+   ]
+  },
+  {
+   "kind": "god_class",
+   "file_at_a": "packages/core/src/execution-engine/node-execution-context/utils/request-helper-functions.ts",
+   "file_at_b": "packages/core/src/execution-engine/node-execution-context/utils/request-helper-functions.ts",
+   "finding_at_a": {
+    "title": "God class: request-helper-functions.ts",
+    "why": "WMC 314, fan-out 16",
+    "file": "packages/core/src/execution-engine/node-execution-context/utils/request-helper-functions.ts",
+    "line": 1
+   },
+   "metric": "wmc",
+   "commit": {
+    "sha": "68f81675d75044cde3b92511ea08ddb1bb9033f1",
+    "short": "68f81675d7",
+    "pr": 31832,
+    "date": "2026-06-08",
+    "subject": "refactor(core): Extract HTTP request, authentication, and legacy adapter (no-changelog) (#31832)",
+    "ai_class": "human",
+    "is_ai": false
+   },
+   "status": "M",
+   "metric_before": {
+    "wmc": 217,
+    "fan_out": 10
+   },
+   "metric_after": {
+    "wmc": 32,
+    "fan_out": 6
+   },
+   "flips": 1,
+   "label": "smell_moved",
+   "reason": "legacy-request-adapter.ts became a god_class in the same commit (+447 lines, 201 of them moved from this file; WMC 104, fan-out 6)",
+   "evidence": [
+    {
+     "file": "packages/core/src/execution-engine/node-execution-context/utils/request-helpers/legacy-request-adapter.ts",
+     "line": 1,
+     "rev": "68f81675d7",
+     "why": "WMC 104, fan-out 6"
+    }
+   ]
+  },
+  {
+   "kind": "god_class",
+   "file_at_a": "packages/frontend/editor-ui/src/components/MainHeader/WorkflowDetails.vue",
+   "file_at_b": "packages/frontend/editor-ui/src/app/components/MainHeader/WorkflowDetails.vue",
+   "finding_at_a": {
+    "title": "God class: WorkflowDetails.vue",
+    "why": "WMC 94, fan-out 34",
+    "file": "packages/frontend/editor-ui/src/components/MainHeader/WorkflowDetails.vue",
+    "line": 1
+   },
+   "metric": "wmc",
+   "commit": {
+    "sha": "1de80acc0236cba8447c099bf997b3226a008a44",
+    "short": "1de80acc02",
+    "pr": 35502,
+    "date": "2026-08-06",
+    "subject": "fix(editor): Keep Publish button visible in narrow workflow headers (#35502)",
+    "ai_class": "human",
+    "is_ai": false
+   },
+   "status": "M",
+   "metric_before": {
+    "wmc": 55,
+    "fan_out": 28
+   },
+   "metric_after": {
+    "wmc": 42,
+    "fan_out": 24
+   },
+   "flips": 1,
+   "label": "smell_moved",
+   "reason": "WorkflowDescriptionModal.vue became a god_class in the same commit (+81 lines, 5 of them moved from this file; WMC 47, fan-out 13)",
+   "evidence": [
+    {
+     "file": "packages/frontend/editor-ui/src/app/components/WorkflowDescriptionModal.vue",
+     "line": 1,
+     "rev": "1de80acc02",
+     "why": "WMC 47, fan-out 13"
+    }
+   ]
+  },
+  {
+   "kind": "god_class",
+   "file_at_a": "packages/frontend/editor-ui/src/composables/usePushConnection.ts",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "God class: usePushConnection.ts",
+    "why": "WMC 112, fan-out 31",
+    "file": "packages/frontend/editor-ui/src/composables/usePushConnection.ts",
+    "line": 1
+   },
+   "metric": "wmc",
+   "commit": {
+    "sha": "833d8e3c188677f5933f8770b50ae6b71177b98d",
+    "short": "833d8e3c18",
+    "pr": 14529,
+    "date": "2025-04-30",
+    "subject": "refactor(editor): Refactor `usePushConnection` and introduce new queueing system (#14529)",
+    "ai_class": "human",
+    "is_ai": false
+   },
+   "status": "D",
+   "metric_before": {
+    "wmc": 122,
+    "fan_out": 25
+   },
+   "metric_after": null,
+   "flips": 1,
+   "label": "smell_moved",
+   "reason": "executionFinished.ts became a god_class in the same commit (+526 lines, 114 of them moved from this file; WMC 76, fan-out 19)",
+   "evidence": [
+    {
+     "file": "packages/frontend/editor-ui/src/composables/usePushConnection/handlers/executionFinished.ts",
+     "line": 1,
+     "rev": "833d8e3c18",
+     "why": "WMC 76, fan-out 19"
+    }
+   ]
+  },
+  {
+   "kind": "god_class",
+   "file_at_a": "packages/frontend/editor-ui/src/components/CanvasChat/composables/useChatMessaging.ts",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "God class: useChatMessaging.ts",
+    "why": "WMC 53, fan-out 11",
+    "file": "packages/frontend/editor-ui/src/components/CanvasChat/composables/useChatMessaging.ts",
+    "line": 1
+   },
+   "metric": "wmc",
+   "commit": {
+    "sha": "538253197079e92117943a6e18021094ddda76fa",
+    "short": "5382531970",
+    "pr": 14346,
+    "date": "2025-04-04",
+    "subject": "fix(editor): Memory getting rendered in chat on workflow load (#14346)",
+    "ai_class": "human",
+    "is_ai": false
+   },
+   "status": "M",
+   "metric_before": {
+    "wmc": 53,
+    "fan_out": 9
+   },
+   "metric_after": {
+    "wmc": 39,
+    "fan_out": 8
+   },
+   "flips": 1,
+   "label": "code_deleted",
+   "reason": "wmc 53->39, fan_out 9->8; the commit deletes 51 production lines and adds only 4",
+   "evidence": [
+    {
+     "file": "packages/frontend/editor-ui/src/components/CanvasChat/composables/useChatMessaging.ts",
+     "line": 4,
+     "rev": "73748e300e",
+     "why": "first removed hunk (before the commit)"
+    }
+   ]
+  },
+  {
+   "kind": "god_class",
+   "file_at_a": "packages/frontend/editor-ui/src/components/NDVDraggablePanels.vue",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "God class: NDVDraggablePanels.vue",
+    "why": "WMC 70, fan-out 9",
+    "file": "packages/frontend/editor-ui/src/components/NDVDraggablePanels.vue",
+    "line": 1
+   },
+   "metric": "wmc",
+   "commit": {
+    "sha": "c0d863ec3cbad249ac6e416e0c94a500d237a4f7",
+    "short": "c0d863ec3c",
+    "pr": 35615,
+    "date": "2026-08-07",
+    "subject": "refactor(editor): Retire the welded isNDVV2 gate and delete the unreachable legacy NDV (no-changelog) (#35615)",
+    "ai_class": "ai",
+    "is_ai": true
+   },
+   "status": "D",
+   "metric_before": {
+    "wmc": 71,
+    "fan_out": 11
+   },
+   "metric_after": null,
+   "flips": 1,
+   "label": "file_deleted",
+   "reason": "file deleted without rename, no other file became a finding",
+   "evidence": [
+    {
+     "file": "packages/frontend/editor-ui/src/features/ndv/panel/components/NDVDraggablePanels.vue",
+     "line": 1,
+     "rev": "8fbcd7efe9",
+     "why": "file deleted in this commit"
+    }
+   ]
+  },
+  {
+   "kind": "god_class",
+   "file_at_a": "packages/frontend/editor-ui/src/stores/testDefinition.store.ee.ts",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "God class: testDefinition.store.ee.ts",
+    "why": "WMC 81, fan-out 6",
+    "file": "packages/frontend/editor-ui/src/stores/testDefinition.store.ee.ts",
+    "line": 1
+   },
+   "metric": "wmc",
+   "commit": {
+    "sha": "ca8f087a475a0474233d6edbc27690807692c158",
+    "short": "ca8f087a47",
+    "pr": 15550,
+    "date": "2025-05-26",
+    "subject": "feat(editor): Evaluations frontend (no-changelog) (#15550)",
+    "ai_class": "human",
+    "is_ai": false
+   },
+   "status": "D",
+   "metric_before": {
+    "wmc": 67,
+    "fan_out": 7
+   },
+   "metric_after": null,
+   "flips": 1,
+   "label": "file_deleted",
+   "reason": "file deleted without rename, no other file became a finding",
+   "evidence": [
+    {
+     "file": "packages/frontend/editor-ui/src/stores/testDefinition.store.ee.ts",
+     "line": 1,
+     "rev": "3ee15a8331",
+     "why": "file deleted in this commit"
+    }
+   ]
+  },
+  {
+   "kind": "god_class",
+   "file_at_a": "packages/nodes-base/nodes/EmailReadImap/v2/EmailReadImapV2.node.ts",
+   "file_at_b": "packages/nodes-base/nodes/EmailReadImap/v2/EmailReadImapV2.node.ts",
+   "finding_at_a": {
+    "title": "God class: EmailReadImapV2.node.ts",
+    "why": "WMC 49, fan-out 8",
+    "file": "packages/nodes-base/nodes/EmailReadImap/v2/EmailReadImapV2.node.ts",
+    "line": 1
+   },
+   "metric": "wmc",
+   "label": "unresolved",
+   "reason": "one-file re-analysis does not see the finding at A",
+   "evidence": []
+  },
+  {
+   "kind": "god_class",
+   "file_at_a": "packages/nodes-base/nodes/SeaTable/SeaTable.node.ts",
+   "file_at_b": "packages/nodes-base/nodes/SeaTable/SeaTable.node.ts",
+   "finding_at_a": {
+    "title": "God class: SeaTable.node.ts",
+    "why": "WMC 49, fan-out 6",
+    "file": "packages/nodes-base/nodes/SeaTable/SeaTable.node.ts",
+    "line": 1
+   },
+   "metric": "wmc",
+   "label": "unresolved",
+   "reason": "one-file re-analysis does not see the finding at A",
+   "evidence": []
+  },
+  {
+   "kind": "crossing",
+   "file_at_a": "packages/@n8n/client-oauth2/src/ClientOAuth2.ts",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "Crossing: ClientOAuth2.ts",
+    "why": "fan-in 8, fan-out 5, co-changes both ways",
+    "file": "packages/@n8n/client-oauth2/src/ClientOAuth2.ts",
+    "line": 54
+   },
+   "metric": null,
+   "label": "measurement_effect",
+   "reason": "co-change finding: the history window moved (12 months before A vs A..B), not necessarily the code",
+   "evidence": [
+    {
+     "file": "packages/@n8n/client-oauth2/src/ClientOAuth2.ts",
+     "line": 54,
+     "rev": "A",
+     "why": "fan-in 8, fan-out 5, co-changes both ways"
+    }
+   ]
+  },
+  {
+   "kind": "crossing",
+   "file_at_a": "packages/@n8n/nodes-langchain/nodes/vector_store/shared/createVectorStoreNode.ts",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "Crossing: createVectorStoreNode.ts",
+    "why": "fan-in 6, fan-out 8, co-changes both ways",
+    "file": "packages/@n8n/nodes-langchain/nodes/vector_store/shared/createVectorStoreNode.ts",
+    "line": 145
+   },
+   "metric": null,
+   "label": "measurement_effect",
+   "reason": "co-change finding: the history window moved (12 months before A vs A..B), not necessarily the code",
+   "evidence": [
+    {
+     "file": "packages/@n8n/nodes-langchain/nodes/vector_store/shared/createVectorStoreNode.ts",
+     "line": 145,
+     "rev": "A",
+     "why": "fan-in 6, fan-out 8, co-changes both ways"
+    }
+   ]
+  },
+  {
+   "kind": "crossing",
+   "file_at_a": "packages/cli/src/config/index.ts",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "Crossing: index.ts",
+    "why": "fan-in 51, fan-out 7, co-changes both ways",
+    "file": "packages/cli/src/config/index.ts",
+    "line": 137
+   },
+   "metric": null,
+   "label": "measurement_effect",
+   "reason": "co-change finding: the history window moved (12 months before A vs A..B), not necessarily the code",
+   "evidence": [
+    {
+     "file": "packages/cli/src/config/index.ts",
+     "line": 137,
+     "rev": "A",
+     "why": "fan-in 51, fan-out 7, co-changes both ways"
+    }
+   ]
+  },
+  {
+   "kind": "crossing",
+   "file_at_a": "packages/cli/src/databases/repositories/execution.repository.ts",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "Crossing: execution.repository.ts",
+    "why": "fan-in 21, fan-out 22, co-changes both ways",
+    "file": "packages/cli/src/databases/repositories/execution.repository.ts",
+    "line": 116
+   },
+   "metric": null,
+   "label": "measurement_effect",
+   "reason": "co-change finding: the history window moved (12 months before A vs A..B), not necessarily the code",
+   "evidence": [
+    {
+     "file": "packages/cli/src/databases/repositories/execution.repository.ts",
+     "line": 116,
+     "rev": "A",
+     "why": "fan-in 21, fan-out 22, co-changes both ways"
+    }
+   ]
+  },
+  {
+   "kind": "crossing",
+   "file_at_a": "packages/cli/src/databases/repositories/workflow.repository.ts",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "Crossing: workflow.repository.ts",
+    "why": "fan-in 37, fan-out 11, co-changes both ways",
+    "file": "packages/cli/src/databases/repositories/workflow.repository.ts",
+    "line": 45
+   },
+   "metric": null,
+   "label": "measurement_effect",
+   "reason": "co-change finding: the history window moved (12 months before A vs A..B), not necessarily the code",
+   "evidence": [
+    {
+     "file": "packages/cli/src/databases/repositories/workflow.repository.ts",
+     "line": 45,
+     "rev": "A",
+     "why": "fan-in 37, fan-out 11, co-changes both ways"
+    }
+   ]
+  },
+  {
+   "kind": "crossing",
+   "file_at_a": "packages/cli/src/node-types.ts",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "Crossing: node-types.ts",
+    "why": "fan-in 19, fan-out 10, co-changes both ways",
+    "file": "packages/cli/src/node-types.ts",
+    "line": 15
+   },
+   "metric": null,
+   "label": "measurement_effect",
+   "reason": "co-change finding: the history window moved (12 months before A vs A..B), not necessarily the code",
+   "evidence": [
+    {
+     "file": "packages/cli/src/node-types.ts",
+     "line": 15,
+     "rev": "A",
+     "why": "fan-in 19, fan-out 10, co-changes both ways"
+    }
+   ]
+  },
+  {
+   "kind": "crossing",
+   "file_at_a": "packages/cli/src/scaling/pubsub/publisher.service.ts",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "Crossing: publisher.service.ts",
+    "why": "fan-in 11, fan-out 8, co-changes both ways",
+    "file": "packages/cli/src/scaling/pubsub/publisher.service.ts",
+    "line": 16
+   },
+   "metric": null,
+   "label": "measurement_effect",
+   "reason": "co-change finding: the history window moved (12 months before A vs A..B), not necessarily the code",
+   "evidence": [
+    {
+     "file": "packages/cli/src/scaling/pubsub/publisher.service.ts",
+     "line": 16,
+     "rev": "A",
+     "why": "fan-in 11, fan-out 8, co-changes both ways"
+    }
+   ]
+  },
+  {
+   "kind": "crossing",
+   "file_at_a": "packages/cli/src/services/orchestration.service.ts",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "Crossing: orchestration.service.ts",
+    "why": "fan-in 9, fan-out 7, co-changes both ways",
+    "file": "packages/cli/src/services/orchestration.service.ts",
+    "line": 12
+   },
+   "metric": null,
+   "label": "measurement_effect",
+   "reason": "co-change finding: the history window moved (12 months before A vs A..B), not necessarily the code",
+   "evidence": [
+    {
+     "file": "packages/cli/src/services/orchestration.service.ts",
+     "line": 12,
+     "rev": "A",
+     "why": "fan-in 9, fan-out 7, co-changes both ways"
+    }
+   ]
+  },
+  {
+   "kind": "crossing",
+   "file_at_a": "packages/nodes-base/nodes/Form/utils.ts",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "Crossing: utils.ts",
+    "why": "fan-in 7, fan-out 8, co-changes both ways",
+    "file": "packages/nodes-base/nodes/Form/utils.ts",
+    "line": 27
+   },
+   "metric": null,
+   "label": "measurement_effect",
+   "reason": "co-change finding: the history window moved (12 months before A vs A..B), not necessarily the code",
+   "evidence": [
+    {
+     "file": "packages/nodes-base/nodes/Form/utils.ts",
+     "line": 27,
+     "rev": "A",
+     "why": "fan-in 7, fan-out 8, co-changes both ways"
+    }
+   ]
+  },
+  {
+   "kind": "crossing",
+   "file_at_a": "packages/workflow/src/Interfaces.ts",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "Crossing: Interfaces.ts",
+    "why": "fan-in 3107, fan-out 13, co-changes both ways",
+    "file": "packages/workflow/src/Interfaces.ts",
+    "line": 28
+   },
+   "metric": null,
+   "label": "measurement_effect",
+   "reason": "co-change finding: the history window moved (12 months before A vs A..B), not necessarily the code",
+   "evidence": [
+    {
+     "file": "packages/workflow/src/Interfaces.ts",
+     "line": 28,
+     "rev": "A",
+     "why": "fan-in 3107, fan-out 13, co-changes both ways"
+    }
+   ]
+  },
+  {
+   "kind": "crossing",
+   "file_at_a": "packages/workflow/src/NodeHelpers.ts",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "Crossing: NodeHelpers.ts",
+    "why": "fan-in 7, fan-out 7, co-changes both ways",
+    "file": "packages/workflow/src/NodeHelpers.ts",
+    "line": 50
+   },
+   "metric": null,
+   "label": "measurement_effect",
+   "reason": "co-change finding: the history window moved (12 months before A vs A..B), not necessarily the code",
+   "evidence": [
+    {
+     "file": "packages/workflow/src/NodeHelpers.ts",
+     "line": 50,
+     "rev": "A",
+     "why": "fan-in 7, fan-out 7, co-changes both ways"
+    }
+   ]
+  },
+  {
+   "kind": "crossing",
+   "file_at_a": "packages/workflow/src/Workflow.ts",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "Crossing: Workflow.ts",
+    "why": "fan-in 81, fan-out 7, co-changes both ways",
+    "file": "packages/workflow/src/Workflow.ts",
+    "line": 51
+   },
+   "metric": null,
+   "label": "measurement_effect",
+   "reason": "co-change finding: the history window moved (12 months before A vs A..B), not necessarily the code",
+   "evidence": [
+    {
+     "file": "packages/workflow/src/Workflow.ts",
+     "line": 51,
+     "rev": "A",
+     "why": "fan-in 81, fan-out 7, co-changes both ways"
+    }
+   ]
+  },
+  {
+   "kind": "crossing",
+   "file_at_a": "packages/workflow/src/WorkflowDataProxy.ts",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "Crossing: WorkflowDataProxy.ts",
+    "why": "fan-in 6, fan-out 11, co-changes both ways",
+    "file": "packages/workflow/src/WorkflowDataProxy.ts",
+    "line": 49
+   },
+   "metric": null,
+   "label": "measurement_effect",
+   "reason": "co-change finding: the history window moved (12 months before A vs A..B), not necessarily the code",
+   "evidence": [
+    {
+     "file": "packages/workflow/src/WorkflowDataProxy.ts",
+     "line": 49,
+     "rev": "A",
+     "why": "fan-in 6, fan-out 11, co-changes both ways"
+    }
+   ]
+  },
+  {
+   "kind": "crossing",
+   "file_at_a": "packages/workflow/src/errors/node-api.error.ts",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "Crossing: node-api.error.ts",
+    "why": "fan-in 318, fan-out 5, co-changes both ways",
+    "file": "packages/workflow/src/errors/node-api.error.ts",
+    "line": 121
+   },
+   "metric": null,
+   "label": "measurement_effect",
+   "reason": "co-change finding: the history window moved (12 months before A vs A..B), not necessarily the code",
+   "evidence": [
+    {
+     "file": "packages/workflow/src/errors/node-api.error.ts",
+     "line": 121,
+     "rev": "A",
+     "why": "fan-in 318, fan-out 5, co-changes both ways"
+    }
+   ]
+  },
+  {
+   "kind": "god_class",
+   "file_at_a": "packages/frontend/editor-ui/src/stores/templates.store.ts",
+   "file_at_b": "packages/frontend/editor-ui/src/features/workflows/templates/templates.store.ts",
+   "finding_at_a": {
+    "title": "God class: templates.store.ts",
+    "why": "WMC 85, fan-out 8",
+    "file": "packages/frontend/editor-ui/src/stores/templates.store.ts",
+    "line": 1
+   },
+   "metric": "wmc",
+   "commit": {
+    "sha": "da08b7833c9168dd42b5ec64a1662ff2663d284f",
+    "short": "da08b7833c",
+    "pr": 20357,
+    "date": "2025-10-03",
+    "subject": "refactor(editor): Move `templates` components, views, and store to features (no-changelog) (#20357)",
+    "ai_class": "human",
+    "is_ai": false
+   },
+   "status": "R",
+   "metric_before": {
+    "wmc": 86,
+    "fan_out": 10
+   },
+   "metric_after": null,
+   "flips": 1,
+   "label": "measurement_effect",
+   "reason": "file moved to a path counted as aux, not production code: the detector stopped looking",
+   "evidence": [
+    {
+     "file": "packages/frontend/editor-ui/src/features/templates/templates.store.ts",
+     "line": 1,
+     "rev": "da08b7833c",
+     "why": "role aux"
+    }
+   ]
+  },
+  {
+   "kind": "god_class",
+   "file_at_a": "packages/frontend/editor-ui/src/views/TemplatesSearchView.vue",
+   "file_at_b": "packages/frontend/editor-ui/src/features/workflows/templates/views/TemplatesSearchView.vue",
+   "finding_at_a": {
+    "title": "God class: TemplatesSearchView.vue",
+    "why": "WMC 74, fan-out 15",
+    "file": "packages/frontend/editor-ui/src/views/TemplatesSearchView.vue",
+    "line": 1
+   },
+   "metric": "wmc",
+   "commit": {
+    "sha": "da08b7833c9168dd42b5ec64a1662ff2663d284f",
+    "short": "da08b7833c",
+    "pr": 20357,
+    "date": "2025-10-03",
+    "subject": "refactor(editor): Move `templates` components, views, and store to features (no-changelog) (#20357)",
+    "ai_class": "human",
+    "is_ai": false
+   },
+   "status": "R",
+   "metric_before": {
+    "wmc": 76,
+    "fan_out": 16
+   },
+   "metric_after": null,
+   "flips": 1,
+   "label": "measurement_effect",
+   "reason": "file moved to a path counted as aux, not production code: the detector stopped looking",
+   "evidence": [
+    {
+     "file": "packages/frontend/editor-ui/src/features/templates/views/TemplatesSearchView.vue",
+     "line": 1,
+     "rev": "da08b7833c",
+     "why": "role aux"
+    }
+   ]
+  },
+  {
+   "kind": "modularity_violation",
+   "file_at_a": "packages/@n8n/api-types/src/dto/folders/create-folder.dto.ts|packages/cli/src/permissions.ee/project-roles.ts",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "Hidden coupling: create-folder.dto.ts <-> project-roles.ts",
+    "why": "changed together 3x, no import either way",
+    "file": "packages/@n8n/api-types/src/dto/folders/create-folder.dto.ts",
+    "line": 5
+   },
+   "metric": null,
+   "label": "measurement_effect",
+   "reason": "co-change finding: the history window moved (12 months before A vs A..B), not necessarily the code",
+   "evidence": [
+    {
+     "file": "packages/@n8n/api-types/src/dto/folders/create-folder.dto.ts",
+     "line": 5,
+     "rev": "A",
+     "why": "changed together 3x, no import either way"
+    }
+   ]
+  },
+  {
+   "kind": "modularity_violation",
+   "file_at_a": "packages/@n8n/api-types/src/dto/index.ts|packages/cli/src/controllers/folder.controller.ts",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "Hidden coupling: index.ts <-> folder.controller.ts",
+    "why": "changed together 3x, no import either way",
+    "file": "packages/@n8n/api-types/src/dto/index.ts",
+    "line": 1
+   },
+   "metric": null,
+   "label": "measurement_effect",
+   "reason": "co-change finding: the history window moved (12 months before A vs A..B), not necessarily the code",
+   "evidence": [
+    {
+     "file": "packages/@n8n/api-types/src/dto/index.ts",
+     "line": 1,
+     "rev": "A",
+     "why": "changed together 3x, no import either way"
+    }
+   ]
+  },
+  {
+   "kind": "modularity_violation",
+   "file_at_a": "packages/@n8n/api-types/src/dto/index.ts|packages/cli/src/permissions.ee/project-roles.ts",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "Hidden coupling: index.ts <-> project-roles.ts",
+    "why": "changed together 3x, no import either way",
+    "file": "packages/@n8n/api-types/src/dto/index.ts",
+    "line": 1
+   },
+   "metric": null,
+   "label": "measurement_effect",
+   "reason": "co-change finding: the history window moved (12 months before A vs A..B), not necessarily the code",
+   "evidence": [
+    {
+     "file": "packages/@n8n/api-types/src/dto/index.ts",
+     "line": 1,
+     "rev": "A",
+     "why": "changed together 3x, no import either way"
+    }
+   ]
+  },
+  {
+   "kind": "modularity_violation",
+   "file_at_a": "packages/@n8n/api-types/src/dto/index.ts|packages/cli/src/services/folder.service.ts",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "Hidden coupling: index.ts <-> folder.service.ts",
+    "why": "changed together 3x, no import either way",
+    "file": "packages/@n8n/api-types/src/dto/index.ts",
+    "line": 1
+   },
+   "metric": null,
+   "label": "measurement_effect",
+   "reason": "co-change finding: the history window moved (12 months before A vs A..B), not necessarily the code",
+   "evidence": [
+    {
+     "file": "packages/@n8n/api-types/src/dto/index.ts",
+     "line": 1,
+     "rev": "A",
+     "why": "changed together 3x, no import either way"
+    }
+   ]
+  },
+  {
+   "kind": "modularity_violation",
+   "file_at_a": "packages/@n8n/api-types/src/index.ts|packages/cli/src/requests.ts",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "Hidden coupling: index.ts <-> requests.ts",
+    "why": "changed together 5x, no import either way",
+    "file": "packages/@n8n/api-types/src/index.ts",
+    "line": 1
+   },
+   "metric": null,
+   "label": "measurement_effect",
+   "reason": "co-change finding: the history window moved (12 months before A vs A..B), not necessarily the code",
+   "evidence": [
+    {
+     "file": "packages/@n8n/api-types/src/index.ts",
+     "line": 1,
+     "rev": "A",
+     "why": "changed together 5x, no import either way"
+    }
+   ]
+  },
+  {
+   "kind": "modularity_violation",
+   "file_at_a": "packages/@n8n/api-types/src/push/execution.ts|packages/cli/src/workflow-execute-additional-data.ts",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "Hidden coupling: execution.ts <-> workflow-execute-additional-data.ts",
+    "why": "changed together 5x, no import either way",
+    "file": "packages/@n8n/api-types/src/push/execution.ts",
+    "line": 69
+   },
+   "metric": null,
+   "label": "measurement_effect",
+   "reason": "co-change finding: the history window moved (12 months before A vs A..B), not necessarily the code",
+   "evidence": [
+    {
+     "file": "packages/@n8n/api-types/src/push/execution.ts",
+     "line": 69,
+     "rev": "A",
+     "why": "changed together 5x, no import either way"
+    }
+   ]
+  },
+  {
+   "kind": "modularity_violation",
+   "file_at_a": "packages/@n8n/config/src/configs/runners.config.ts|packages/@n8n/task-runner/src/config/base-runner-config.ts",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "Hidden coupling: runners.config.ts <-> base-runner-config.ts",
+    "why": "changed together 5x, no import either way",
+    "file": "packages/@n8n/config/src/configs/runners.config.ts",
+    "line": 8
+   },
+   "metric": null,
+   "label": "measurement_effect",
+   "reason": "co-change finding: the history window moved (12 months before A vs A..B), not necessarily the code",
+   "evidence": [
+    {
+     "file": "packages/@n8n/config/src/configs/runners.config.ts",
+     "line": 8,
+     "rev": "A",
+     "why": "changed together 5x, no import either way"
+    }
+   ]
+  },
+  {
+   "kind": "modularity_violation",
+   "file_at_a": "packages/@n8n/nodes-langchain/nodes/trigger/ManualChatTrigger/ManualChatTrigger.node.ts|packages/cli/src/requests.ts",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "Hidden coupling: ManualChatTrigger.node.ts <-> requests.ts",
+    "why": "changed together 3x, no import either way",
+    "file": "packages/@n8n/nodes-langchain/nodes/trigger/ManualChatTrigger/ManualChatTrigger.node.ts",
+    "line": 9
+   },
+   "metric": null,
+   "label": "measurement_effect",
+   "reason": "co-change finding: the history window moved (12 months before A vs A..B), not necessarily the code",
+   "evidence": [
+    {
+     "file": "packages/@n8n/nodes-langchain/nodes/trigger/ManualChatTrigger/ManualChatTrigger.node.ts",
+     "line": 9,
+     "rev": "A",
+     "why": "changed together 3x, no import either way"
+    }
+   ]
+  },
+  {
+   "kind": "modularity_violation",
+   "file_at_a": "packages/@n8n/nodes-langchain/nodes/trigger/ManualChatTrigger/ManualChatTrigger.node.ts|packages/nodes-base/nodes/AiTransform/AiTransform.node.ts",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "Hidden coupling: ManualChatTrigger.node.ts <-> AiTransform.node.ts",
+    "why": "changed together 3x, no import either way",
+    "file": "packages/@n8n/nodes-langchain/nodes/trigger/ManualChatTrigger/ManualChatTrigger.node.ts",
+    "line": 9
+   },
+   "metric": null,
+   "label": "measurement_effect",
+   "reason": "co-change finding: the history window moved (12 months before A vs A..B), not necessarily the code",
+   "evidence": [
+    {
+     "file": "packages/@n8n/nodes-langchain/nodes/trigger/ManualChatTrigger/ManualChatTrigger.node.ts",
+     "line": 9,
+     "rev": "A",
+     "why": "changed together 3x, no import either way"
+    }
+   ]
+  },
+  {
+   "kind": "modularity_violation",
+   "file_at_a": "packages/cli/src/controllers/ai.controller.ts|packages/workflow/src/Interfaces.ts",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "Hidden coupling: ai.controller.ts <-> Interfaces.ts",
+    "why": "changed together 5x, no import either way",
+    "file": "packages/cli/src/controllers/ai.controller.ts",
+    "line": 25
+   },
+   "metric": null,
+   "label": "measurement_effect",
+   "reason": "co-change finding: the history window moved (12 months before A vs A..B), not necessarily the code",
+   "evidence": [
+    {
+     "file": "packages/cli/src/controllers/ai.controller.ts",
+     "line": 25,
+     "rev": "A",
+     "why": "changed together 5x, no import either way"
+    }
+   ]
+  },
+  {
+   "kind": "modularity_violation",
+   "file_at_a": "packages/cli/src/databases/repositories/credentials.repository.ts|packages/workflow/src/Interfaces.ts",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "Hidden coupling: credentials.repository.ts <-> Interfaces.ts",
+    "why": "changed together 3x, no import either way",
+    "file": "packages/cli/src/databases/repositories/credentials.repository.ts",
+    "line": 13
+   },
+   "metric": null,
+   "label": "measurement_effect",
+   "reason": "co-change finding: the history window moved (12 months before A vs A..B), not necessarily the code",
+   "evidence": [
+    {
+     "file": "packages/cli/src/databases/repositories/credentials.repository.ts",
+     "line": 13,
+     "rev": "A",
+     "why": "changed together 3x, no import either way"
+    }
+   ]
+  },
+  {
+   "kind": "modularity_violation",
+   "file_at_a": "packages/cli/src/node-types.ts|packages/workflow/src/NodeHelpers.ts",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "Hidden coupling: node-types.ts <-> NodeHelpers.ts",
+    "why": "changed together 4x, no import either way",
+    "file": "packages/cli/src/node-types.ts",
+    "line": 15
+   },
+   "metric": null,
+   "label": "measurement_effect",
+   "reason": "co-change finding: the history window moved (12 months before A vs A..B), not necessarily the code",
+   "evidence": [
+    {
+     "file": "packages/cli/src/node-types.ts",
+     "line": 15,
+     "rev": "A",
+     "why": "changed together 4x, no import either way"
+    }
+   ]
+  },
+  {
+   "kind": "modularity_violation",
+   "file_at_a": "packages/nodes-base/nodes/Filter/V2/FilterV2.node.ts|packages/workflow/src/NodeParameters/FilterParameter.ts",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "Hidden coupling: FilterV2.node.ts <-> FilterParameter.ts",
+    "why": "changed together 3x, no import either way",
+    "file": "packages/nodes-base/nodes/Filter/V2/FilterV2.node.ts",
+    "line": 17
+   },
+   "metric": null,
+   "label": "measurement_effect",
+   "reason": "co-change finding: the history window moved (12 months before A vs A..B), not necessarily the code",
+   "evidence": [
+    {
+     "file": "packages/nodes-base/nodes/Filter/V2/FilterV2.node.ts",
+     "line": 17,
+     "rev": "A",
+     "why": "changed together 3x, no import either way"
+    }
+   ]
+  },
+  {
+   "kind": "modularity_violation",
+   "file_at_a": "packages/nodes-base/nodes/If/V2/IfV2.node.ts|packages/workflow/src/NodeParameters/FilterParameter.ts",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "Hidden coupling: IfV2.node.ts <-> FilterParameter.ts",
+    "why": "changed together 3x, no import either way",
+    "file": "packages/nodes-base/nodes/If/V2/IfV2.node.ts",
+    "line": 17
+   },
+   "metric": null,
+   "label": "measurement_effect",
+   "reason": "co-change finding: the history window moved (12 months before A vs A..B), not necessarily the code",
+   "evidence": [
+    {
+     "file": "packages/nodes-base/nodes/If/V2/IfV2.node.ts",
+     "line": 17,
+     "rev": "A",
+     "why": "changed together 3x, no import either way"
+    }
+   ]
+  },
+  {
+   "kind": "modularity_violation",
+   "file_at_a": "packages/nodes-base/nodes/Switch/V3/SwitchV3.node.ts|packages/workflow/src/NodeParameters/FilterParameter.ts",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "Hidden coupling: SwitchV3.node.ts <-> FilterParameter.ts",
+    "why": "changed together 3x, no import either way",
+    "file": "packages/nodes-base/nodes/Switch/V3/SwitchV3.node.ts",
+    "line": 48
+   },
+   "metric": null,
+   "label": "measurement_effect",
+   "reason": "co-change finding: the history window moved (12 months before A vs A..B), not necessarily the code",
+   "evidence": [
+    {
+     "file": "packages/nodes-base/nodes/Switch/V3/SwitchV3.node.ts",
+     "line": 48,
+     "rev": "A",
+     "why": "changed together 3x, no import either way"
+    }
+   ]
+  },
+  {
+   "kind": "modularity_violation",
+   "file_at_a": "packages/nodes-base/nodes/Webhook/Webhook.node.ts|packages/workflow/src/NodeHelpers.ts",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "Hidden coupling: Webhook.node.ts <-> NodeHelpers.ts",
+    "why": "changed together 3x, no import either way",
+    "file": "packages/nodes-base/nodes/Webhook/Webhook.node.ts",
+    "line": 40
+   },
+   "metric": null,
+   "label": "measurement_effect",
+   "reason": "co-change finding: the history window moved (12 months before A vs A..B), not necessarily the code",
+   "evidence": [
+    {
+     "file": "packages/nodes-base/nodes/Webhook/Webhook.node.ts",
+     "line": 40,
+     "rev": "A",
+     "why": "changed together 3x, no import either way"
+    }
+   ]
+  },
+  {
+   "kind": "modularity_violation",
+   "file_at_a": "packages/nodes-base/utils/constants.ts|packages/workflow/src/Interfaces.ts",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "Hidden coupling: constants.ts <-> Interfaces.ts",
+    "why": "changed together 3x, no import either way",
+    "file": "packages/nodes-base/utils/constants.ts",
+    "line": 1
+   },
+   "metric": null,
+   "label": "measurement_effect",
+   "reason": "co-change finding: the history window moved (12 months before A vs A..B), not necessarily the code",
+   "evidence": [
+    {
+     "file": "packages/nodes-base/utils/constants.ts",
+     "line": 1,
+     "rev": "A",
+     "why": "changed together 3x, no import either way"
+    }
+   ]
+  },
+  {
+   "kind": "modularity_violation",
+   "file_at_a": "packages/nodes-base/utils/descriptions.ts|packages/workflow/src/NodeParameters/FilterParameter.ts",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "Hidden coupling: descriptions.ts <-> FilterParameter.ts",
+    "why": "changed together 3x, no import either way",
+    "file": "packages/nodes-base/utils/descriptions.ts",
+    "line": 3
+   },
+   "metric": null,
+   "label": "measurement_effect",
+   "reason": "co-change finding: the history window moved (12 months before A vs A..B), not necessarily the code",
+   "evidence": [
+    {
+     "file": "packages/nodes-base/utils/descriptions.ts",
+     "line": 3,
+     "rev": "A",
+     "why": "changed together 3x, no import either way"
+    }
+   ]
+  },
+  {
+   "kind": "unstable_interface",
+   "file_at_a": "packages/@n8n/nodes-langchain/nodes/llms/N8nLlmTracing.ts",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "Unstable interface: N8nLlmTracing.ts",
+    "why": "15 dependents, 12 change with it",
+    "file": "packages/@n8n/nodes-langchain/nodes/llms/N8nLlmTracing.ts",
+    "line": 31
+   },
+   "metric": null,
+   "label": "measurement_effect",
+   "reason": "co-change finding: the history window moved (12 months before A vs A..B), not necessarily the code",
+   "evidence": [
+    {
+     "file": "packages/@n8n/nodes-langchain/nodes/llms/N8nLlmTracing.ts",
+     "line": 31,
+     "rev": "A",
+     "why": "15 dependents, 12 change with it"
+    }
+   ]
+  },
+  {
+   "kind": "unstable_interface",
+   "file_at_a": "packages/@n8n/task-runner/src/runner-types.ts",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "Unstable interface: runner-types.ts",
+    "why": "12 dependents, 7 change with it",
+    "file": "packages/@n8n/task-runner/src/runner-types.ts",
+    "line": 18
+   },
+   "metric": null,
+   "label": "measurement_effect",
+   "reason": "co-change finding: the history window moved (12 months before A vs A..B), not necessarily the code",
+   "evidence": [
+    {
+     "file": "packages/@n8n/task-runner/src/runner-types.ts",
+     "line": 18,
+     "rev": "A",
+     "why": "12 dependents, 7 change with it"
+    }
+   ]
+  },
+  {
+   "kind": "unstable_interface",
+   "file_at_a": "packages/cli/src/databases/repositories/execution.repository.ts",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "Unstable interface: execution.repository.ts",
+    "why": "21 dependents, 9 change with it",
+    "file": "packages/cli/src/databases/repositories/execution.repository.ts",
+    "line": 116
+   },
+   "metric": null,
+   "label": "measurement_effect",
+   "reason": "co-change finding: the history window moved (12 months before A vs A..B), not necessarily the code",
+   "evidence": [
+    {
+     "file": "packages/cli/src/databases/repositories/execution.repository.ts",
+     "line": 116,
+     "rev": "A",
+     "why": "21 dependents, 9 change with it"
+    }
+   ]
+  },
+  {
+   "kind": "unstable_interface",
+   "file_at_a": "packages/cli/src/databases/repositories/user.repository.ts",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "Unstable interface: user.repository.ts",
+    "why": "29 dependents, 5 change with it",
+    "file": "packages/cli/src/databases/repositories/user.repository.ts",
+    "line": 12
+   },
+   "metric": null,
+   "label": "measurement_effect",
+   "reason": "co-change finding: the history window moved (12 months before A vs A..B), not necessarily the code",
+   "evidence": [
+    {
+     "file": "packages/cli/src/databases/repositories/user.repository.ts",
+     "line": 12,
+     "rev": "A",
+     "why": "29 dependents, 5 change with it"
+    }
+   ]
+  },
+  {
+   "kind": "unstable_interface",
+   "file_at_a": "packages/cli/src/security-audit/types.ts",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "Unstable interface: types.ts",
+    "why": "10 dependents, 6 change with it",
+    "file": "packages/cli/src/security-audit/types.ts",
+    "line": 3
+   },
+   "metric": null,
+   "label": "measurement_effect",
+   "reason": "co-change finding: the history window moved (12 months before A vs A..B), not necessarily the code",
+   "evidence": [
+    {
+     "file": "packages/cli/src/security-audit/types.ts",
+     "line": 3,
+     "rev": "A",
+     "why": "10 dependents, 6 change with it"
+    }
+   ]
+  },
+  {
+   "kind": "unstable_interface",
+   "file_at_a": "packages/cli/src/services/role.service.ts",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "Unstable interface: role.service.ts",
+    "why": "12 dependents, 6 change with it",
+    "file": "packages/cli/src/services/role.service.ts",
+    "line": 105
+   },
+   "metric": null,
+   "label": "measurement_effect",
+   "reason": "co-change finding: the history window moved (12 months before A vs A..B), not necessarily the code",
+   "evidence": [
+    {
+     "file": "packages/cli/src/services/role.service.ts",
+     "line": 105,
+     "rev": "A",
+     "why": "12 dependents, 6 change with it"
+    }
+   ]
+  },
+  {
+   "kind": "unstable_interface",
+   "file_at_a": "packages/nodes-base/nodes/Postgres/v2/helpers/interfaces.ts",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "Unstable interface: interfaces.ts",
+    "why": "18 dependents, 10 change with it",
+    "file": "packages/nodes-base/nodes/Postgres/v2/helpers/interfaces.ts",
+    "line": 6
+   },
+   "metric": null,
+   "label": "measurement_effect",
+   "reason": "co-change finding: the history window moved (12 months before A vs A..B), not necessarily the code",
+   "evidence": [
+    {
+     "file": "packages/nodes-base/nodes/Postgres/v2/helpers/interfaces.ts",
+     "line": 6,
+     "rev": "A",
+     "why": "18 dependents, 10 change with it"
+    }
+   ]
+  },
+  {
+   "kind": "unstable_interface",
+   "file_at_a": "packages/nodes-base/utils/sendAndWait/descriptions.ts",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "Unstable interface: descriptions.ts",
+    "why": "11 dependents, 5 change with it",
+    "file": "packages/nodes-base/utils/sendAndWait/descriptions.ts",
+    "line": 3
+   },
+   "metric": null,
+   "label": "measurement_effect",
+   "reason": "co-change finding: the history window moved (12 months before A vs A..B), not necessarily the code",
+   "evidence": [
+    {
+     "file": "packages/nodes-base/utils/sendAndWait/descriptions.ts",
+     "line": 3,
+     "rev": "A",
+     "why": "11 dependents, 5 change with it"
+    }
+   ]
+  },
+  {
+   "kind": "unstable_interface",
+   "file_at_a": "packages/workflow/src/Constants.ts",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "Unstable interface: Constants.ts",
+    "why": "93 dependents, 15 change with it",
+    "file": "packages/workflow/src/Constants.ts",
+    "line": 1
+   },
+   "metric": null,
+   "label": "measurement_effect",
+   "reason": "co-change finding: the history window moved (12 months before A vs A..B), not necessarily the code",
+   "evidence": [
+    {
+     "file": "packages/workflow/src/Constants.ts",
+     "line": 1,
+     "rev": "A",
+     "why": "93 dependents, 15 change with it"
+    }
+   ]
+  },
+  {
+   "kind": "unstable_interface",
+   "file_at_a": "packages/workflow/src/Extensions/Extensions.ts",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "Unstable interface: Extensions.ts",
+    "why": "21 dependents, 7 change with it",
+    "file": "packages/workflow/src/Extensions/Extensions.ts",
+    "line": 1
+   },
+   "metric": null,
+   "label": "measurement_effect",
+   "reason": "co-change finding: the history window moved (12 months before A vs A..B), not necessarily the code",
+   "evidence": [
+    {
+     "file": "packages/workflow/src/Extensions/Extensions.ts",
+     "line": 1,
+     "rev": "A",
+     "why": "21 dependents, 7 change with it"
+    }
+   ]
+  },
+  {
+   "kind": "unstable_interface",
+   "file_at_a": "packages/workflow/src/Interfaces.ts",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "Unstable interface: Interfaces.ts",
+    "why": "3107 dependents, 115 change with it",
+    "file": "packages/workflow/src/Interfaces.ts",
+    "line": 28
+   },
+   "metric": null,
+   "label": "measurement_effect",
+   "reason": "co-change finding: the history window moved (12 months before A vs A..B), not necessarily the code",
+   "evidence": [
+    {
+     "file": "packages/workflow/src/Interfaces.ts",
+     "line": 28,
+     "rev": "A",
+     "why": "3107 dependents, 115 change with it"
+    }
+   ]
+  },
+  {
+   "kind": "unstable_interface",
+   "file_at_a": "packages/workflow/src/Workflow.ts",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "Unstable interface: Workflow.ts",
+    "why": "81 dependents, 6 change with it",
+    "file": "packages/workflow/src/Workflow.ts",
+    "line": 51
+   },
+   "metric": null,
+   "label": "measurement_effect",
+   "reason": "co-change finding: the history window moved (12 months before A vs A..B), not necessarily the code",
+   "evidence": [
+    {
+     "file": "packages/workflow/src/Workflow.ts",
+     "line": 51,
+     "rev": "A",
+     "why": "81 dependents, 6 change with it"
+    }
+   ]
+  },
+  {
+   "kind": "unstable_interface",
+   "file_at_a": "packages/workflow/src/errors/node-api.error.ts",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "Unstable interface: node-api.error.ts",
+    "why": "318 dependents, 7 change with it",
+    "file": "packages/workflow/src/errors/node-api.error.ts",
+    "line": 121
+   },
+   "metric": null,
+   "label": "measurement_effect",
+   "reason": "co-change finding: the history window moved (12 months before A vs A..B), not necessarily the code",
+   "evidence": [
+    {
+     "file": "packages/workflow/src/errors/node-api.error.ts",
+     "line": 121,
+     "rev": "A",
+     "why": "318 dependents, 7 change with it"
+    }
+   ]
+  },
+  {
+   "kind": "god_class",
+   "file_at_a": "packages/@n8n/nodes-langchain/nodes/agents/Agent/agents/ToolsAgent/execute.ts",
+   "file_at_b": "packages/@n8n/nodes-langchain/nodes/agents/Agent/agents/ToolsAgent/common.ts",
+   "finding_at_a": {
+    "title": "God class: execute.ts",
+    "why": "WMC 62, fan-out 7",
+    "file": "packages/@n8n/nodes-langchain/nodes/agents/Agent/agents/ToolsAgent/execute.ts",
+    "line": 1
+   },
+   "metric": "wmc",
+   "label": "renamed",
+   "reason": "finding persists at B under packages/@n8n/nodes-langchain/nodes/agents/Agent/agents/ToolsAgent/common.ts",
+   "evidence": [
+    {
+     "file": "packages/@n8n/nodes-langchain/nodes/agents/Agent/agents/ToolsAgent/common.ts",
+     "line": 1,
+     "rev": "B",
+     "why": "renamed"
+    }
+   ]
+  },
+  {
+   "kind": "god_class",
+   "file_at_a": "packages/@n8n/nodes-langchain/utils/logWrapper.ts",
+   "file_at_b": "packages/@n8n/ai-utilities/src/utils/log-wrapper.ts",
+   "finding_at_a": {
+    "title": "God class: logWrapper.ts",
+    "why": "WMC 56, fan-out 6",
+    "file": "packages/@n8n/nodes-langchain/utils/logWrapper.ts",
+    "line": 1
+   },
+   "metric": "wmc",
+   "label": "renamed",
+   "reason": "finding persists at B under packages/@n8n/ai-utilities/src/utils/log-wrapper.ts",
+   "evidence": [
+    {
+     "file": "packages/@n8n/ai-utilities/src/utils/log-wrapper.ts",
+     "line": 1,
+     "rev": "B",
+     "why": "renamed"
+    }
+   ]
+  },
+  {
+   "kind": "god_class",
+   "file_at_a": "packages/cli/src/databases/repositories/execution.repository.ts",
+   "file_at_b": "packages/@n8n/db/src/repositories/execution.repository.ts",
+   "finding_at_a": {
+    "title": "God class: execution.repository.ts",
+    "why": "WMC 169, fan-out 22",
+    "file": "packages/cli/src/databases/repositories/execution.repository.ts",
+    "line": 1
+   },
+   "metric": "wmc",
+   "label": "renamed",
+   "reason": "finding persists at B under packages/@n8n/db/src/repositories/execution.repository.ts",
+   "evidence": [
+    {
+     "file": "packages/@n8n/db/src/repositories/execution.repository.ts",
+     "line": 1,
+     "rev": "B",
+     "why": "renamed"
+    }
+   ]
+  },
+  {
+   "kind": "god_class",
+   "file_at_a": "packages/cli/src/databases/repositories/folder.repository.ts",
+   "file_at_b": "packages/@n8n/db/src/repositories/folder.repository.ts",
+   "finding_at_a": {
+    "title": "God class: folder.repository.ts",
+    "why": "WMC 53, fan-out 6",
+    "file": "packages/cli/src/databases/repositories/folder.repository.ts",
+    "line": 1
+   },
+   "metric": "wmc",
+   "label": "renamed",
+   "reason": "finding persists at B under packages/@n8n/db/src/repositories/folder.repository.ts",
+   "evidence": [
+    {
+     "file": "packages/@n8n/db/src/repositories/folder.repository.ts",
+     "line": 1,
+     "rev": "B",
+     "why": "renamed"
+    }
+   ]
+  },
+  {
+   "kind": "god_class",
+   "file_at_a": "packages/cli/src/databases/repositories/workflow.repository.ts",
+   "file_at_b": "packages/@n8n/db/src/repositories/workflow.repository.ts",
+   "finding_at_a": {
+    "title": "God class: workflow.repository.ts",
+    "why": "WMC 109, fan-out 11",
+    "file": "packages/cli/src/databases/repositories/workflow.repository.ts",
+    "line": 1
+   },
+   "metric": "wmc",
+   "label": "renamed",
+   "reason": "finding persists at B under packages/@n8n/db/src/repositories/workflow.repository.ts",
+   "evidence": [
+    {
+     "file": "packages/@n8n/db/src/repositories/workflow.repository.ts",
+     "line": 1,
+     "rev": "B",
+     "why": "renamed"
+    }
+   ]
+  },
+  {
+   "kind": "god_class",
+   "file_at_a": "packages/cli/src/environments.ee/source-control/source-control-export.service.ee.ts",
+   "file_at_b": "packages/cli/src/modules/source-control.ee/source-control-export.service.ee.ts",
+   "finding_at_a": {
+    "title": "God class: source-control-export.service.ee.ts",
+    "why": "WMC 50, fan-out 21",
+    "file": "packages/cli/src/environments.ee/source-control/source-control-export.service.ee.ts",
+    "line": 1
+   },
+   "metric": "wmc",
+   "label": "renamed",
+   "reason": "finding persists at B under packages/cli/src/modules/source-control.ee/source-control-export.service.ee.ts",
+   "evidence": [
+    {
+     "file": "packages/cli/src/modules/source-control.ee/source-control-export.service.ee.ts",
+     "line": 1,
+     "rev": "B",
+     "why": "renamed"
+    }
+   ]
+  },
+  {
+   "kind": "god_class",
+   "file_at_a": "packages/cli/src/environments.ee/source-control/source-control-git.service.ee.ts",
+   "file_at_b": "packages/cli/src/modules/source-control.ee/source-control-git.service.ee.ts",
+   "finding_at_a": {
+    "title": "God class: source-control-git.service.ee.ts",
+    "why": "WMC 80, fan-out 9",
+    "file": "packages/cli/src/environments.ee/source-control/source-control-git.service.ee.ts",
+    "line": 1
+   },
+   "metric": "wmc",
+   "label": "renamed",
+   "reason": "finding persists at B under packages/cli/src/modules/source-control.ee/source-control-git.service.ee.ts",
+   "evidence": [
+    {
+     "file": "packages/cli/src/modules/source-control.ee/source-control-git.service.ee.ts",
+     "line": 1,
+     "rev": "B",
+     "why": "renamed"
+    }
+   ]
+  },
+  {
+   "kind": "god_class",
+   "file_at_a": "packages/cli/src/environments.ee/source-control/source-control-helper.ee.ts",
+   "file_at_b": "packages/cli/src/modules/source-control.ee/source-control-helper.ee.ts",
+   "finding_at_a": {
+    "title": "God class: source-control-helper.ee.ts",
+    "why": "WMC 53, fan-out 9",
+    "file": "packages/cli/src/environments.ee/source-control/source-control-helper.ee.ts",
+    "line": 1
+   },
+   "metric": "wmc",
+   "label": "renamed",
+   "reason": "finding persists at B under packages/cli/src/modules/source-control.ee/source-control-helper.ee.ts",
+   "evidence": [
+    {
+     "file": "packages/cli/src/modules/source-control.ee/source-control-helper.ee.ts",
+     "line": 1,
+     "rev": "B",
+     "why": "renamed"
+    }
+   ]
+  },
+  {
+   "kind": "god_class",
+   "file_at_a": "packages/cli/src/environments.ee/source-control/source-control-import.service.ee.ts",
+   "file_at_b": "packages/cli/src/modules/source-control.ee/source-control-import.service.ee.ts",
+   "finding_at_a": {
+    "title": "God class: source-control-import.service.ee.ts",
+    "why": "WMC 93, fan-out 38",
+    "file": "packages/cli/src/environments.ee/source-control/source-control-import.service.ee.ts",
+    "line": 1
+   },
+   "metric": "wmc",
+   "label": "renamed",
+   "reason": "finding persists at B under packages/cli/src/modules/source-control.ee/source-control-import.service.ee.ts",
+   "evidence": [
+    {
+     "file": "packages/cli/src/modules/source-control.ee/source-control-import.service.ee.ts",
+     "line": 1,
+     "rev": "B",
+     "why": "renamed"
+    }
+   ]
+  },
+  {
+   "kind": "god_class",
+   "file_at_a": "packages/cli/src/environments.ee/source-control/source-control.service.ee.ts",
+   "file_at_b": "packages/cli/src/modules/source-control.ee/source-control.service.ee.ts",
+   "finding_at_a": {
+    "title": "God class: source-control.service.ee.ts",
+    "why": "WMC 193, fan-out 24",
+    "file": "packages/cli/src/environments.ee/source-control/source-control.service.ee.ts",
+    "line": 1
+   },
+   "metric": "wmc",
+   "label": "renamed",
+   "reason": "finding persists at B under packages/cli/src/modules/source-control.ee/source-control.service.ee.ts",
+   "evidence": [
+    {
+     "file": "packages/cli/src/modules/source-control.ee/source-control.service.ee.ts",
+     "line": 1,
+     "rev": "B",
+     "why": "renamed"
+    }
+   ]
+  },
+  {
+   "kind": "god_class",
+   "file_at_a": "packages/cli/src/eventbus/message-event-bus-destination/message-event-bus-destination-webhook.ee.ts",
+   "file_at_b": "packages/cli/src/modules/log-streaming.ee/destinations/message-event-bus-destination-webhook.ee.ts",
+   "finding_at_a": {
+    "title": "God class: message-event-bus-destination-webhook.ee.ts",
+    "why": "WMC 74, fan-out 9",
+    "file": "packages/cli/src/eventbus/message-event-bus-destination/message-event-bus-destination-webhook.ee.ts",
+    "line": 1
+   },
+   "metric": "wmc",
+   "label": "renamed",
+   "reason": "finding persists at B under packages/cli/src/modules/log-streaming.ee/destinations/message-event-bus-destination-webhook.ee.ts",
+   "evidence": [
+    {
+     "file": "packages/cli/src/modules/log-streaming.ee/destinations/message-event-bus-destination-webhook.ee.ts",
+     "line": 1,
+     "rev": "B",
+     "why": "renamed"
+    }
+   ]
+  },
+  {
+   "kind": "god_class",
+   "file_at_a": "packages/cli/src/external-secrets.ee/external-secrets-manager.ee.ts",
+   "file_at_b": "packages/cli/src/modules/external-secrets.ee/external-secrets-manager.ee.ts",
+   "finding_at_a": {
+    "title": "God class: external-secrets-manager.ee.ts",
+    "why": "WMC 92, fan-out 15",
+    "file": "packages/cli/src/external-secrets.ee/external-secrets-manager.ee.ts",
+    "line": 1
+   },
+   "metric": "wmc",
+   "label": "renamed",
+   "reason": "finding persists at B under packages/cli/src/modules/external-secrets.ee/external-secrets-manager.ee.ts",
+   "evidence": [
+    {
+     "file": "packages/cli/src/modules/external-secrets.ee/external-secrets-manager.ee.ts",
+     "line": 1,
+     "rev": "B",
+     "why": "renamed"
+    }
+   ]
+  },
+  {
+   "kind": "god_class",
+   "file_at_a": "packages/cli/src/external-secrets.ee/providers/vault.ts",
+   "file_at_b": "packages/cli/src/modules/external-secrets.ee/providers/vault.ts",
+   "finding_at_a": {
+    "title": "God class: vault.ts",
+    "why": "WMC 73, fan-out 6",
+    "file": "packages/cli/src/external-secrets.ee/providers/vault.ts",
+    "line": 1
+   },
+   "metric": "wmc",
+   "label": "renamed",
+   "reason": "finding persists at B under packages/cli/src/modules/external-secrets.ee/providers/vault.ts",
+   "evidence": [
+    {
+     "file": "packages/cli/src/modules/external-secrets.ee/providers/vault.ts",
+     "line": 1,
+     "rev": "B",
+     "why": "renamed"
+    }
+   ]
+  },
+  {
+   "kind": "god_class",
+   "file_at_a": "packages/cli/src/ldap.ee/ldap.service.ee.ts",
+   "file_at_b": "packages/cli/src/modules/ldap.ee/ldap.service.ee.ts",
+   "finding_at_a": {
+    "title": "God class: ldap.service.ee.ts",
+    "why": "WMC 65, fan-out 16",
+    "file": "packages/cli/src/ldap.ee/ldap.service.ee.ts",
+    "line": 1
+   },
+   "metric": "wmc",
+   "label": "renamed",
+   "reason": "finding persists at B under packages/cli/src/modules/ldap.ee/ldap.service.ee.ts",
+   "evidence": [
+    {
+     "file": "packages/cli/src/modules/ldap.ee/ldap.service.ee.ts",
+     "line": 1,
+     "rev": "B",
+     "why": "renamed"
+    }
+   ]
+  },
+  {
+   "kind": "god_class",
+   "file_at_a": "packages/cli/src/sso.ee/saml/saml.service.ee.ts",
+   "file_at_b": "packages/cli/src/modules/sso-saml/saml.service.ee.ts",
+   "finding_at_a": {
+    "title": "God class: saml.service.ee.ts",
+    "why": "WMC 74, fan-out 19",
+    "file": "packages/cli/src/sso.ee/saml/saml.service.ee.ts",
+    "line": 1
+   },
+   "metric": "wmc",
+   "label": "renamed",
+   "reason": "finding persists at B under packages/cli/src/modules/sso-saml/saml.service.ee.ts",
+   "evidence": [
+    {
+     "file": "packages/cli/src/modules/sso-saml/saml.service.ee.ts",
+     "line": 1,
+     "rev": "B",
+     "why": "renamed"
+    }
+   ]
+  },
+  {
+   "kind": "god_class",
+   "file_at_a": "packages/core/src/binary-data/object-store/object-store.service.ee.ts",
+   "file_at_b": "packages/@n8n/blob-storage/src/object-store/object-store.service.ee.ts",
+   "finding_at_a": {
+    "title": "God class: object-store.service.ee.ts",
+    "why": "WMC 47, fan-out 7",
+    "file": "packages/core/src/binary-data/object-store/object-store.service.ee.ts",
+    "line": 1
+   },
+   "metric": "wmc",
+   "label": "renamed",
+   "reason": "finding persists at B under packages/@n8n/blob-storage/src/object-store/object-store.service.ee.ts",
+   "evidence": [
+    {
+     "file": "packages/@n8n/blob-storage/src/object-store/object-store.service.ee.ts",
+     "line": 1,
+     "rev": "B",
+     "why": "renamed"
+    }
+   ]
+  },
+  {
+   "kind": "god_class",
+   "file_at_a": "packages/core/src/logging/logger.ts",
+   "file_at_b": "packages/@n8n/backend-common/src/logging/logger.ts",
+   "finding_at_a": {
+    "title": "God class: logger.ts",
+    "why": "WMC 57, fan-out 9",
+    "file": "packages/core/src/logging/logger.ts",
+    "line": 1
+   },
+   "metric": "wmc",
+   "label": "renamed",
+   "reason": "finding persists at B under packages/@n8n/backend-common/src/logging/logger.ts",
+   "evidence": [
+    {
+     "file": "packages/@n8n/backend-common/src/logging/logger.ts",
+     "line": 1,
+     "rev": "B",
+     "why": "renamed"
+    }
+   ]
+  },
+  {
+   "kind": "god_class",
+   "file_at_a": "packages/frontend/editor-ui/src/components/ButtonParameter/utils.ts",
+   "file_at_b": "packages/frontend/editor-ui/src/features/ndv/parameters/utils/buttonParameter.utils.ts",
+   "finding_at_a": {
+    "title": "God class: utils.ts",
+    "why": "WMC 66, fan-out 11",
+    "file": "packages/frontend/editor-ui/src/components/ButtonParameter/utils.ts",
+    "line": 1
+   },
+   "metric": "wmc",
+   "label": "renamed",
+   "reason": "finding persists at B under packages/frontend/editor-ui/src/features/ndv/parameters/utils/buttonParameter.utils.ts",
+   "evidence": [
+    {
+     "file": "packages/frontend/editor-ui/src/features/ndv/parameters/utils/buttonParameter.utils.ts",
+     "line": 1,
+     "rev": "B",
+     "why": "renamed"
+    }
+   ]
+  },
+  {
+   "kind": "god_class",
+   "file_at_a": "packages/frontend/editor-ui/src/components/CodeNodeEditor/completions/jsonField.completions.ts",
+   "file_at_b": "packages/frontend/editor-ui/src/features/shared/editors/components/CodeNodeEditor/completions/jsonField.completions.ts",
+   "finding_at_a": {
+    "title": "God class: jsonField.completions.ts",
+    "why": "WMC 69, fan-out 6",
+    "file": "packages/frontend/editor-ui/src/components/CodeNodeEditor/completions/jsonField.completions.ts",
+    "line": 1
+   },
+   "metric": "wmc",
+   "label": "renamed",
+   "reason": "finding persists at B under packages/frontend/editor-ui/src/features/shared/editors/components/CodeNodeEditor/completions/jsonField.completions.ts",
+   "evidence": [
+    {
+     "file": "packages/frontend/editor-ui/src/features/shared/editors/components/CodeNodeEditor/completions/jsonField.completions.ts",
+     "line": 1,
+     "rev": "B",
+     "why": "renamed"
+    }
+   ]
+  },
+  {
+   "kind": "god_class",
+   "file_at_a": "packages/frontend/editor-ui/src/components/CredentialEdit/CredentialConfig.vue",
+   "file_at_b": "packages/frontend/editor-ui/src/features/credentials/components/CredentialEdit/CredentialConfig.vue",
+   "finding_at_a": {
+    "title": "God class: CredentialConfig.vue",
+    "why": "WMC 49, fan-out 25",
+    "file": "packages/frontend/editor-ui/src/components/CredentialEdit/CredentialConfig.vue",
+    "line": 1
+   },
+   "metric": "wmc",
+   "label": "renamed",
+   "reason": "finding persists at B under packages/frontend/editor-ui/src/features/credentials/components/CredentialEdit/CredentialConfig.vue",
+   "evidence": [
+    {
+     "file": "packages/frontend/editor-ui/src/features/credentials/components/CredentialEdit/CredentialConfig.vue",
+     "line": 1,
+     "rev": "B",
+     "why": "renamed"
+    }
+   ]
+  },
+  {
+   "kind": "god_class",
+   "file_at_a": "packages/frontend/editor-ui/src/components/CredentialEdit/CredentialEdit.vue",
+   "file_at_b": "packages/frontend/editor-ui/src/features/credentials/components/CredentialEdit/CredentialEdit.vue",
+   "finding_at_a": {
+    "title": "God class: CredentialEdit.vue",
+    "why": "WMC 211, fan-out 32",
+    "file": "packages/frontend/editor-ui/src/components/CredentialEdit/CredentialEdit.vue",
+    "line": 1
+   },
+   "metric": "wmc",
+   "label": "renamed",
+   "reason": "finding persists at B under packages/frontend/editor-ui/src/features/credentials/components/CredentialEdit/CredentialEdit.vue",
+   "evidence": [
+    {
+     "file": "packages/frontend/editor-ui/src/features/credentials/components/CredentialEdit/CredentialEdit.vue",
+     "line": 1,
+     "rev": "B",
+     "why": "renamed"
+    }
+   ]
+  },
+  {
+   "kind": "god_class",
+   "file_at_a": "packages/frontend/editor-ui/src/components/Error/NodeErrorView.vue",
+   "file_at_b": "packages/frontend/editor-ui/src/features/ndv/runData/components/error/NodeErrorView.vue",
+   "finding_at_a": {
+    "title": "God class: NodeErrorView.vue",
+    "why": "WMC 100, fan-out 19",
+    "file": "packages/frontend/editor-ui/src/components/Error/NodeErrorView.vue",
+    "line": 1
+   },
+   "metric": "wmc",
+   "label": "renamed",
+   "reason": "finding persists at B under packages/frontend/editor-ui/src/features/ndv/runData/components/error/NodeErrorView.vue",
+   "evidence": [
+    {
+     "file": "packages/frontend/editor-ui/src/features/ndv/runData/components/error/NodeErrorView.vue",
+     "line": 1,
+     "rev": "B",
+     "why": "renamed"
+    }
+   ]
+  },
+  {
+   "kind": "god_class",
+   "file_at_a": "packages/frontend/editor-ui/src/components/InputPanel.vue",
+   "file_at_b": "packages/frontend/editor-ui/src/features/ndv/panel/components/InputPanel.vue",
+   "finding_at_a": {
+    "title": "God class: InputPanel.vue",
+    "why": "WMC 86, fan-out 19",
+    "file": "packages/frontend/editor-ui/src/components/InputPanel.vue",
+    "line": 1
+   },
+   "metric": "wmc",
+   "label": "renamed",
+   "reason": "finding persists at B under packages/frontend/editor-ui/src/features/ndv/panel/components/InputPanel.vue",
+   "evidence": [
+    {
+     "file": "packages/frontend/editor-ui/src/features/ndv/panel/components/InputPanel.vue",
+     "line": 1,
+     "rev": "B",
+     "why": "renamed"
+    }
+   ]
+  },
+  {
+   "kind": "god_class",
+   "file_at_a": "packages/frontend/editor-ui/src/components/InviteUsersModal.vue",
+   "file_at_b": "packages/frontend/editor-ui/src/features/settings/users/components/InviteUsersModal.vue",
+   "finding_at_a": {
+    "title": "God class: InviteUsersModal.vue",
+    "why": "WMC 56, fan-out 11",
+    "file": "packages/frontend/editor-ui/src/components/InviteUsersModal.vue",
+    "line": 1
+   },
+   "metric": "wmc",
+   "label": "renamed",
+   "reason": "finding persists at B under packages/frontend/editor-ui/src/features/settings/users/components/InviteUsersModal.vue",
+   "evidence": [
+    {
+     "file": "packages/frontend/editor-ui/src/features/settings/users/components/InviteUsersModal.vue",
+     "line": 1,
+     "rev": "B",
+     "why": "renamed"
+    }
+   ]
+  },
+  {
+   "kind": "god_class",
+   "file_at_a": "packages/frontend/editor-ui/src/components/MainHeader/MainHeader.vue",
+   "file_at_b": "packages/frontend/editor-ui/src/app/components/MainHeader/MainHeader.vue",
+   "finding_at_a": {
+    "title": "God class: MainHeader.vue",
+    "why": "WMC 49, fan-out 12",
+    "file": "packages/frontend/editor-ui/src/components/MainHeader/MainHeader.vue",
+    "line": 1
+   },
+   "metric": "wmc",
+   "label": "renamed",
+   "reason": "finding persists at B under packages/frontend/editor-ui/src/app/components/MainHeader/MainHeader.vue",
+   "evidence": [
+    {
+     "file": "packages/frontend/editor-ui/src/app/components/MainHeader/MainHeader.vue",
+     "line": 1,
+     "rev": "B",
+     "why": "renamed"
+    }
+   ]
+  },
+  {
+   "kind": "god_class",
+   "file_at_a": "packages/frontend/editor-ui/src/components/Node/NodeCreator/Modes/ActionsMode.vue",
+   "file_at_b": "packages/frontend/editor-ui/src/features/shared/nodeCreator/components/Modes/ActionsMode.vue",
+   "finding_at_a": {
+    "title": "God class: ActionsMode.vue",
+    "why": "WMC 51, fan-out 14",
+    "file": "packages/frontend/editor-ui/src/components/Node/NodeCreator/Modes/ActionsMode.vue",
+    "line": 1
+   },
+   "metric": "wmc",
+   "label": "renamed",
+   "reason": "finding persists at B under packages/frontend/editor-ui/src/features/shared/nodeCreator/components/Modes/ActionsMode.vue",
+   "evidence": [
+    {
+     "file": "packages/frontend/editor-ui/src/features/shared/nodeCreator/components/Modes/ActionsMode.vue",
+     "line": 1,
+     "rev": "B",
+     "why": "renamed"
+    }
+   ]
+  },
+  {
+   "kind": "god_class",
+   "file_at_a": "packages/frontend/editor-ui/src/components/Node/NodeCreator/Modes/NodesMode.vue",
+   "file_at_b": "packages/frontend/editor-ui/src/features/shared/nodeCreator/components/Modes/NodesMode.vue",
+   "finding_at_a": {
+    "title": "God class: NodesMode.vue",
+    "why": "WMC 47, fan-out 18",
+    "file": "packages/frontend/editor-ui/src/components/Node/NodeCreator/Modes/NodesMode.vue",
+    "line": 1
+   },
+   "metric": "wmc",
+   "label": "renamed",
+   "reason": "finding persists at B under packages/frontend/editor-ui/src/features/shared/nodeCreator/components/Modes/NodesMode.vue",
+   "evidence": [
+    {
+     "file": "packages/frontend/editor-ui/src/features/shared/nodeCreator/components/Modes/NodesMode.vue",
+     "line": 1,
+     "rev": "B",
+     "why": "renamed"
+    }
+   ]
+  },
+  {
+   "kind": "god_class",
+   "file_at_a": "packages/frontend/editor-ui/src/components/Node/NodeCreator/composables/useActions.ts",
+   "file_at_b": "packages/frontend/editor-ui/src/features/shared/nodeCreator/composables/useActions.ts",
+   "finding_at_a": {
+    "title": "God class: useActions.ts",
+    "why": "WMC 66, fan-out 13",
+    "file": "packages/frontend/editor-ui/src/components/Node/NodeCreator/composables/useActions.ts",
+    "line": 1
+   },
+   "metric": "wmc",
+   "label": "renamed",
+   "reason": "finding persists at B under packages/frontend/editor-ui/src/features/shared/nodeCreator/composables/useActions.ts",
+   "evidence": [
+    {
+     "file": "packages/frontend/editor-ui/src/features/shared/nodeCreator/composables/useActions.ts",
+     "line": 1,
+     "rev": "B",
+     "why": "renamed"
+    }
+   ]
+  },
+  {
+   "kind": "god_class",
+   "file_at_a": "packages/frontend/editor-ui/src/components/Node/NodeCreator/composables/useActionsGeneration.ts",
+   "file_at_b": "packages/frontend/editor-ui/src/features/shared/nodeCreator/composables/useActionsGeneration.ts",
+   "finding_at_a": {
+    "title": "God class: useActionsGeneration.ts",
+    "why": "WMC 83, fan-out 6",
+    "file": "packages/frontend/editor-ui/src/components/Node/NodeCreator/composables/useActionsGeneration.ts",
+    "line": 1
+   },
+   "metric": "wmc",
+   "label": "renamed",
+   "reason": "finding persists at B under packages/frontend/editor-ui/src/features/shared/nodeCreator/composables/useActionsGeneration.ts",
+   "evidence": [
+    {
+     "file": "packages/frontend/editor-ui/src/features/shared/nodeCreator/composables/useActionsGeneration.ts",
+     "line": 1,
+     "rev": "B",
+     "why": "renamed"
+    }
+   ]
+  },
+  {
+   "kind": "god_class",
+   "file_at_a": "packages/frontend/editor-ui/src/components/Node/NodeCreator/composables/useViewStacks.ts",
+   "file_at_b": "packages/frontend/editor-ui/src/features/shared/nodeCreator/composables/useViewStacks.ts",
+   "finding_at_a": {
+    "title": "God class: useViewStacks.ts",
+    "why": "WMC 108, fan-out 12",
+    "file": "packages/frontend/editor-ui/src/components/Node/NodeCreator/composables/useViewStacks.ts",
+    "line": 1
+   },
+   "metric": "wmc",
+   "label": "renamed",
+   "reason": "finding persists at B under packages/frontend/editor-ui/src/features/shared/nodeCreator/composables/useViewStacks.ts",
+   "evidence": [
+    {
+     "file": "packages/frontend/editor-ui/src/features/shared/nodeCreator/composables/useViewStacks.ts",
+     "line": 1,
+     "rev": "B",
+     "why": "renamed"
+    }
+   ]
+  },
+  {
+   "kind": "god_class",
+   "file_at_a": "packages/frontend/editor-ui/src/components/Node/NodeCreator/utils.ts",
+   "file_at_b": "packages/frontend/editor-ui/src/features/shared/nodeCreator/nodeCreator.utils.ts",
+   "finding_at_a": {
+    "title": "God class: utils.ts",
+    "why": "WMC 59, fan-out 7",
+    "file": "packages/frontend/editor-ui/src/components/Node/NodeCreator/utils.ts",
+    "line": 1
+   },
+   "metric": "wmc",
+   "label": "renamed",
+   "reason": "finding persists at B under packages/frontend/editor-ui/src/features/shared/nodeCreator/nodeCreator.utils.ts",
+   "evidence": [
+    {
+     "file": "packages/frontend/editor-ui/src/features/shared/nodeCreator/nodeCreator.utils.ts",
+     "line": 1,
+     "rev": "B",
+     "why": "renamed"
+    }
+   ]
+  },
+  {
+   "kind": "god_class",
+   "file_at_a": "packages/frontend/editor-ui/src/components/NodeCredentials.vue",
+   "file_at_b": "packages/frontend/editor-ui/src/features/credentials/components/NodeCredentials.vue",
+   "finding_at_a": {
+    "title": "God class: NodeCredentials.vue",
+    "why": "WMC 110, fan-out 25",
+    "file": "packages/frontend/editor-ui/src/components/NodeCredentials.vue",
+    "line": 1
+   },
+   "metric": "wmc",
+   "label": "renamed",
+   "reason": "finding persists at B under packages/frontend/editor-ui/src/features/credentials/components/NodeCredentials.vue",
+   "evidence": [
+    {
+     "file": "packages/frontend/editor-ui/src/features/credentials/components/NodeCredentials.vue",
+     "line": 1,
+     "rev": "B",
+     "why": "renamed"
+    }
+   ]
+  },
+  {
+   "kind": "god_class",
+   "file_at_a": "packages/frontend/editor-ui/src/components/NodeDetailsView.vue",
+   "file_at_b": "packages/frontend/editor-ui/src/features/ndv/shared/views/NodeDetailsView.vue",
+   "finding_at_a": {
+    "title": "God class: NodeDetailsView.vue",
+    "why": "WMC 169, fan-out 27",
+    "file": "packages/frontend/editor-ui/src/components/NodeDetailsView.vue",
+    "line": 1
+   },
+   "metric": "wmc",
+   "label": "renamed",
+   "reason": "finding persists at B under packages/frontend/editor-ui/src/features/ndv/shared/views/NodeDetailsView.vue",
+   "evidence": [
+    {
+     "file": "packages/frontend/editor-ui/src/features/ndv/shared/views/NodeDetailsView.vue",
+     "line": 1,
+     "rev": "B",
+     "why": "renamed"
+    }
+   ]
+  },
+  {
+   "kind": "god_class",
+   "file_at_a": "packages/frontend/editor-ui/src/components/NodeSettings.vue",
+   "file_at_b": "packages/frontend/editor-ui/src/features/ndv/settings/components/NodeSettings.vue",
+   "finding_at_a": {
+    "title": "God class: NodeSettings.vue",
+    "why": "WMC 154, fan-out 31",
+    "file": "packages/frontend/editor-ui/src/components/NodeSettings.vue",
+    "line": 1
+   },
+   "metric": "wmc",
+   "label": "renamed",
+   "reason": "finding persists at B under packages/frontend/editor-ui/src/features/ndv/settings/components/NodeSettings.vue",
+   "evidence": [
+    {
+     "file": "packages/frontend/editor-ui/src/features/ndv/settings/components/NodeSettings.vue",
+     "line": 1,
+     "rev": "B",
+     "why": "renamed"
+    }
+   ]
+  },
+  {
+   "kind": "god_class",
+   "file_at_a": "packages/frontend/editor-ui/src/components/OutputPanel.vue",
+   "file_at_b": "packages/frontend/editor-ui/src/features/ndv/panel/components/OutputPanel.vue",
+   "finding_at_a": {
+    "title": "God class: OutputPanel.vue",
+    "why": "WMC 71, fan-out 20",
+    "file": "packages/frontend/editor-ui/src/components/OutputPanel.vue",
+    "line": 1
+   },
+   "metric": "wmc",
+   "label": "renamed",
+   "reason": "finding persists at B under packages/frontend/editor-ui/src/features/ndv/panel/components/OutputPanel.vue",
+   "evidence": [
+    {
+     "file": "packages/frontend/editor-ui/src/features/ndv/panel/components/OutputPanel.vue",
+     "line": 1,
+     "rev": "B",
+     "why": "renamed"
+    }
+   ]
+  },
+  {
+   "kind": "god_class",
+   "file_at_a": "packages/frontend/editor-ui/src/components/ParameterInput.vue",
+   "file_at_b": "packages/frontend/editor-ui/src/features/ndv/parameters/components/ParameterInput.vue",
+   "finding_at_a": {
+    "title": "God class: ParameterInput.vue",
+    "why": "WMC 296, fan-out 39",
+    "file": "packages/frontend/editor-ui/src/components/ParameterInput.vue",
+    "line": 1
+   },
+   "metric": "wmc",
+   "label": "renamed",
+   "reason": "finding persists at B under packages/frontend/editor-ui/src/features/ndv/parameters/components/ParameterInput.vue",
+   "evidence": [
+    {
+     "file": "packages/frontend/editor-ui/src/features/ndv/parameters/components/ParameterInput.vue",
+     "line": 1,
+     "rev": "B",
+     "why": "renamed"
+    }
+   ]
+  },
+  {
+   "kind": "god_class",
+   "file_at_a": "packages/frontend/editor-ui/src/components/ParameterInputFull.vue",
+   "file_at_b": "packages/frontend/editor-ui/src/features/ndv/parameters/components/ParameterInputFull.vue",
+   "finding_at_a": {
+    "title": "God class: ParameterInputFull.vue",
+    "why": "WMC 74, fan-out 18",
+    "file": "packages/frontend/editor-ui/src/components/ParameterInputFull.vue",
+    "line": 1
+   },
+   "metric": "wmc",
+   "label": "renamed",
+   "reason": "finding persists at B under packages/frontend/editor-ui/src/features/ndv/parameters/components/ParameterInputFull.vue",
+   "evidence": [
+    {
+     "file": "packages/frontend/editor-ui/src/features/ndv/parameters/components/ParameterInputFull.vue",
+     "line": 1,
+     "rev": "B",
+     "why": "renamed"
+    }
+   ]
+  },
+  {
+   "kind": "god_class",
+   "file_at_a": "packages/frontend/editor-ui/src/components/ParameterInputList.vue",
+   "file_at_b": "packages/frontend/editor-ui/src/features/ndv/parameters/components/ParameterInputList.vue",
+   "finding_at_a": {
+    "title": "God class: ParameterInputList.vue",
+    "why": "WMC 106, fan-out 26",
+    "file": "packages/frontend/editor-ui/src/components/ParameterInputList.vue",
+    "line": 1
+   },
+   "metric": "wmc",
+   "label": "renamed",
+   "reason": "finding persists at B under packages/frontend/editor-ui/src/features/ndv/parameters/components/ParameterInputList.vue",
+   "evidence": [
+    {
+     "file": "packages/frontend/editor-ui/src/features/ndv/parameters/components/ParameterInputList.vue",
+     "line": 1,
+     "rev": "B",
+     "why": "renamed"
+    }
+   ]
+  },
+  {
+   "kind": "god_class",
+   "file_at_a": "packages/frontend/editor-ui/src/components/ResourceLocator/ResourceLocator.vue",
+   "file_at_b": "packages/frontend/editor-ui/src/features/ndv/parameters/components/ResourceLocator/ResourceLocator.vue",
+   "finding_at_a": {
+    "title": "God class: ResourceLocator.vue",
+    "why": "WMC 201, fan-out 21",
+    "file": "packages/frontend/editor-ui/src/components/ResourceLocator/ResourceLocator.vue",
+    "line": 1
+   },
+   "metric": "wmc",
+   "label": "renamed",
+   "reason": "finding persists at B under packages/frontend/editor-ui/src/features/ndv/parameters/components/ResourceLocator/ResourceLocator.vue",
+   "evidence": [
+    {
+     "file": "packages/frontend/editor-ui/src/features/ndv/parameters/components/ResourceLocator/ResourceLocator.vue",
+     "line": 1,
+     "rev": "B",
+     "why": "renamed"
+    }
+   ]
+  },
+  {
+   "kind": "god_class",
+   "file_at_a": "packages/frontend/editor-ui/src/components/ResourceMapper/MappingFields.vue",
+   "file_at_b": "packages/frontend/editor-ui/src/features/ndv/parameters/components/ResourceMapper/MappingFields.vue",
+   "finding_at_a": {
+    "title": "God class: MappingFields.vue",
+    "why": "WMC 60, fan-out 16",
+    "file": "packages/frontend/editor-ui/src/components/ResourceMapper/MappingFields.vue",
+    "line": 1
+   },
+   "metric": "wmc",
+   "label": "renamed",
+   "reason": "finding persists at B under packages/frontend/editor-ui/src/features/ndv/parameters/components/ResourceMapper/MappingFields.vue",
+   "evidence": [
+    {
+     "file": "packages/frontend/editor-ui/src/features/ndv/parameters/components/ResourceMapper/MappingFields.vue",
+     "line": 1,
+     "rev": "B",
+     "why": "renamed"
+    }
+   ]
+  },
+  {
+   "kind": "god_class",
+   "file_at_a": "packages/frontend/editor-ui/src/components/ResourceMapper/ResourceMapper.vue",
+   "file_at_b": "packages/frontend/editor-ui/src/features/ndv/parameters/components/ResourceMapper/ResourceMapper.vue",
+   "finding_at_a": {
+    "title": "God class: ResourceMapper.vue",
+    "why": "WMC 132, fan-out 18",
+    "file": "packages/frontend/editor-ui/src/components/ResourceMapper/ResourceMapper.vue",
+    "line": 1
+   },
+   "metric": "wmc",
+   "label": "renamed",
+   "reason": "finding persists at B under packages/frontend/editor-ui/src/features/ndv/parameters/components/ResourceMapper/ResourceMapper.vue",
+   "evidence": [
+    {
+     "file": "packages/frontend/editor-ui/src/features/ndv/parameters/components/ResourceMapper/ResourceMapper.vue",
+     "line": 1,
+     "rev": "B",
+     "why": "renamed"
+    }
+   ]
+  },
+  {
+   "kind": "god_class",
+   "file_at_a": "packages/frontend/editor-ui/src/components/RunData.vue",
+   "file_at_b": "packages/frontend/editor-ui/src/features/ndv/runData/components/RunData.vue",
+   "finding_at_a": {
+    "title": "God class: RunData.vue",
+    "why": "WMC 334, fan-out 52",
+    "file": "packages/frontend/editor-ui/src/components/RunData.vue",
+    "line": 1
+   },
+   "metric": "wmc",
+   "label": "renamed",
+   "reason": "finding persists at B under packages/frontend/editor-ui/src/features/ndv/runData/components/RunData.vue",
+   "evidence": [
+    {
+     "file": "packages/frontend/editor-ui/src/features/ndv/runData/components/RunData.vue",
+     "line": 1,
+     "rev": "B",
+     "why": "renamed"
+    }
+   ]
+  },
+  {
+   "kind": "god_class",
+   "file_at_a": "packages/frontend/editor-ui/src/components/RunDataTable.vue",
+   "file_at_b": "packages/frontend/editor-ui/src/features/ndv/runData/components/RunDataTable.vue",
+   "finding_at_a": {
+    "title": "God class: RunDataTable.vue",
+    "why": "WMC 104, fan-out 18",
+    "file": "packages/frontend/editor-ui/src/components/RunDataTable.vue",
+    "line": 1
+   },
+   "metric": "wmc",
+   "label": "renamed",
+   "reason": "finding persists at B under packages/frontend/editor-ui/src/features/ndv/runData/components/RunDataTable.vue",
+   "evidence": [
+    {
+     "file": "packages/frontend/editor-ui/src/features/ndv/runData/components/RunDataTable.vue",
+     "line": 1,
+     "rev": "B",
+     "why": "renamed"
+    }
+   ]
+  },
+  {
+   "kind": "god_class",
+   "file_at_a": "packages/frontend/editor-ui/src/components/SettingsLogStreaming/EventDestinationSettingsModal.ee.vue",
+   "file_at_b": "packages/frontend/editor-ui/src/features/integrations/logStreaming.ee/components/EventDestinationSettingsModal.vue",
+   "finding_at_a": {
+    "title": "God class: EventDestinationSettingsModal.ee.vue",
+    "why": "WMC 63, fan-out 23",
+    "file": "packages/frontend/editor-ui/src/components/SettingsLogStreaming/EventDestinationSettingsModal.ee.vue",
+    "line": 1
+   },
+   "metric": "wmc",
+   "label": "renamed",
+   "reason": "finding persists at B under packages/frontend/editor-ui/src/features/integrations/logStreaming.ee/components/EventDestinationSettingsModal.vue",
+   "evidence": [
+    {
+     "file": "packages/frontend/editor-ui/src/features/integrations/logStreaming.ee/components/EventDestinationSettingsModal.vue",
+     "line": 1,
+     "rev": "B",
+     "why": "renamed"
+    }
+   ]
+  },
+  {
+   "kind": "god_class",
+   "file_at_a": "packages/frontend/editor-ui/src/components/SourceControlPushModal.ee.vue",
+   "file_at_b": "packages/frontend/editor-ui/src/features/integrations/sourceControl.ee/components/SourceControlPushModal.vue",
+   "finding_at_a": {
+    "title": "God class: SourceControlPushModal.ee.vue",
+    "why": "WMC 69, fan-out 25",
+    "file": "packages/frontend/editor-ui/src/components/SourceControlPushModal.ee.vue",
+    "line": 1
+   },
+   "metric": "wmc",
+   "label": "renamed",
+   "reason": "finding persists at B under packages/frontend/editor-ui/src/features/integrations/sourceControl.ee/components/SourceControlPushModal.vue",
+   "evidence": [
+    {
+     "file": "packages/frontend/editor-ui/src/features/integrations/sourceControl.ee/components/SourceControlPushModal.vue",
+     "line": 1,
+     "rev": "B",
+     "why": "renamed"
+    }
+   ]
+  },
+  {
+   "kind": "god_class",
+   "file_at_a": "packages/frontend/editor-ui/src/components/TagsManager/TagsView/TagsView.vue",
+   "file_at_b": "packages/frontend/editor-ui/src/features/shared/tags/components/TagsManager/TagsView/TagsView.vue",
+   "finding_at_a": {
+    "title": "God class: TagsView.vue",
+    "why": "WMC 51, fan-out 6",
+    "file": "packages/frontend/editor-ui/src/components/TagsManager/TagsView/TagsView.vue",
+    "line": 1
+   },
+   "metric": "wmc",
+   "label": "renamed",
+   "reason": "finding persists at B under packages/frontend/editor-ui/src/features/shared/tags/components/TagsManager/TagsView/TagsView.vue",
+   "evidence": [
+    {
+     "file": "packages/frontend/editor-ui/src/features/shared/tags/components/TagsManager/TagsView/TagsView.vue",
+     "line": 1,
+     "rev": "B",
+     "why": "renamed"
+    }
+   ]
+  },
+  {
+   "kind": "god_class",
+   "file_at_a": "packages/frontend/editor-ui/src/components/TriggerPanel.vue",
+   "file_at_b": "packages/frontend/editor-ui/src/features/ndv/panel/components/TriggerPanel.vue",
+   "finding_at_a": {
+    "title": "God class: TriggerPanel.vue",
+    "why": "WMC 86, fan-out 16",
+    "file": "packages/frontend/editor-ui/src/components/TriggerPanel.vue",
+    "line": 1
+   },
+   "metric": "wmc",
+   "label": "renamed",
+   "reason": "finding persists at B under packages/frontend/editor-ui/src/features/ndv/panel/components/TriggerPanel.vue",
+   "evidence": [
+    {
+     "file": "packages/frontend/editor-ui/src/features/ndv/panel/components/TriggerPanel.vue",
+     "line": 1,
+     "rev": "B",
+     "why": "renamed"
+    }
+   ]
+  },
+  {
+   "kind": "god_class",
+   "file_at_a": "packages/frontend/editor-ui/src/components/WorkflowSettings.vue",
+   "file_at_b": "packages/frontend/editor-ui/src/features/workflows/components/WorkflowSettings/WorkflowSettings.vue",
+   "finding_at_a": {
+    "title": "God class: WorkflowSettings.vue",
+    "why": "WMC 55, fan-out 17",
+    "file": "packages/frontend/editor-ui/src/components/WorkflowSettings.vue",
+    "line": 1
+   },
+   "metric": "wmc",
+   "label": "renamed",
+   "reason": "finding persists at B under packages/frontend/editor-ui/src/features/workflows/components/WorkflowSettings/WorkflowSettings.vue",
+   "evidence": [
+    {
+     "file": "packages/frontend/editor-ui/src/features/workflows/components/WorkflowSettings/WorkflowSettings.vue",
+     "line": 1,
+     "rev": "B",
+     "why": "renamed"
+    }
+   ]
+  },
+  {
+   "kind": "god_class",
+   "file_at_a": "packages/frontend/editor-ui/src/components/canvas/Canvas.vue",
+   "file_at_b": "packages/frontend/editor-ui/src/features/workflows/canvas/components/Canvas.vue",
+   "finding_at_a": {
+    "title": "God class: Canvas.vue",
+    "why": "WMC 156, fan-out 20",
+    "file": "packages/frontend/editor-ui/src/components/canvas/Canvas.vue",
+    "line": 1
+   },
+   "metric": "wmc",
+   "label": "renamed",
+   "reason": "finding persists at B under packages/frontend/editor-ui/src/features/workflows/canvas/components/Canvas.vue",
+   "evidence": [
+    {
+     "file": "packages/frontend/editor-ui/src/features/workflows/canvas/components/Canvas.vue",
+     "line": 1,
+     "rev": "B",
+     "why": "renamed"
+    }
+   ]
+  },
+  {
+   "kind": "god_class",
+   "file_at_a": "packages/frontend/editor-ui/src/components/canvas/elements/nodes/CanvasNode.vue",
+   "file_at_b": "packages/frontend/editor-ui/src/features/workflows/canvas/components/elements/nodes/CanvasNode.vue",
+   "finding_at_a": {
+    "title": "God class: CanvasNode.vue",
+    "why": "WMC 53, fan-out 13",
+    "file": "packages/frontend/editor-ui/src/components/canvas/elements/nodes/CanvasNode.vue",
+    "line": 1
+   },
+   "metric": "wmc",
+   "label": "renamed",
+   "reason": "finding persists at B under packages/frontend/editor-ui/src/features/workflows/canvas/components/elements/nodes/CanvasNode.vue",
+   "evidence": [
+    {
+     "file": "packages/frontend/editor-ui/src/features/workflows/canvas/components/elements/nodes/CanvasNode.vue",
+     "line": 1,
+     "rev": "B",
+     "why": "renamed"
+    }
+   ]
+  },
+  {
+   "kind": "god_class",
+   "file_at_a": "packages/frontend/editor-ui/src/components/executions/global/GlobalExecutionsList.vue",
+   "file_at_b": "packages/frontend/editor-ui/src/features/execution/executions/components/global/GlobalExecutionsList.vue",
+   "finding_at_a": {
+    "title": "God class: GlobalExecutionsList.vue",
+    "why": "WMC 55, fan-out 16",
+    "file": "packages/frontend/editor-ui/src/components/executions/global/GlobalExecutionsList.vue",
+    "line": 1
+   },
+   "metric": "wmc",
+   "label": "renamed",
+   "reason": "finding persists at B under packages/frontend/editor-ui/src/features/execution/executions/components/global/GlobalExecutionsList.vue",
+   "evidence": [
+    {
+     "file": "packages/frontend/editor-ui/src/features/execution/executions/components/global/GlobalExecutionsList.vue",
+     "line": 1,
+     "rev": "B",
+     "why": "renamed"
+    }
+   ]
+  },
+  {
+   "kind": "god_class",
+   "file_at_a": "packages/frontend/editor-ui/src/components/executions/workflow/WorkflowExecutionsPreview.vue",
+   "file_at_b": "packages/frontend/editor-ui/src/features/execution/executions/components/workflow/WorkflowExecutionsPreview.vue",
+   "finding_at_a": {
+    "title": "God class: WorkflowExecutionsPreview.vue",
+    "why": "WMC 48, fan-out 16",
+    "file": "packages/frontend/editor-ui/src/components/executions/workflow/WorkflowExecutionsPreview.vue",
+    "line": 1
+   },
+   "metric": "wmc",
+   "label": "renamed",
+   "reason": "finding persists at B under packages/frontend/editor-ui/src/features/execution/executions/components/workflow/WorkflowExecutionsPreview.vue",
+   "evidence": [
+    {
+     "file": "packages/frontend/editor-ui/src/features/execution/executions/components/workflow/WorkflowExecutionsPreview.vue",
+     "line": 1,
+     "rev": "B",
+     "why": "renamed"
+    }
+   ]
+  },
+  {
+   "kind": "god_class",
+   "file_at_a": "packages/frontend/editor-ui/src/components/layouts/ResourcesListLayout.vue",
+   "file_at_b": "packages/frontend/editor-ui/src/app/components/layouts/ResourcesListLayout.vue",
+   "finding_at_a": {
+    "title": "God class: ResourcesListLayout.vue",
+    "why": "WMC 121, fan-out 13",
+    "file": "packages/frontend/editor-ui/src/components/layouts/ResourcesListLayout.vue",
+    "line": 1
+   },
+   "metric": "wmc",
+   "label": "renamed",
+   "reason": "finding persists at B under packages/frontend/editor-ui/src/app/components/layouts/ResourcesListLayout.vue",
+   "evidence": [
+    {
+     "file": "packages/frontend/editor-ui/src/app/components/layouts/ResourcesListLayout.vue",
+     "line": 1,
+     "rev": "B",
+     "why": "renamed"
+    }
+   ]
+  },
+  {
+   "kind": "god_class",
+   "file_at_a": "packages/frontend/editor-ui/src/composables/useAIAssistantHelpers.ts",
+   "file_at_b": "packages/frontend/editor-ui/src/features/ai/assistant/composables/useAIAssistantHelpers.ts",
+   "finding_at_a": {
+    "title": "God class: useAIAssistantHelpers.ts",
+    "why": "WMC 63, fan-out 16",
+    "file": "packages/frontend/editor-ui/src/composables/useAIAssistantHelpers.ts",
+    "line": 1
+   },
+   "metric": "wmc",
+   "label": "renamed",
+   "reason": "finding persists at B under packages/frontend/editor-ui/src/features/ai/assistant/composables/useAIAssistantHelpers.ts",
+   "evidence": [
+    {
+     "file": "packages/frontend/editor-ui/src/features/ai/assistant/composables/useAIAssistantHelpers.ts",
+     "line": 1,
+     "rev": "B",
+     "why": "renamed"
+    }
+   ]
+  },
+  {
+   "kind": "god_class",
+   "file_at_a": "packages/frontend/editor-ui/src/composables/useCanvasMapping.ts",
+   "file_at_b": "packages/frontend/editor-ui/src/features/workflows/canvas/composables/useCanvasMapping.ts",
+   "finding_at_a": {
+    "title": "God class: useCanvasMapping.ts",
+    "why": "WMC 153, fan-out 16",
+    "file": "packages/frontend/editor-ui/src/composables/useCanvasMapping.ts",
+    "line": 1
+   },
+   "metric": "wmc",
+   "label": "renamed",
+   "reason": "finding persists at B under packages/frontend/editor-ui/src/features/workflows/canvas/composables/useCanvasMapping.ts",
+   "evidence": [
+    {
+     "file": "packages/frontend/editor-ui/src/features/workflows/canvas/composables/useCanvasMapping.ts",
+     "line": 1,
+     "rev": "B",
+     "why": "renamed"
+    }
+   ]
+  },
+  {
+   "kind": "god_class",
+   "file_at_a": "packages/frontend/editor-ui/src/composables/useCanvasOperations.ts",
+   "file_at_b": "packages/frontend/editor-ui/src/app/composables/useCanvasOperations.ts",
+   "finding_at_a": {
+    "title": "God class: useCanvasOperations.ts",
+    "why": "WMC 403, fan-out 34",
+    "file": "packages/frontend/editor-ui/src/composables/useCanvasOperations.ts",
+    "line": 1
+   },
+   "metric": "wmc",
+   "label": "renamed",
+   "reason": "finding persists at B under packages/frontend/editor-ui/src/app/composables/useCanvasOperations.ts",
+   "evidence": [
+    {
+     "file": "packages/frontend/editor-ui/src/app/composables/useCanvasOperations.ts",
+     "line": 1,
+     "rev": "B",
+     "why": "renamed"
+    }
+   ]
+  },
+  {
+   "kind": "god_class",
+   "file_at_a": "packages/frontend/editor-ui/src/composables/useCodeEditor.ts",
+   "file_at_b": "packages/frontend/editor-ui/src/features/shared/editors/composables/useCodeEditor.ts",
+   "finding_at_a": {
+    "title": "God class: useCodeEditor.ts",
+    "why": "WMC 88, fan-out 10",
+    "file": "packages/frontend/editor-ui/src/composables/useCodeEditor.ts",
+    "line": 1
+   },
+   "metric": "wmc",
+   "label": "renamed",
+   "reason": "finding persists at B under packages/frontend/editor-ui/src/features/shared/editors/composables/useCodeEditor.ts",
+   "evidence": [
+    {
+     "file": "packages/frontend/editor-ui/src/features/shared/editors/composables/useCodeEditor.ts",
+     "line": 1,
+     "rev": "B",
+     "why": "renamed"
+    }
+   ]
+  },
+  {
+   "kind": "god_class",
+   "file_at_a": "packages/frontend/editor-ui/src/composables/useDataSchema.ts",
+   "file_at_b": "packages/frontend/editor-ui/src/app/composables/useDataSchema.ts",
+   "finding_at_a": {
+    "title": "God class: useDataSchema.ts",
+    "why": "WMC 85, fan-out 8",
+    "file": "packages/frontend/editor-ui/src/composables/useDataSchema.ts",
+    "line": 1
+   },
+   "metric": "wmc",
+   "label": "renamed",
+   "reason": "finding persists at B under packages/frontend/editor-ui/src/app/composables/useDataSchema.ts",
+   "evidence": [
+    {
+     "file": "packages/frontend/editor-ui/src/app/composables/useDataSchema.ts",
+     "line": 1,
+     "rev": "B",
+     "why": "renamed"
+    }
+   ]
+  },
+  {
+   "kind": "god_class",
+   "file_at_a": "packages/frontend/editor-ui/src/composables/useExpressionEditor.ts",
+   "file_at_b": "packages/frontend/editor-ui/src/features/shared/editors/composables/useExpressionEditor.ts",
+   "finding_at_a": {
+    "title": "God class: useExpressionEditor.ts",
+    "why": "WMC 100, fan-out 14",
+    "file": "packages/frontend/editor-ui/src/composables/useExpressionEditor.ts",
+    "line": 1
+   },
+   "metric": "wmc",
+   "label": "renamed",
+   "reason": "finding persists at B under packages/frontend/editor-ui/src/features/shared/editors/composables/useExpressionEditor.ts",
+   "evidence": [
+    {
+     "file": "packages/frontend/editor-ui/src/features/shared/editors/composables/useExpressionEditor.ts",
+     "line": 1,
+     "rev": "B",
+     "why": "renamed"
+    }
+   ]
+  },
+  {
+   "kind": "god_class",
+   "file_at_a": "packages/frontend/editor-ui/src/composables/useImportCurlCommand.ts",
+   "file_at_b": "packages/frontend/editor-ui/src/app/composables/useImportCurlCommand.ts",
+   "finding_at_a": {
+    "title": "God class: useImportCurlCommand.ts",
+    "why": "WMC 83, fan-out 7",
+    "file": "packages/frontend/editor-ui/src/composables/useImportCurlCommand.ts",
+    "line": 1
+   },
+   "metric": "wmc",
+   "label": "renamed",
+   "reason": "finding persists at B under packages/frontend/editor-ui/src/app/composables/useImportCurlCommand.ts",
+   "evidence": [
+    {
+     "file": "packages/frontend/editor-ui/src/app/composables/useImportCurlCommand.ts",
+     "line": 1,
+     "rev": "B",
+     "why": "renamed"
+    }
+   ]
+  },
+  {
+   "kind": "god_class",
+   "file_at_a": "packages/frontend/editor-ui/src/composables/useNodeDirtiness.ts",
+   "file_at_b": "packages/frontend/editor-ui/src/app/composables/useNodeDirtiness.ts",
+   "finding_at_a": {
+    "title": "God class: useNodeDirtiness.ts",
+    "why": "WMC 74, fan-out 6",
+    "file": "packages/frontend/editor-ui/src/composables/useNodeDirtiness.ts",
+    "line": 1
+   },
+   "metric": "wmc",
+   "label": "renamed",
+   "reason": "finding persists at B under packages/frontend/editor-ui/src/app/composables/useNodeDirtiness.ts",
+   "evidence": [
+    {
+     "file": "packages/frontend/editor-ui/src/app/composables/useNodeDirtiness.ts",
+     "line": 1,
+     "rev": "B",
+     "why": "renamed"
+    }
+   ]
+  },
+  {
+   "kind": "god_class",
+   "file_at_a": "packages/frontend/editor-ui/src/composables/useNodeHelpers.ts",
+   "file_at_b": "packages/frontend/editor-ui/src/app/composables/useNodeHelpers.ts",
+   "finding_at_a": {
+    "title": "God class: useNodeHelpers.ts",
+    "why": "WMC 187, fan-out 18",
+    "file": "packages/frontend/editor-ui/src/composables/useNodeHelpers.ts",
+    "line": 1
+   },
+   "metric": "wmc",
+   "label": "renamed",
+   "reason": "finding persists at B under packages/frontend/editor-ui/src/app/composables/useNodeHelpers.ts",
+   "evidence": [
+    {
+     "file": "packages/frontend/editor-ui/src/app/composables/useNodeHelpers.ts",
+     "line": 1,
+     "rev": "B",
+     "why": "renamed"
+    }
+   ]
+  },
+  {
+   "kind": "god_class",
+   "file_at_a": "packages/frontend/editor-ui/src/composables/useRunWorkflow.ts",
+   "file_at_b": "packages/frontend/editor-ui/src/app/composables/useRunWorkflow.ts",
+   "finding_at_a": {
+    "title": "God class: useRunWorkflow.ts",
+    "why": "WMC 80, fan-out 20",
+    "file": "packages/frontend/editor-ui/src/composables/useRunWorkflow.ts",
+    "line": 1
+   },
+   "metric": "wmc",
+   "label": "renamed",
+   "reason": "finding persists at B under packages/frontend/editor-ui/src/app/composables/useRunWorkflow.ts",
+   "evidence": [
+    {
+     "file": "packages/frontend/editor-ui/src/app/composables/useRunWorkflow.ts",
+     "line": 1,
+     "rev": "B",
+     "why": "renamed"
+    }
+   ]
+  },
+  {
+   "kind": "god_class",
+   "file_at_a": "packages/frontend/editor-ui/src/composables/useWorkflowHelpers.ts",
+   "file_at_b": "packages/frontend/editor-ui/src/app/composables/useWorkflowHelpers.ts",
+   "finding_at_a": {
+    "title": "God class: useWorkflowHelpers.ts",
+    "why": "WMC 228, fan-out 30",
+    "file": "packages/frontend/editor-ui/src/composables/useWorkflowHelpers.ts",
+    "line": 1
+   },
+   "metric": "wmc",
+   "label": "renamed",
+   "reason": "finding persists at B under packages/frontend/editor-ui/src/app/composables/useWorkflowHelpers.ts",
+   "evidence": [
+    {
+     "file": "packages/frontend/editor-ui/src/app/composables/useWorkflowHelpers.ts",
+     "line": 1,
+     "rev": "B",
+     "why": "renamed"
+    }
+   ]
+  },
+  {
+   "kind": "god_class",
+   "file_at_a": "packages/frontend/editor-ui/src/plugins/codemirror/completions/datatype.completions.ts",
+   "file_at_b": "packages/frontend/editor-ui/src/features/shared/editors/plugins/codemirror/completions/datatype.completions.ts",
+   "finding_at_a": {
+    "title": "God class: datatype.completions.ts",
+    "why": "WMC 230, fan-out 17",
+    "file": "packages/frontend/editor-ui/src/plugins/codemirror/completions/datatype.completions.ts",
+    "line": 1
+   },
+   "metric": "wmc",
+   "label": "renamed",
+   "reason": "finding persists at B under packages/frontend/editor-ui/src/features/shared/editors/plugins/codemirror/completions/datatype.completions.ts",
+   "evidence": [
+    {
+     "file": "packages/frontend/editor-ui/src/features/shared/editors/plugins/codemirror/completions/datatype.completions.ts",
+     "line": 1,
+     "rev": "B",
+     "why": "renamed"
+    }
+   ]
+  },
+  {
+   "kind": "god_class",
+   "file_at_a": "packages/frontend/editor-ui/src/plugins/codemirror/completions/utils.ts",
+   "file_at_b": "packages/frontend/editor-ui/src/features/shared/editors/plugins/codemirror/completions/utils.ts",
+   "finding_at_a": {
+    "title": "God class: utils.ts",
+    "why": "WMC 105, fan-out 7",
+    "file": "packages/frontend/editor-ui/src/plugins/codemirror/completions/utils.ts",
+    "line": 1
+   },
+   "metric": "wmc",
+   "label": "renamed",
+   "reason": "finding persists at B under packages/frontend/editor-ui/src/features/shared/editors/plugins/codemirror/completions/utils.ts",
+   "evidence": [
+    {
+     "file": "packages/frontend/editor-ui/src/features/shared/editors/plugins/codemirror/completions/utils.ts",
+     "line": 1,
+     "rev": "B",
+     "why": "renamed"
+    }
+   ]
+  },
+  {
+   "kind": "god_class",
+   "file_at_a": "packages/frontend/editor-ui/src/plugins/telemetry/index.ts",
+   "file_at_b": "packages/frontend/editor-ui/src/app/plugins/telemetry/index.ts",
+   "finding_at_a": {
+    "title": "God class: index.ts",
+    "why": "WMC 48, fan-out 10",
+    "file": "packages/frontend/editor-ui/src/plugins/telemetry/index.ts",
+    "line": 1
+   },
+   "metric": "wmc",
+   "label": "renamed",
+   "reason": "finding persists at B under packages/frontend/editor-ui/src/app/plugins/telemetry/index.ts",
+   "evidence": [
+    {
+     "file": "packages/frontend/editor-ui/src/app/plugins/telemetry/index.ts",
+     "line": 1,
+     "rev": "B",
+     "why": "renamed"
+    }
+   ]
+  },
+  {
+   "kind": "god_class",
+   "file_at_a": "packages/frontend/editor-ui/src/router.ts",
+   "file_at_b": "packages/frontend/editor-ui/src/app/router.ts",
+   "finding_at_a": {
+    "title": "God class: router.ts",
+    "why": "WMC 89, fan-out 52",
+    "file": "packages/frontend/editor-ui/src/router.ts",
+    "line": 1
+   },
+   "metric": "wmc",
+   "label": "renamed",
+   "reason": "finding persists at B under packages/frontend/editor-ui/src/app/router.ts",
+   "evidence": [
+    {
+     "file": "packages/frontend/editor-ui/src/app/router.ts",
+     "line": 1,
+     "rev": "B",
+     "why": "renamed"
+    }
+   ]
+  },
+  {
+   "kind": "god_class",
+   "file_at_a": "packages/frontend/editor-ui/src/stores/assistant.store.ts",
+   "file_at_b": "packages/frontend/editor-ui/src/features/ai/assistant/assistant.store.ts",
+   "finding_at_a": {
+    "title": "God class: assistant.store.ts",
+    "why": "WMC 156, fan-out 25",
+    "file": "packages/frontend/editor-ui/src/stores/assistant.store.ts",
+    "line": 1
+   },
+   "metric": "wmc",
+   "label": "renamed",
+   "reason": "finding persists at B under packages/frontend/editor-ui/src/features/ai/assistant/assistant.store.ts",
+   "evidence": [
+    {
+     "file": "packages/frontend/editor-ui/src/features/ai/assistant/assistant.store.ts",
+     "line": 1,
+     "rev": "B",
+     "why": "renamed"
+    }
+   ]
+  },
+  {
+   "kind": "god_class",
+   "file_at_a": "packages/frontend/editor-ui/src/stores/credentials.store.ts",
+   "file_at_b": "packages/frontend/editor-ui/src/features/credentials/credentials.store.ts",
+   "finding_at_a": {
+    "title": "God class: credentials.store.ts",
+    "why": "WMC 104, fan-out 15",
+    "file": "packages/frontend/editor-ui/src/stores/credentials.store.ts",
+    "line": 1
+   },
+   "metric": "wmc",
+   "label": "renamed",
+   "reason": "finding persists at B under packages/frontend/editor-ui/src/features/credentials/credentials.store.ts",
+   "evidence": [
+    {
+     "file": "packages/frontend/editor-ui/src/features/credentials/credentials.store.ts",
+     "line": 1,
+     "rev": "B",
+     "why": "renamed"
+    }
+   ]
+  },
+  {
+   "kind": "god_class",
+   "file_at_a": "packages/frontend/editor-ui/src/stores/executions.store.ts",
+   "file_at_b": "packages/frontend/editor-ui/src/features/execution/executions/executions.store.ts",
+   "finding_at_a": {
+    "title": "God class: executions.store.ts",
+    "why": "WMC 55, fan-out 7",
+    "file": "packages/frontend/editor-ui/src/stores/executions.store.ts",
+    "line": 1
+   },
+   "metric": "wmc",
+   "label": "renamed",
+   "reason": "finding persists at B under packages/frontend/editor-ui/src/features/execution/executions/executions.store.ts",
+   "evidence": [
+    {
+     "file": "packages/frontend/editor-ui/src/features/execution/executions/executions.store.ts",
+     "line": 1,
+     "rev": "B",
+     "why": "renamed"
+    }
+   ]
+  },
+  {
+   "kind": "god_class",
+   "file_at_a": "packages/frontend/editor-ui/src/stores/nodeCreator.store.ts",
+   "file_at_b": "packages/frontend/editor-ui/src/features/shared/nodeCreator/nodeCreator.store.ts",
+   "finding_at_a": {
+    "title": "God class: nodeCreator.store.ts",
+    "why": "WMC 61, fan-out 16",
+    "file": "packages/frontend/editor-ui/src/stores/nodeCreator.store.ts",
+    "line": 1
+   },
+   "metric": "wmc",
+   "label": "renamed",
+   "reason": "finding persists at B under packages/frontend/editor-ui/src/features/shared/nodeCreator/nodeCreator.store.ts",
+   "evidence": [
+    {
+     "file": "packages/frontend/editor-ui/src/features/shared/nodeCreator/nodeCreator.store.ts",
+     "line": 1,
+     "rev": "B",
+     "why": "renamed"
+    }
+   ]
+  },
+  {
+   "kind": "god_class",
+   "file_at_a": "packages/frontend/editor-ui/src/stores/nodeTypes.store.ts",
+   "file_at_b": "packages/frontend/editor-ui/src/app/stores/nodeTypes.store.ts",
+   "finding_at_a": {
+    "title": "God class: nodeTypes.store.ts",
+    "why": "WMC 79, fan-out 16",
+    "file": "packages/frontend/editor-ui/src/stores/nodeTypes.store.ts",
+    "line": 1
+   },
+   "metric": "wmc",
+   "label": "renamed",
+   "reason": "finding persists at B under packages/frontend/editor-ui/src/app/stores/nodeTypes.store.ts",
+   "evidence": [
+    {
+     "file": "packages/frontend/editor-ui/src/app/stores/nodeTypes.store.ts",
+     "line": 1,
+     "rev": "B",
+     "why": "renamed"
+    }
+   ]
+  },
+  {
+   "kind": "god_class",
+   "file_at_a": "packages/frontend/editor-ui/src/stores/projects.store.ts",
+   "file_at_b": "packages/frontend/editor-ui/src/features/collaboration/projects/projects.store.ts",
+   "finding_at_a": {
+    "title": "God class: projects.store.ts",
+    "why": "WMC 52, fan-out 14",
+    "file": "packages/frontend/editor-ui/src/stores/projects.store.ts",
+    "line": 1
+   },
+   "metric": "wmc",
+   "label": "renamed",
+   "reason": "finding persists at B under packages/frontend/editor-ui/src/features/collaboration/projects/projects.store.ts",
+   "evidence": [
+    {
+     "file": "packages/frontend/editor-ui/src/features/collaboration/projects/projects.store.ts",
+     "line": 1,
+     "rev": "B",
+     "why": "renamed"
+    }
+   ]
+  },
+  {
+   "kind": "god_class",
+   "file_at_a": "packages/frontend/editor-ui/src/stores/settings.store.ts",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "God class: settings.store.ts",
+    "why": "WMC 102, fan-out 16",
+    "file": "packages/frontend/editor-ui/src/stores/settings.store.ts",
+    "line": 1
+   },
+   "metric": "wmc",
+   "commit": {
+    "sha": "b16b2d8e84bb540f99f2d1a436739c9acd9aa048",
+    "short": "b16b2d8e84",
+    "pr": 34574,
+    "date": "2026-07-21",
+    "subject": "refactor(editor): Move settings.store and roles.store into `@n8n/stores` behind re-export shims (no-changelog) (#34574)",
+    "ai_class": "ai",
+    "is_ai": true
+   },
+   "status": "M",
+   "metric_before": {
+    "wmc": 125,
+    "fan_out": 12
+   },
+   "metric_after": {
+    "wmc": 0,
+    "fan_out": 1
+   },
+   "flips": 1,
+   "label": "renamed",
+   "reason": "moved to packages/frontend/@n8n/stores/src/settings.store.ts (git saw no rename; 272 lines identical) and still a god_class there",
+   "evidence": [
+    {
+     "file": "packages/frontend/@n8n/stores/src/settings.store.ts",
+     "line": 1,
+     "rev": "b16b2d8e84",
+     "why": "WMC 125, fan-out 10"
+    }
+   ]
+  },
+  {
+   "kind": "god_class",
+   "file_at_a": "packages/frontend/editor-ui/src/stores/ui.store.ts",
+   "file_at_b": "packages/frontend/editor-ui/src/app/stores/ui.store.ts",
+   "finding_at_a": {
+    "title": "God class: ui.store.ts",
+    "why": "WMC 84, fan-out 10",
+    "file": "packages/frontend/editor-ui/src/stores/ui.store.ts",
+    "line": 1
+   },
+   "metric": "wmc",
+   "label": "renamed",
+   "reason": "finding persists at B under packages/frontend/editor-ui/src/app/stores/ui.store.ts",
+   "evidence": [
+    {
+     "file": "packages/frontend/editor-ui/src/app/stores/ui.store.ts",
+     "line": 1,
+     "rev": "B",
+     "why": "renamed"
+    }
+   ]
+  },
+  {
+   "kind": "god_class",
+   "file_at_a": "packages/frontend/editor-ui/src/stores/users.store.ts",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "God class: users.store.ts",
+    "why": "WMC 78, fan-out 19",
+    "file": "packages/frontend/editor-ui/src/stores/users.store.ts",
+    "line": 1
+   },
+   "metric": "wmc",
+   "commit": {
+    "sha": "75366af57c852effc94541d1147b5d3e5bf1fe9d",
+    "short": "75366af57c",
+    "pr": 34900,
+    "date": "2026-07-26",
+    "subject": "refactor(editor): Move `users.store` into `@n8n/stores` (no-changelog) (#34900)",
+    "ai_class": "ai",
+    "is_ai": true
+   },
+   "status": "M",
+   "metric_before": {
+    "wmc": 110,
+    "fan_out": 14
+   },
+   "metric_after": {
+    "wmc": 0,
+    "fan_out": 1
+   },
+   "flips": 1,
+   "label": "renamed",
+   "reason": "moved to packages/frontend/@n8n/stores/src/users.store.ts (git saw no rename; 256 lines identical) and still a god_class there",
+   "evidence": [
+    {
+     "file": "packages/frontend/@n8n/stores/src/users.store.ts",
+     "line": 1,
+     "rev": "75366af57c",
+     "why": "WMC 115, fan-out 12"
+    }
+   ]
+  },
+  {
+   "kind": "god_class",
+   "file_at_a": "packages/frontend/editor-ui/src/stores/workflows.store.ts",
+   "file_at_b": "packages/frontend/editor-ui/src/app/stores/workflows.store.ts",
+   "finding_at_a": {
+    "title": "God class: workflows.store.ts",
+    "why": "WMC 376, fan-out 30",
+    "file": "packages/frontend/editor-ui/src/stores/workflows.store.ts",
+    "line": 1
+   },
+   "metric": "wmc",
+   "label": "renamed",
+   "reason": "finding persists at B under packages/frontend/editor-ui/src/app/stores/workflows.store.ts",
+   "evidence": [
+    {
+     "file": "packages/frontend/editor-ui/src/app/stores/workflows.store.ts",
+     "line": 1,
+     "rev": "B",
+     "why": "renamed"
+    }
+   ]
+  },
+  {
+   "kind": "god_class",
+   "file_at_a": "packages/frontend/editor-ui/src/utils/apiUtils.ts",
+   "file_at_b": "packages/frontend/@n8n/rest-api-client/src/utils.ts",
+   "finding_at_a": {
+    "title": "God class: apiUtils.ts",
+    "why": "WMC 48, fan-out 6",
+    "file": "packages/frontend/editor-ui/src/utils/apiUtils.ts",
+    "line": 1
+   },
+   "metric": "wmc",
+   "label": "renamed",
+   "reason": "finding persists at B under packages/frontend/@n8n/rest-api-client/src/utils.ts",
+   "evidence": [
+    {
+     "file": "packages/frontend/@n8n/rest-api-client/src/utils.ts",
+     "line": 1,
+     "rev": "B",
+     "why": "renamed"
+    }
+   ]
+  },
+  {
+   "kind": "god_class",
+   "file_at_a": "packages/frontend/editor-ui/src/utils/executionUtils.ts",
+   "file_at_b": "packages/frontend/editor-ui/src/features/execution/executions/executions.utils.ts",
+   "finding_at_a": {
+    "title": "God class: executionUtils.ts",
+    "why": "WMC 52, fan-out 9",
+    "file": "packages/frontend/editor-ui/src/utils/executionUtils.ts",
+    "line": 1
+   },
+   "metric": "wmc",
+   "label": "renamed",
+   "reason": "finding persists at B under packages/frontend/editor-ui/src/features/execution/executions/executions.utils.ts",
+   "evidence": [
+    {
+     "file": "packages/frontend/editor-ui/src/features/execution/executions/executions.utils.ts",
+     "line": 1,
+     "rev": "B",
+     "why": "renamed"
+    }
+   ]
+  },
+  {
+   "kind": "god_class",
+   "file_at_a": "packages/frontend/editor-ui/src/utils/expressions.ts",
+   "file_at_b": "packages/frontend/editor-ui/src/app/utils/expressions.ts",
+   "finding_at_a": {
+    "title": "God class: expressions.ts",
+    "why": "WMC 62, fan-out 6",
+    "file": "packages/frontend/editor-ui/src/utils/expressions.ts",
+    "line": 1
+   },
+   "metric": "wmc",
+   "label": "renamed",
+   "reason": "finding persists at B under packages/frontend/editor-ui/src/app/utils/expressions.ts",
+   "evidence": [
+    {
+     "file": "packages/frontend/editor-ui/src/app/utils/expressions.ts",
+     "line": 1,
+     "rev": "B",
+     "why": "renamed"
+    }
+   ]
+  },
+  {
+   "kind": "god_class",
+   "file_at_a": "packages/frontend/editor-ui/src/utils/nodeTypesUtils.ts",
+   "file_at_b": "packages/frontend/editor-ui/src/app/utils/nodeTypesUtils.ts",
+   "finding_at_a": {
+    "title": "God class: nodeTypesUtils.ts",
+    "why": "WMC 160, fan-out 9",
+    "file": "packages/frontend/editor-ui/src/utils/nodeTypesUtils.ts",
+    "line": 1
+   },
+   "metric": "wmc",
+   "label": "renamed",
+   "reason": "finding persists at B under packages/frontend/editor-ui/src/app/utils/nodeTypesUtils.ts",
+   "evidence": [
+    {
+     "file": "packages/frontend/editor-ui/src/app/utils/nodeTypesUtils.ts",
+     "line": 1,
+     "rev": "B",
+     "why": "renamed"
+    }
+   ]
+  },
+  {
+   "kind": "god_class",
+   "file_at_a": "packages/frontend/editor-ui/src/views/CredentialsView.vue",
+   "file_at_b": "packages/frontend/editor-ui/src/features/credentials/views/CredentialsView.vue",
+   "finding_at_a": {
+    "title": "God class: CredentialsView.vue",
+    "why": "WMC 49, fan-out 22",
+    "file": "packages/frontend/editor-ui/src/views/CredentialsView.vue",
+    "line": 1
+   },
+   "metric": "wmc",
+   "label": "renamed",
+   "reason": "finding persists at B under packages/frontend/editor-ui/src/features/credentials/views/CredentialsView.vue",
+   "evidence": [
+    {
+     "file": "packages/frontend/editor-ui/src/features/credentials/views/CredentialsView.vue",
+     "line": 1,
+     "rev": "B",
+     "why": "renamed"
+    }
+   ]
+  },
+  {
+   "kind": "god_class",
+   "file_at_a": "packages/frontend/editor-ui/src/views/NodeView.vue",
+   "file_at_b": "packages/frontend/editor-ui/src/app/views/NodeView.vue",
+   "finding_at_a": {
+    "title": "God class: NodeView.vue",
+    "why": "WMC 323, fan-out 61",
+    "file": "packages/frontend/editor-ui/src/views/NodeView.vue",
+    "line": 1
+   },
+   "metric": "wmc",
+   "label": "renamed",
+   "reason": "finding persists at B under packages/frontend/editor-ui/src/app/views/NodeView.vue",
+   "evidence": [
+    {
+     "file": "packages/frontend/editor-ui/src/app/views/NodeView.vue",
+     "line": 1,
+     "rev": "B",
+     "why": "renamed"
+    }
+   ]
+  },
+  {
+   "kind": "god_class",
+   "file_at_a": "packages/frontend/editor-ui/src/views/ProjectSettings.vue",
+   "file_at_b": "packages/frontend/editor-ui/src/features/collaboration/projects/views/ProjectSettings.vue",
+   "finding_at_a": {
+    "title": "God class: ProjectSettings.vue",
+    "why": "WMC 63, fan-out 18",
+    "file": "packages/frontend/editor-ui/src/views/ProjectSettings.vue",
+    "line": 1
+   },
+   "metric": "wmc",
+   "label": "renamed",
+   "reason": "finding persists at B under packages/frontend/editor-ui/src/features/collaboration/projects/views/ProjectSettings.vue",
+   "evidence": [
+    {
+     "file": "packages/frontend/editor-ui/src/features/collaboration/projects/views/ProjectSettings.vue",
+     "line": 1,
+     "rev": "B",
+     "why": "renamed"
+    }
+   ]
+  },
+  {
+   "kind": "god_class",
+   "file_at_a": "packages/frontend/editor-ui/src/views/SettingsLdapView.vue",
+   "file_at_b": "packages/frontend/editor-ui/src/features/settings/sso/views/SettingsLdapView.vue",
+   "finding_at_a": {
+    "title": "God class: SettingsLdapView.vue",
+    "why": "WMC 51, fan-out 11",
+    "file": "packages/frontend/editor-ui/src/views/SettingsLdapView.vue",
+    "line": 1
+   },
+   "metric": "wmc",
+   "label": "renamed",
+   "reason": "finding persists at B under packages/frontend/editor-ui/src/features/settings/sso/views/SettingsLdapView.vue",
+   "evidence": [
+    {
+     "file": "packages/frontend/editor-ui/src/features/settings/sso/views/SettingsLdapView.vue",
+     "line": 1,
+     "rev": "B",
+     "why": "renamed"
+    }
+   ]
+  },
+  {
+   "kind": "god_class",
+   "file_at_a": "packages/frontend/editor-ui/src/views/SettingsUsersView.vue",
+   "file_at_b": "packages/frontend/editor-ui/src/features/settings/users/views/SettingsUsersView.vue",
+   "finding_at_a": {
+    "title": "God class: SettingsUsersView.vue",
+    "why": "WMC 55, fan-out 13",
+    "file": "packages/frontend/editor-ui/src/views/SettingsUsersView.vue",
+    "line": 1
+   },
+   "metric": "wmc",
+   "label": "renamed",
+   "reason": "finding persists at B under packages/frontend/editor-ui/src/features/settings/users/views/SettingsUsersView.vue",
+   "evidence": [
+    {
+     "file": "packages/frontend/editor-ui/src/features/settings/users/views/SettingsUsersView.vue",
+     "line": 1,
+     "rev": "B",
+     "why": "renamed"
+    }
+   ]
+  },
+  {
+   "kind": "god_class",
+   "file_at_a": "packages/frontend/editor-ui/src/views/WorkflowExecutionsView.vue",
+   "file_at_b": "packages/frontend/editor-ui/src/features/execution/executions/views/WorkflowExecutionsView.vue",
+   "finding_at_a": {
+    "title": "God class: WorkflowExecutionsView.vue",
+    "why": "WMC 63, fan-out 13",
+    "file": "packages/frontend/editor-ui/src/views/WorkflowExecutionsView.vue",
+    "line": 1
+   },
+   "metric": "wmc",
+   "label": "renamed",
+   "reason": "finding persists at B under packages/frontend/editor-ui/src/features/execution/executions/views/WorkflowExecutionsView.vue",
+   "evidence": [
+    {
+     "file": "packages/frontend/editor-ui/src/features/execution/executions/views/WorkflowExecutionsView.vue",
+     "line": 1,
+     "rev": "B",
+     "why": "renamed"
+    }
+   ]
+  },
+  {
+   "kind": "god_class",
+   "file_at_a": "packages/frontend/editor-ui/src/views/WorkflowHistory.vue",
+   "file_at_b": "packages/frontend/editor-ui/src/features/workflows/workflowHistory/views/WorkflowHistory.vue",
+   "finding_at_a": {
+    "title": "God class: WorkflowHistory.vue",
+    "why": "WMC 47, fan-out 14",
+    "file": "packages/frontend/editor-ui/src/views/WorkflowHistory.vue",
+    "line": 1
+   },
+   "metric": "wmc",
+   "label": "renamed",
+   "reason": "finding persists at B under packages/frontend/editor-ui/src/features/workflows/workflowHistory/views/WorkflowHistory.vue",
+   "evidence": [
+    {
+     "file": "packages/frontend/editor-ui/src/features/workflows/workflowHistory/views/WorkflowHistory.vue",
+     "line": 1,
+     "rev": "B",
+     "why": "renamed"
+    }
+   ]
+  },
+  {
+   "kind": "god_class",
+   "file_at_a": "packages/frontend/editor-ui/src/views/WorkflowsView.vue",
+   "file_at_b": "packages/frontend/editor-ui/src/app/views/WorkflowsView.vue",
+   "finding_at_a": {
+    "title": "God class: WorkflowsView.vue",
+    "why": "WMC 139, fan-out 34",
+    "file": "packages/frontend/editor-ui/src/views/WorkflowsView.vue",
+    "line": 1
+   },
+   "metric": "wmc",
+   "label": "renamed",
+   "reason": "finding persists at B under packages/frontend/editor-ui/src/app/views/WorkflowsView.vue",
+   "evidence": [
+    {
+     "file": "packages/frontend/editor-ui/src/app/views/WorkflowsView.vue",
+     "line": 1,
+     "rev": "B",
+     "why": "renamed"
+    }
+   ]
+  },
+  {
+   "kind": "god_class",
+   "file_at_a": "packages/nodes-base/nodes/Form/utils.ts",
+   "file_at_b": "packages/nodes-base/nodes/Form/utils/utils.ts",
+   "finding_at_a": {
+    "title": "God class: utils.ts",
+    "why": "WMC 106, fan-out 8",
+    "file": "packages/nodes-base/nodes/Form/utils.ts",
+    "line": 1
+   },
+   "metric": "wmc",
+   "label": "renamed",
+   "reason": "finding persists at B under packages/nodes-base/nodes/Form/utils/utils.ts",
+   "evidence": [
+    {
+     "file": "packages/nodes-base/nodes/Form/utils/utils.ts",
+     "line": 1,
+     "rev": "B",
+     "why": "renamed"
+    }
+   ]
+  },
+  {
+   "kind": "god_class",
+   "file_at_a": "packages/workflow/src/Expression.ts",
+   "file_at_b": "packages/workflow/src/expression.ts",
+   "finding_at_a": {
+    "title": "God class: Expression.ts",
+    "why": "WMC 81, fan-out 11",
+    "file": "packages/workflow/src/Expression.ts",
+    "line": 1
+   },
+   "metric": "wmc",
+   "label": "renamed",
+   "reason": "finding persists at B under packages/workflow/src/expression.ts",
+   "evidence": [
+    {
+     "file": "packages/workflow/src/expression.ts",
+     "line": 1,
+     "rev": "B",
+     "why": "renamed"
+    }
+   ]
+  },
+  {
+   "kind": "god_class",
+   "file_at_a": "packages/workflow/src/Extensions/ExpressionExtension.ts",
+   "file_at_b": "packages/workflow/src/extensions/expression-extension.ts",
+   "finding_at_a": {
+    "title": "God class: ExpressionExtension.ts",
+    "why": "WMC 115, fan-out 10",
+    "file": "packages/workflow/src/Extensions/ExpressionExtension.ts",
+    "line": 1
+   },
+   "metric": "wmc",
+   "label": "renamed",
+   "reason": "finding persists at B under packages/workflow/src/extensions/expression-extension.ts",
+   "evidence": [
+    {
+     "file": "packages/workflow/src/extensions/expression-extension.ts",
+     "line": 1,
+     "rev": "B",
+     "why": "renamed"
+    }
+   ]
+  },
+  {
+   "kind": "god_class",
+   "file_at_a": "packages/workflow/src/NodeHelpers.ts",
+   "file_at_b": "packages/workflow/src/node-helpers.ts",
+   "finding_at_a": {
+    "title": "God class: NodeHelpers.ts",
+    "why": "WMC 348, fan-out 7",
+    "file": "packages/workflow/src/NodeHelpers.ts",
+    "line": 1
+   },
+   "metric": "wmc",
+   "label": "renamed",
+   "reason": "finding persists at B under packages/workflow/src/node-helpers.ts",
+   "evidence": [
+    {
+     "file": "packages/workflow/src/node-helpers.ts",
+     "line": 1,
+     "rev": "B",
+     "why": "renamed"
+    }
+   ]
+  },
+  {
+   "kind": "god_class",
+   "file_at_a": "packages/workflow/src/TelemetryHelpers.ts",
+   "file_at_b": "packages/workflow/src/telemetry-helpers.ts",
+   "finding_at_a": {
+    "title": "God class: TelemetryHelpers.ts",
+    "why": "WMC 161, fan-out 6",
+    "file": "packages/workflow/src/TelemetryHelpers.ts",
+    "line": 1
+   },
+   "metric": "wmc",
+   "label": "renamed",
+   "reason": "finding persists at B under packages/workflow/src/telemetry-helpers.ts",
+   "evidence": [
+    {
+     "file": "packages/workflow/src/telemetry-helpers.ts",
+     "line": 1,
+     "rev": "B",
+     "why": "renamed"
+    }
+   ]
+  },
+  {
+   "kind": "god_class",
+   "file_at_a": "packages/workflow/src/Workflow.ts",
+   "file_at_b": "packages/workflow/src/workflow.ts",
+   "finding_at_a": {
+    "title": "God class: Workflow.ts",
+    "why": "WMC 175, fan-out 7",
+    "file": "packages/workflow/src/Workflow.ts",
+    "line": 1
+   },
+   "metric": "wmc",
+   "label": "renamed",
+   "reason": "finding persists at B under packages/workflow/src/workflow.ts",
+   "evidence": [
+    {
+     "file": "packages/workflow/src/workflow.ts",
+     "line": 1,
+     "rev": "B",
+     "why": "renamed"
+    }
+   ]
+  },
+  {
+   "kind": "god_class",
+   "file_at_a": "packages/workflow/src/WorkflowDataProxy.ts",
+   "file_at_b": "packages/workflow/src/workflow-data-proxy.ts",
+   "finding_at_a": {
+    "title": "God class: WorkflowDataProxy.ts",
+    "why": "WMC 284, fan-out 11",
+    "file": "packages/workflow/src/WorkflowDataProxy.ts",
+    "line": 1
+   },
+   "metric": "wmc",
+   "label": "renamed",
+   "reason": "finding persists at B under packages/workflow/src/workflow-data-proxy.ts",
+   "evidence": [
+    {
+     "file": "packages/workflow/src/workflow-data-proxy.ts",
+     "line": 1,
+     "rev": "B",
+     "why": "renamed"
+    }
+   ]
+  }
+ ]
+}

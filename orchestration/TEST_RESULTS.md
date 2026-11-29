@@ -1,0 +1,11 @@
+# Test results (append-only; date, branch, SHA, command, result)
+- 2026-11-28 11:06 stable/main (pre-v2) / soner/counterproof-code: `uv run pytest -q` 95 passed; Artemis judge 82 s ok; selftest 4/4, 0 false alarms; Keycloak 326 s; n8n 1,282 s. Source: 06-Agents/runs/feature-test-guide-2026-11-28-Soner.md
+- 12:0x integration: soner/feat-demo-hero d17fe75 merged into soner/integration -> d764e9d, pytest 171 passed.
+- 12:00 integration: soner/feat-szz-jit e4c4298 merged -> 4aeeec4; pytest 189 passed. Runtime impact not yet measured.
+- 12:06 soner/integration 084e69c (stable/main 837ddc2 + demo-hero + szz-jit + external-tools): pytest 205 passed; Artemis --no-gh fresh run rc=0, 101.7 s, hash efb469f04791130d (= reference, hash-neutral); index.html?demo=1 in browser: hero strip present, SZZ section present, 0 console errors (external-tools section only in --precision precise, expected).
+- 12:18 soner/integration 82d8afa (+ ai-risk 12b9c3d): pytest 235 passed; Artemis rc=0 100.8 s hash efb469f04791130d (hash-neutral), ai_risk too_little_signal; Keycloak rc=0 68.6 s hash eb51309b9998212a (= reference), ai_risk ok.
+- 13:55 soner/integration 45da880 (+ stable/main 98a5a04 Caused by PR): pytest 241 passed; Artemis --no-gh rc=0, 113.9 s, hash efb469f04791130d (hash-neutral), origin covered 20/20.
+- 15:20 stable/main 92b5bb9 = c53a2cf + soner/feat-evidence-plus (af57758): pytest 286 passed; pushed to origin. Agent's runs: Artemis hash 94ed31bbc5aef119 unchanged, top-20 line-1 0/136, LLM whole-range 66/76 -> 76/76; Keycloak hash eb51309b9998212a unchanged.
+- 15:32 stable/main c536ed1 = 92b5bb9 + soner/feat-verdict-decide (0ada52b + merge of 92b5bb9): pytest 324 passed; Artemis --no-gh 127 s, hash 94ed31bbc5aef119 (= stable/main, presentation only), verdict 'Artemis is mixed since March 2025', top-20 line-1 0/136; pushed.
+- 15:53 stable/main f8cba36 = + soner/feat-polish (ec1bf64): pytest 356 passed; pushed (agent: Artemis 94ed31bbc5aef119 + Keycloak eb51309b9998212a unchanged).
+- 16:03 stable/main f77971f: + ai-twin (e6631fe) + said-vs-did: pytest 438 passed; Artemis cached run rc=0 110 s, hash 94ed31bbc5aef119, twin ok, Said vs Did 47 found / 17 checkable / 13 hold / 1 contradicted / 3 reversed, top cards #13739 #12784 #12712. Pushed. ALL wave-1 features in stable/main.

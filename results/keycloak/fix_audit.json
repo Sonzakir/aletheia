@@ -1,0 +1,2810 @@
+{
+ "repo": "keycloak",
+ "a": {
+  "spec": "2025-03-01",
+  "sha": "cc4a413db0fc3bf090e381ea4585bbed4561be8e",
+  "date": "2025-02-28"
+ },
+ "b": {
+  "spec": "HEAD",
+  "sha": "94ec569eb1fb59aa79f5a2dbd5d55621c9436717",
+  "date": "2026-11-27"
+ },
+ "bars": {
+  "controller_wmc": Infinity,
+  "repository_query": Infinity
+ },
+ "approximations": [
+  "Each file is re-analysed alone at each commit; imports resolve against the files at A and B (not the exact tree); TS barrel re-exports are not followed, so TS fan-out can differ from the full snapshot (see consistency_at_a).",
+  "Fast mode only: God Class uses the WMC>=47 and fan-out>5 approximation (no DesigniteJava TCC/ATFD).",
+  "First-parent commits only: a merge commit is credited as one change (the PR), its inner commits are not split.",
+  "Cosmetic signals are textual (type names still used after the import is removed, @SuppressWarnings added)."
+ ],
+ "seconds": 92.0,
+ "counts": {
+  "file_level_at_a": 243,
+  "history_based_at_a": 145,
+  "file_level_vanished": 16,
+  "history_based_vanished": 88,
+  "renamed_persisting": 7
+ },
+ "summary": {
+  "by_label": {
+   "real_fix": 4,
+   "cosmetic": 0,
+   "smell_moved": 2,
+   "code_deleted": 0,
+   "file_deleted": 9,
+   "measurement_effect": 89,
+   "unresolved": 0,
+   "renamed": 7
+  },
+  "by_kind": {
+   "god_class": {
+    "real_fix": 4,
+    "file_deleted": 9,
+    "smell_moved": 2,
+    "renamed": 7,
+    "measurement_effect": 1
+   },
+   "unstable_interface": {
+    "measurement_effect": 12
+   },
+   "crossing": {
+    "measurement_effect": 14
+   },
+   "modularity_violation": {
+    "measurement_effect": 62
+   }
+  },
+  "ai": {
+   "base_rate": {
+    "ai": 242,
+    "of": 5365
+   },
+   "real_fix": {
+    "ai": 0,
+    "of": 4
+   },
+   "cosmetic": {
+    "ai": 0,
+    "of": 0
+   },
+   "smell_moved": {
+    "ai": 0,
+    "of": 2
+   },
+   "code_deleted": {
+    "ai": 0,
+    "of": 0
+   },
+   "file_deleted": {
+    "ai": 0,
+    "of": 9
+   }
+  }
+ },
+ "consistency_at_a": {
+  "reproduced": 241,
+  "of": 243
+ },
+ "first_parent_commits": 5365,
+ "cases": [
+  {
+   "kind": "god_class",
+   "file_at_a": "federation/ldap/src/main/java/org/keycloak/services/managers/LDAPServerCapabilitiesManager.java",
+   "file_at_b": "federation/ldap/src/main/java/org/keycloak/services/managers/LDAPServerCapabilitiesManager.java",
+   "finding_at_a": {
+    "title": "God class: LDAPServerCapabilitiesManager.java",
+    "why": "WMC 47, fan-out 16",
+    "file": "federation/ldap/src/main/java/org/keycloak/services/managers/LDAPServerCapabilitiesManager.java",
+    "line": 1
+   },
+   "metric": "wmc",
+   "commit": {
+    "sha": "128384ca1584fe9afeb6ae2725c434ad54bb9ac2",
+    "short": "128384ca15",
+    "pr": 15253,
+    "date": "2026-02-20",
+    "subject": "Implement forced password change for LDAP federated user (password policy control) (#15253)",
+    "ai_class": "human",
+    "is_ai": false
+   },
+   "status": "M",
+   "metric_before": {
+    "wmc": 47,
+    "fan_out": 14
+   },
+   "metric_after": {
+    "wmc": 46,
+    "fan_out": 14
+   },
+   "flips": 1,
+   "label": "real_fix",
+   "reason": "wmc 47->46, fan_out 14->14; moved into BERDecoder.java, PasswordPolicyControl.java, LDAPEmbeddedServer.java (none became a finding)",
+   "evidence": [
+    {
+     "file": "federation/ldap/src/main/java/org/keycloak/services/managers/LDAPServerCapabilitiesManager.java",
+     "line": 202,
+     "rev": "2b47045369",
+     "why": "first removed hunk (before the commit)"
+    }
+   ]
+  },
+  {
+   "kind": "god_class",
+   "file_at_a": "federation/sssd/src/main/java/org/freedesktop/dbus/DBusMatchRule.java",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "God class: DBusMatchRule.java",
+    "why": "WMC 71, fan-out 10",
+    "file": "federation/sssd/src/main/java/org/freedesktop/dbus/DBusMatchRule.java",
+    "line": 1
+   },
+   "metric": "wmc",
+   "commit": {
+    "sha": "993022abe2177812a1cb40b6dedb0a6d3ceeba5d",
+    "short": "993022abe2",
+    "pr": null,
+    "date": "2026-04-06",
+    "subject": "Upgrade dbus-java to 5.2.0",
+    "ai_class": "human",
+    "is_ai": false
+   },
+   "status": "M",
+   "metric_before": {
+    "wmc": 71,
+    "fan_out": 10
+   },
+   "metric_after": {
+    "wmc": 28,
+    "fan_out": 7
+   },
+   "flips": 1,
+   "label": "real_fix",
+   "reason": "wmc 71->28, fan_out 10->7; moved into AbstractConnectionBase.java, Message.java, DBusObjects.java (none became a finding)",
+   "evidence": [
+    {
+     "file": "federation/sssd/src/main/java/org/freedesktop/dbus/DBusMatchRule.java",
+     "line": 8,
+     "rev": "5c0e8e1590",
+     "why": "first removed hunk (before the commit)"
+    }
+   ]
+  },
+  {
+   "kind": "god_class",
+   "file_at_a": "quarkus/runtime/src/main/java/org/keycloak/quarkus/runtime/Environment.java",
+   "file_at_b": "quarkus/runtime/src/main/java/org/keycloak/quarkus/runtime/Environment.java",
+   "finding_at_a": {
+    "title": "God class: Environment.java",
+    "why": "WMC 48, fan-out 6",
+    "file": "quarkus/runtime/src/main/java/org/keycloak/quarkus/runtime/Environment.java",
+    "line": 1
+   },
+   "metric": "wmc",
+   "commit": {
+    "sha": "9dff965e9bf3a989ab6d6a68d766d01fffcec292",
+    "short": "9dff965e9b",
+    "pr": 38514,
+    "date": "2025-07-02",
+    "subject": "fix: consolidating profile logic and refactoring Picocli (#38514)",
+    "ai_class": "human",
+    "is_ai": false
+   },
+   "status": "M",
+   "metric_before": {
+    "wmc": 49,
+    "fan_out": 6
+   },
+   "metric_after": {
+    "wmc": 42,
+    "fan_out": 4
+   },
+   "flips": 1,
+   "label": "real_fix",
+   "reason": "wmc 49->42, fan_out 6->4; moved into AbstractStartCommand.java, AbstractCommand.java, KeycloakMain.java (none became a finding)",
+   "evidence": [
+    {
+     "file": "quarkus/runtime/src/main/java/org/keycloak/quarkus/runtime/Environment.java",
+     "line": 36,
+     "rev": "3760e726cd",
+     "why": "first removed hunk (before the commit)"
+    }
+   ]
+  },
+  {
+   "kind": "god_class",
+   "file_at_a": "services/src/main/java/org/keycloak/services/resources/admin/permissions/ClientPermissionsV2.java",
+   "file_at_b": "services/src/main/java/org/keycloak/services/resources/admin/fgap/ClientPermissionsV2.java",
+   "finding_at_a": {
+    "title": "God class: ClientPermissionsV2.java",
+    "why": "WMC 58, fan-out 20",
+    "file": "services/src/main/java/org/keycloak/services/resources/admin/permissions/ClientPermissionsV2.java",
+    "line": 1
+   },
+   "metric": "wmc",
+   "commit": {
+    "sha": "56389c44c8caebd38cb7f8ede2b10749656f3da3",
+    "short": "56389c44c8",
+    "pr": null,
+    "date": "2025-04-24",
+    "subject": "[FGAP] Refactor permission evaluation code for V2",
+    "ai_class": "human",
+    "is_ai": false
+   },
+   "status": "M",
+   "metric_before": {
+    "wmc": 52,
+    "fan_out": 16
+   },
+   "metric_after": {
+    "wmc": 34,
+    "fan_out": 12
+   },
+   "flips": 1,
+   "label": "real_fix",
+   "reason": "wmc 52->34, fan_out 16->12; moved into RolePermissionsV2.java, FineGrainedAdminPermissionEvaluator.java, ModelRecord.java (none became a finding)",
+   "evidence": [
+    {
+     "file": "services/src/main/java/org/keycloak/services/resources/admin/permissions/ClientPermissionsV2.java",
+     "line": 25,
+     "rev": "a39a64e4d1",
+     "why": "first removed hunk (before the commit)"
+    }
+   ]
+  },
+  {
+   "kind": "god_class",
+   "file_at_a": "federation/sssd/src/main/java/org/freedesktop/dbus/connections/AbstractConnection.java",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "God class: AbstractConnection.java",
+    "why": "WMC 188, fan-out 37",
+    "file": "federation/sssd/src/main/java/org/freedesktop/dbus/connections/AbstractConnection.java",
+    "line": 1
+   },
+   "metric": "wmc",
+   "commit": {
+    "sha": "993022abe2177812a1cb40b6dedb0a6d3ceeba5d",
+    "short": "993022abe2",
+    "pr": null,
+    "date": "2026-04-06",
+    "subject": "Upgrade dbus-java to 5.2.0",
+    "ai_class": "human",
+    "is_ai": false
+   },
+   "status": "M",
+   "metric_before": {
+    "wmc": 188,
+    "fan_out": 37
+   },
+   "metric_after": {
+    "wmc": 37,
+    "fan_out": 15
+   },
+   "flips": 1,
+   "label": "smell_moved",
+   "reason": "AbstractConnectionBase.java became a god_class in the same commit (+644 lines, 117 of them moved from this file; WMC 88, fan-out 24)",
+   "evidence": [
+    {
+     "file": "federation/sssd/src/main/java/org/freedesktop/dbus/connections/base/AbstractConnectionBase.java",
+     "line": 1,
+     "rev": "993022abe2",
+     "why": "WMC 88, fan-out 24"
+    }
+   ]
+  },
+  {
+   "kind": "god_class",
+   "file_at_a": "services/src/main/java/org/keycloak/authentication/authenticators/client/JWTClientValidator.java",
+   "file_at_b": "services/src/main/java/org/keycloak/authentication/authenticators/client/JWTClientValidator.java",
+   "finding_at_a": {
+    "title": "God class: JWTClientValidator.java",
+    "why": "WMC 47, fan-out 13",
+    "file": "services/src/main/java/org/keycloak/authentication/authenticators/client/JWTClientValidator.java",
+    "line": 1
+   },
+   "metric": "wmc",
+   "commit": {
+    "sha": "1e5d52975e06e352208616c4be0777579c9c05b7",
+    "short": "1e5d52975e",
+    "pr": 42472,
+    "date": "2025-09-10",
+    "subject": "Refactor JWTValidator to allow use both for self-signed and federated client assertions (#42472)",
+    "ai_class": "human",
+    "is_ai": false
+   },
+   "status": "M",
+   "metric_before": {
+    "wmc": 71,
+    "fan_out": 21
+   },
+   "metric_after": {
+    "wmc": 8,
+    "fan_out": 10
+   },
+   "flips": 1,
+   "label": "smell_moved",
+   "reason": "AbstractJWTClientValidator.java became a god_class in the same commit (+274 lines, 26 of them moved from this file; WMC 51, fan-out 12)",
+   "evidence": [
+    {
+     "file": "services/src/main/java/org/keycloak/authentication/authenticators/client/AbstractJWTClientValidator.java",
+     "line": 1,
+     "rev": "1e5d52975e",
+     "why": "WMC 51, fan-out 12"
+    }
+   ]
+  },
+  {
+   "kind": "god_class",
+   "file_at_a": "federation/sssd/src/main/java/org/freedesktop/dbus/Marshalling.java",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "God class: Marshalling.java",
+    "why": "WMC 172, fan-out 22",
+    "file": "federation/sssd/src/main/java/org/freedesktop/dbus/Marshalling.java",
+    "line": 1
+   },
+   "metric": "wmc",
+   "commit": {
+    "sha": "62a304b1f04c5af316dedf923b40684d1e391863",
+    "short": "62a304b1f0",
+    "pr": null,
+    "date": "2026-04-07",
+    "subject": "Add dbus-java as a common dependency",
+    "ai_class": "human",
+    "is_ai": false
+   },
+   "status": "D",
+   "metric_before": {
+    "wmc": 191,
+    "fan_out": 20
+   },
+   "metric_after": null,
+   "flips": 1,
+   "label": "file_deleted",
+   "reason": "file deleted without rename, no other file became a finding",
+   "evidence": [
+    {
+     "file": "federation/sssd/src/main/java/org/freedesktop/dbus/Marshalling.java",
+     "line": 1,
+     "rev": "993022abe2",
+     "why": "file deleted in this commit"
+    }
+   ]
+  },
+  {
+   "kind": "god_class",
+   "file_at_a": "federation/sssd/src/main/java/org/freedesktop/dbus/RemoteInvocationHandler.java",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "God class: RemoteInvocationHandler.java",
+    "why": "WMC 51, fan-out 17",
+    "file": "federation/sssd/src/main/java/org/freedesktop/dbus/RemoteInvocationHandler.java",
+    "line": 1
+   },
+   "metric": "wmc",
+   "commit": {
+    "sha": "62a304b1f04c5af316dedf923b40684d1e391863",
+    "short": "62a304b1f0",
+    "pr": null,
+    "date": "2026-04-07",
+    "subject": "Add dbus-java as a common dependency",
+    "ai_class": "human",
+    "is_ai": false
+   },
+   "status": "D",
+   "metric_before": {
+    "wmc": 55,
+    "fan_out": 16
+   },
+   "metric_after": null,
+   "flips": 1,
+   "label": "file_deleted",
+   "reason": "file deleted without rename, no other file became a finding",
+   "evidence": [
+    {
+     "file": "federation/sssd/src/main/java/org/freedesktop/dbus/RemoteInvocationHandler.java",
+     "line": 1,
+     "rev": "993022abe2",
+     "why": "file deleted in this commit"
+    }
+   ]
+  },
+  {
+   "kind": "god_class",
+   "file_at_a": "federation/sssd/src/main/java/org/freedesktop/dbus/connections/SASL.java",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "God class: SASL.java",
+    "why": "WMC 177, fan-out 11",
+    "file": "federation/sssd/src/main/java/org/freedesktop/dbus/connections/SASL.java",
+    "line": 1
+   },
+   "metric": "wmc",
+   "commit": {
+    "sha": "62a304b1f04c5af316dedf923b40684d1e391863",
+    "short": "62a304b1f0",
+    "pr": null,
+    "date": "2026-04-07",
+    "subject": "Add dbus-java as a common dependency",
+    "ai_class": "human",
+    "is_ai": false
+   },
+   "status": "D",
+   "metric_before": {
+    "wmc": 163,
+    "fan_out": 11
+   },
+   "metric_after": null,
+   "flips": 1,
+   "label": "file_deleted",
+   "reason": "file deleted without rename, no other file became a finding",
+   "evidence": [
+    {
+     "file": "federation/sssd/src/main/java/org/freedesktop/dbus/connections/SASL.java",
+     "line": 1,
+     "rev": "993022abe2",
+     "why": "file deleted in this commit"
+    }
+   ]
+  },
+  {
+   "kind": "god_class",
+   "file_at_a": "federation/sssd/src/main/java/org/freedesktop/dbus/connections/impl/DBusConnection.java",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "God class: DBusConnection.java",
+    "why": "WMC 119, fan-out 22",
+    "file": "federation/sssd/src/main/java/org/freedesktop/dbus/connections/impl/DBusConnection.java",
+    "line": 1
+   },
+   "metric": "wmc",
+   "commit": {
+    "sha": "62a304b1f04c5af316dedf923b40684d1e391863",
+    "short": "62a304b1f0",
+    "pr": null,
+    "date": "2026-04-07",
+    "subject": "Add dbus-java as a common dependency",
+    "ai_class": "human",
+    "is_ai": false
+   },
+   "status": "D",
+   "metric_before": {
+    "wmc": 66,
+    "fan_out": 17
+   },
+   "metric_after": null,
+   "flips": 1,
+   "label": "file_deleted",
+   "reason": "file deleted without rename, no other file became a finding",
+   "evidence": [
+    {
+     "file": "federation/sssd/src/main/java/org/freedesktop/dbus/connections/impl/DBusConnection.java",
+     "line": 1,
+     "rev": "993022abe2",
+     "why": "file deleted in this commit"
+    }
+   ]
+  },
+  {
+   "kind": "god_class",
+   "file_at_a": "federation/sssd/src/main/java/org/freedesktop/dbus/messages/DBusSignal.java",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "God class: DBusSignal.java",
+    "why": "WMC 60, fan-out 12",
+    "file": "federation/sssd/src/main/java/org/freedesktop/dbus/messages/DBusSignal.java",
+    "line": 1
+   },
+   "metric": "wmc",
+   "commit": {
+    "sha": "62a304b1f04c5af316dedf923b40684d1e391863",
+    "short": "62a304b1f0",
+    "pr": null,
+    "date": "2026-04-07",
+    "subject": "Add dbus-java as a common dependency",
+    "ai_class": "human",
+    "is_ai": false
+   },
+   "status": "D",
+   "metric_before": {
+    "wmc": 62,
+    "fan_out": 10
+   },
+   "metric_after": null,
+   "flips": 1,
+   "label": "file_deleted",
+   "reason": "file deleted without rename, no other file became a finding",
+   "evidence": [
+    {
+     "file": "federation/sssd/src/main/java/org/freedesktop/dbus/messages/DBusSignal.java",
+     "line": 1,
+     "rev": "993022abe2",
+     "why": "file deleted in this commit"
+    }
+   ]
+  },
+  {
+   "kind": "god_class",
+   "file_at_a": "federation/sssd/src/main/java/org/freedesktop/dbus/messages/ExportedObject.java",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "God class: ExportedObject.java",
+    "why": "WMC 55, fan-out 18",
+    "file": "federation/sssd/src/main/java/org/freedesktop/dbus/messages/ExportedObject.java",
+    "line": 1
+   },
+   "metric": "wmc",
+   "commit": {
+    "sha": "62a304b1f04c5af316dedf923b40684d1e391863",
+    "short": "62a304b1f0",
+    "pr": null,
+    "date": "2026-04-07",
+    "subject": "Add dbus-java as a common dependency",
+    "ai_class": "human",
+    "is_ai": false
+   },
+   "status": "D",
+   "metric_before": {
+    "wmc": 81,
+    "fan_out": 22
+   },
+   "metric_after": null,
+   "flips": 1,
+   "label": "file_deleted",
+   "reason": "file deleted without rename, no other file became a finding",
+   "evidence": [
+    {
+     "file": "federation/sssd/src/main/java/org/freedesktop/dbus/messages/ExportedObject.java",
+     "line": 1,
+     "rev": "993022abe2",
+     "why": "file deleted in this commit"
+    }
+   ]
+  },
+  {
+   "kind": "god_class",
+   "file_at_a": "federation/sssd/src/main/java/org/freedesktop/dbus/messages/Message.java",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "God class: Message.java",
+    "why": "WMC 261, fan-out 19",
+    "file": "federation/sssd/src/main/java/org/freedesktop/dbus/messages/Message.java",
+    "line": 1
+   },
+   "metric": "wmc",
+   "commit": {
+    "sha": "62a304b1f04c5af316dedf923b40684d1e391863",
+    "short": "62a304b1f0",
+    "pr": null,
+    "date": "2026-04-07",
+    "subject": "Add dbus-java as a common dependency",
+    "ai_class": "human",
+    "is_ai": false
+   },
+   "status": "D",
+   "metric_before": {
+    "wmc": 270,
+    "fan_out": 18
+   },
+   "metric_after": null,
+   "flips": 1,
+   "label": "file_deleted",
+   "reason": "file deleted without rename, no other file became a finding",
+   "evidence": [
+    {
+     "file": "federation/sssd/src/main/java/org/freedesktop/dbus/messages/Message.java",
+     "line": 1,
+     "rev": "993022abe2",
+     "why": "file deleted in this commit"
+    }
+   ]
+  },
+  {
+   "kind": "god_class",
+   "file_at_a": "model/storage-private/src/main/java/org/keycloak/storage/managers/UserStorageSyncManager.java",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "God class: UserStorageSyncManager.java",
+    "why": "WMC 63, fan-out 18",
+    "file": "model/storage-private/src/main/java/org/keycloak/storage/managers/UserStorageSyncManager.java",
+    "line": 1
+   },
+   "metric": "wmc",
+   "commit": {
+    "sha": "96aea99d6ce28b1189e1e2c8734706b054aaaa7f",
+    "short": "96aea99d6c",
+    "pr": null,
+    "date": "2025-11-27",
+    "subject": "Make sure LDAP sync runs in a single cluster node and respecting the configured period",
+    "ai_class": "human",
+    "is_ai": false
+   },
+   "status": "D",
+   "metric_before": {
+    "wmc": 55,
+    "fan_out": 19
+   },
+   "metric_after": null,
+   "flips": 1,
+   "label": "file_deleted",
+   "reason": "file deleted without rename, no other file became a finding",
+   "evidence": [
+    {
+     "file": "model/storage-private/src/main/java/org/keycloak/storage/managers/UserStorageSyncManager.java",
+     "line": 1,
+     "rev": "7167262909",
+     "why": "file deleted in this commit"
+    }
+   ]
+  },
+  {
+   "kind": "god_class",
+   "file_at_a": "quarkus/runtime/src/main/java/org/keycloak/quarkus/runtime/storage/infinispan/CacheManagerFactory.java",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "God class: CacheManagerFactory.java",
+    "why": "WMC 86, fan-out 18",
+    "file": "quarkus/runtime/src/main/java/org/keycloak/quarkus/runtime/storage/infinispan/CacheManagerFactory.java",
+    "line": 1
+   },
+   "metric": "wmc",
+   "commit": {
+    "sha": "eafe08a73aabc1fee64fd06f382235484eeea40f",
+    "short": "eafe08a73a",
+    "pr": null,
+    "date": "2025-04-28",
+    "subject": "Create CacheEmbeddedConfigProvider",
+    "ai_class": "human",
+    "is_ai": false
+   },
+   "status": "D",
+   "metric_before": {
+    "wmc": 47,
+    "fan_out": 11
+   },
+   "metric_after": null,
+   "flips": 1,
+   "label": "file_deleted",
+   "reason": "file deleted without rename, no other file became a finding",
+   "evidence": [
+    {
+     "file": "quarkus/runtime/src/main/java/org/keycloak/quarkus/runtime/storage/infinispan/CacheManagerFactory.java",
+     "line": 1,
+     "rev": "660217dc41",
+     "why": "file deleted in this commit"
+    }
+   ]
+  },
+  {
+   "kind": "crossing",
+   "file_at_a": "core/src/main/java/org/keycloak/sdjwt/SdJwt.java",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "Crossing: SdJwt.java",
+    "why": "fan-in 5, fan-out 15, co-changes both ways",
+    "file": "core/src/main/java/org/keycloak/sdjwt/SdJwt.java",
+    "line": 42
+   },
+   "metric": null,
+   "label": "measurement_effect",
+   "reason": "co-change finding: the history window moved (12 months before A vs A..B), not necessarily the code",
+   "evidence": [
+    {
+     "file": "core/src/main/java/org/keycloak/sdjwt/SdJwt.java",
+     "line": 42,
+     "rev": "A",
+     "why": "fan-in 5, fan-out 15, co-changes both ways"
+    }
+   ]
+  },
+  {
+   "kind": "crossing",
+   "file_at_a": "js/apps/admin-ui/src/clients/authorization/policy/PolicyDetails.tsx",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "Crossing: PolicyDetails.tsx",
+    "why": "fan-in 5, fan-out 26, co-changes both ways",
+    "file": "js/apps/admin-ui/src/clients/authorization/policy/PolicyDetails.tsx",
+    "line": 66
+   },
+   "metric": null,
+   "label": "measurement_effect",
+   "reason": "co-change finding: the history window moved (12 months before A vs A..B), not necessarily the code",
+   "evidence": [
+    {
+     "file": "js/apps/admin-ui/src/clients/authorization/policy/PolicyDetails.tsx",
+     "line": 66,
+     "rev": "A",
+     "why": "fan-in 5, fan-out 26, co-changes both ways"
+    }
+   ]
+  },
+  {
+   "kind": "crossing",
+   "file_at_a": "js/apps/admin-ui/src/components/dynamic/components.ts",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "Crossing: components.ts",
+    "why": "fan-in 22, fan-out 18, co-changes both ways",
+    "file": "js/apps/admin-ui/src/components/dynamic/components.ts",
+    "line": 53
+   },
+   "metric": null,
+   "label": "measurement_effect",
+   "reason": "co-change finding: the history window moved (12 months before A vs A..B), not necessarily the code",
+   "evidence": [
+    {
+     "file": "js/apps/admin-ui/src/components/dynamic/components.ts",
+     "line": 53,
+     "rev": "A",
+     "why": "fan-in 22, fan-out 18, co-changes both ways"
+    }
+   ]
+  },
+  {
+   "kind": "crossing",
+   "file_at_a": "js/libs/ui-shared/src/user-profile/UserProfileFields.tsx",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "Crossing: UserProfileFields.tsx",
+    "why": "fan-in 9, fan-out 9, co-changes both ways",
+    "file": "js/libs/ui-shared/src/user-profile/UserProfileFields.tsx",
+    "line": 94
+   },
+   "metric": null,
+   "label": "measurement_effect",
+   "reason": "co-change finding: the history window moved (12 months before A vs A..B), not necessarily the code",
+   "evidence": [
+    {
+     "file": "js/libs/ui-shared/src/user-profile/UserProfileFields.tsx",
+     "line": 94,
+     "rev": "A",
+     "why": "fan-in 9, fan-out 9, co-changes both ways"
+    }
+   ]
+  },
+  {
+   "kind": "crossing",
+   "file_at_a": "quarkus/runtime/src/main/java/org/keycloak/quarkus/runtime/Environment.java",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "Crossing: Environment.java",
+    "why": "fan-in 35, fan-out 6, co-changes both ways",
+    "file": "quarkus/runtime/src/main/java/org/keycloak/quarkus/runtime/Environment.java",
+    "line": 40
+   },
+   "metric": null,
+   "label": "measurement_effect",
+   "reason": "co-change finding: the history window moved (12 months before A vs A..B), not necessarily the code",
+   "evidence": [
+    {
+     "file": "quarkus/runtime/src/main/java/org/keycloak/quarkus/runtime/Environment.java",
+     "line": 40,
+     "rev": "A",
+     "why": "fan-in 35, fan-out 6, co-changes both ways"
+    }
+   ]
+  },
+  {
+   "kind": "crossing",
+   "file_at_a": "quarkus/runtime/src/main/java/org/keycloak/quarkus/runtime/cli/Help.java",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "Crossing: Help.java",
+    "why": "fan-in 5, fan-out 5, co-changes both ways",
+    "file": "quarkus/runtime/src/main/java/org/keycloak/quarkus/runtime/cli/Help.java",
+    "line": 40
+   },
+   "metric": null,
+   "label": "measurement_effect",
+   "reason": "co-change finding: the history window moved (12 months before A vs A..B), not necessarily the code",
+   "evidence": [
+    {
+     "file": "quarkus/runtime/src/main/java/org/keycloak/quarkus/runtime/cli/Help.java",
+     "line": 40,
+     "rev": "A",
+     "why": "fan-in 5, fan-out 5, co-changes both ways"
+    }
+   ]
+  },
+  {
+   "kind": "crossing",
+   "file_at_a": "quarkus/runtime/src/main/java/org/keycloak/quarkus/runtime/cli/command/AbstractStartCommand.java",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "Crossing: AbstractStartCommand.java",
+    "why": "fan-in 8, fan-out 6, co-changes both ways",
+    "file": "quarkus/runtime/src/main/java/org/keycloak/quarkus/runtime/cli/command/AbstractStartCommand.java",
+    "line": 33
+   },
+   "metric": null,
+   "label": "measurement_effect",
+   "reason": "co-change finding: the history window moved (12 months before A vs A..B), not necessarily the code",
+   "evidence": [
+    {
+     "file": "quarkus/runtime/src/main/java/org/keycloak/quarkus/runtime/cli/command/AbstractStartCommand.java",
+     "line": 33,
+     "rev": "A",
+     "why": "fan-in 8, fan-out 6, co-changes both ways"
+    }
+   ]
+  },
+  {
+   "kind": "crossing",
+   "file_at_a": "server-spi-private/src/main/java/org/keycloak/authorization/AdminPermissionsSchema.java",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "Crossing: AdminPermissionsSchema.java",
+    "why": "fan-in 18, fan-out 27, co-changes both ways",
+    "file": "server-spi-private/src/main/java/org/keycloak/authorization/AdminPermissionsSchema.java",
+    "line": 52
+   },
+   "metric": null,
+   "label": "measurement_effect",
+   "reason": "co-change finding: the history window moved (12 months before A vs A..B), not necessarily the code",
+   "evidence": [
+    {
+     "file": "server-spi-private/src/main/java/org/keycloak/authorization/AdminPermissionsSchema.java",
+     "line": 52,
+     "rev": "A",
+     "why": "fan-in 18, fan-out 27, co-changes both ways"
+    }
+   ]
+  },
+  {
+   "kind": "crossing",
+   "file_at_a": "server-spi/src/main/java/org/keycloak/models/OrganizationModel.java",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "Crossing: OrganizationModel.java",
+    "why": "fan-in 46, fan-out 5, co-changes both ways",
+    "file": "server-spi/src/main/java/org/keycloak/models/OrganizationModel.java",
+    "line": 27
+   },
+   "metric": null,
+   "label": "measurement_effect",
+   "reason": "co-change finding: the history window moved (12 months before A vs A..B), not necessarily the code",
+   "evidence": [
+    {
+     "file": "server-spi/src/main/java/org/keycloak/models/OrganizationModel.java",
+     "line": 27,
+     "rev": "A",
+     "why": "fan-in 46, fan-out 5, co-changes both ways"
+    }
+   ]
+  },
+  {
+   "kind": "crossing",
+   "file_at_a": "server-spi/src/main/java/org/keycloak/organization/OrganizationProvider.java",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "Crossing: OrganizationProvider.java",
+    "why": "fan-in 29, fan-out 7, co-changes both ways",
+    "file": "server-spi/src/main/java/org/keycloak/organization/OrganizationProvider.java",
+    "line": 34
+   },
+   "metric": null,
+   "label": "measurement_effect",
+   "reason": "co-change finding: the history window moved (12 months before A vs A..B), not necessarily the code",
+   "evidence": [
+    {
+     "file": "server-spi/src/main/java/org/keycloak/organization/OrganizationProvider.java",
+     "line": 34,
+     "rev": "A",
+     "why": "fan-in 29, fan-out 7, co-changes both ways"
+    }
+   ]
+  },
+  {
+   "kind": "crossing",
+   "file_at_a": "services/src/main/java/org/keycloak/authentication/authenticators/util/AcrStore.java",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "Crossing: AcrStore.java",
+    "why": "fan-in 6, fan-out 14, co-changes both ways",
+    "file": "services/src/main/java/org/keycloak/authentication/authenticators/util/AcrStore.java",
+    "line": 50
+   },
+   "metric": null,
+   "label": "measurement_effect",
+   "reason": "co-change finding: the history window moved (12 months before A vs A..B), not necessarily the code",
+   "evidence": [
+    {
+     "file": "services/src/main/java/org/keycloak/authentication/authenticators/util/AcrStore.java",
+     "line": 50,
+     "rev": "A",
+     "why": "fan-in 6, fan-out 14, co-changes both ways"
+    }
+   ]
+  },
+  {
+   "kind": "crossing",
+   "file_at_a": "services/src/main/java/org/keycloak/protocol/oid4vc/issuance/credentialbuilder/CredentialBuilder.java",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "Crossing: CredentialBuilder.java",
+    "why": "fan-in 10, fan-out 5, co-changes both ways",
+    "file": "services/src/main/java/org/keycloak/protocol/oid4vc/issuance/credentialbuilder/CredentialBuilder.java",
+    "line": 24
+   },
+   "metric": null,
+   "label": "measurement_effect",
+   "reason": "co-change finding: the history window moved (12 months before A vs A..B), not necessarily the code",
+   "evidence": [
+    {
+     "file": "services/src/main/java/org/keycloak/protocol/oid4vc/issuance/credentialbuilder/CredentialBuilder.java",
+     "line": 24,
+     "rev": "A",
+     "why": "fan-in 10, fan-out 5, co-changes both ways"
+    }
+   ]
+  },
+  {
+   "kind": "crossing",
+   "file_at_a": "services/src/main/java/org/keycloak/services/resources/KeycloakApplication.java",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "Crossing: KeycloakApplication.java",
+    "why": "fan-in 6, fan-out 25, co-changes both ways",
+    "file": "services/src/main/java/org/keycloak/services/resources/KeycloakApplication.java",
+    "line": 64
+   },
+   "metric": null,
+   "label": "measurement_effect",
+   "reason": "co-change finding: the history window moved (12 months before A vs A..B), not necessarily the code",
+   "evidence": [
+    {
+     "file": "services/src/main/java/org/keycloak/services/resources/KeycloakApplication.java",
+     "line": 64,
+     "rev": "A",
+     "why": "fan-in 6, fan-out 25, co-changes both ways"
+    }
+   ]
+  },
+  {
+   "kind": "crossing",
+   "file_at_a": "services/src/main/java/org/keycloak/services/resources/admin/permissions/MgmtPermissions.java",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "Crossing: MgmtPermissions.java",
+    "why": "fan-in 9, fan-out 42, co-changes both ways",
+    "file": "services/src/main/java/org/keycloak/services/resources/admin/permissions/MgmtPermissions.java",
+    "line": 64
+   },
+   "metric": null,
+   "label": "measurement_effect",
+   "reason": "co-change finding: the history window moved (12 months before A vs A..B), not necessarily the code",
+   "evidence": [
+    {
+     "file": "services/src/main/java/org/keycloak/services/resources/admin/permissions/MgmtPermissions.java",
+     "line": 64,
+     "rev": "A",
+     "why": "fan-in 9, fan-out 42, co-changes both ways"
+    }
+   ]
+  },
+  {
+   "kind": "god_class",
+   "file_at_a": "testsuite/integration-arquillian/servers/auth-server/services/testsuite-providers/src/main/java/org/keycloak/testsuite/util/LDAPTestUtils.java",
+   "file_at_b": "tests/utils-shared/src/main/java/org/keycloak/testsuite/util/LDAPTestUtils.java",
+   "finding_at_a": {
+    "title": "God class: LDAPTestUtils.java",
+    "why": "WMC 78, fan-out 34",
+    "file": "testsuite/integration-arquillian/servers/auth-server/services/testsuite-providers/src/main/java/org/keycloak/testsuite/util/LDAPTestUtils.java",
+    "line": 1
+   },
+   "metric": "wmc",
+   "commit": {
+    "sha": "c27289432e10b2613dc05ea0d0eeeb6fb7dcae19",
+    "short": "c27289432e",
+    "pr": 49241,
+    "date": "2026-05-27",
+    "subject": "Move the rest of TestingResource methods to a utils-shared helper class (2/2) (#49241)",
+    "ai_class": "human",
+    "is_ai": false
+   },
+   "status": "R",
+   "metric_before": {
+    "wmc": 78,
+    "fan_out": 34
+   },
+   "metric_after": null,
+   "flips": 1,
+   "label": "measurement_effect",
+   "reason": "file moved to a path counted as test, not production code: the detector stopped looking",
+   "evidence": [
+    {
+     "file": "tests/utils-shared/src/main/java/org/keycloak/testsuite/util/LDAPTestUtils.java",
+     "line": 1,
+     "rev": "c27289432e",
+     "why": "role test"
+    }
+   ]
+  },
+  {
+   "kind": "modularity_violation",
+   "file_at_a": "common/src/main/java/org/keycloak/common/Profile.java|quarkus/config-api/src/main/java/org/keycloak/config/OptionCategory.java",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "Hidden coupling: Profile.java <-> OptionCategory.java",
+    "why": "changed together 5x, no import either way",
+    "file": "common/src/main/java/org/keycloak/common/Profile.java",
+    "line": 45
+   },
+   "metric": null,
+   "label": "measurement_effect",
+   "reason": "co-change finding: the history window moved (12 months before A vs A..B), not necessarily the code",
+   "evidence": [
+    {
+     "file": "common/src/main/java/org/keycloak/common/Profile.java",
+     "line": 45,
+     "rev": "A",
+     "why": "changed together 5x, no import either way"
+    }
+   ]
+  },
+  {
+   "kind": "modularity_violation",
+   "file_at_a": "common/src/main/java/org/keycloak/common/Profile.java|server-spi-private/src/main/java/org/keycloak/cluster/ManagedCacheManagerProvider.java",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "Hidden coupling: Profile.java <-> ManagedCacheManagerProvider.java",
+    "why": "changed together 3x, no import either way",
+    "file": "common/src/main/java/org/keycloak/common/Profile.java",
+    "line": 45
+   },
+   "metric": null,
+   "label": "measurement_effect",
+   "reason": "co-change finding: the history window moved (12 months before A vs A..B), not necessarily the code",
+   "evidence": [
+    {
+     "file": "common/src/main/java/org/keycloak/common/Profile.java",
+     "line": 45,
+     "rev": "A",
+     "why": "changed together 3x, no import either way"
+    }
+   ]
+  },
+  {
+   "kind": "modularity_violation",
+   "file_at_a": "core/src/main/java/org/keycloak/representations/idm/ClientTypeRepresentation.java|server-spi-private/src/main/java/org/keycloak/models/utils/RepresentationToModel.java",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "Hidden coupling: ClientTypeRepresentation.java <-> RepresentationToModel.java",
+    "why": "changed together 3x, no import either way",
+    "file": "core/src/main/java/org/keycloak/representations/idm/ClientTypeRepresentation.java",
+    "line": 28
+   },
+   "metric": null,
+   "label": "measurement_effect",
+   "reason": "co-change finding: the history window moved (12 months before A vs A..B), not necessarily the code",
+   "evidence": [
+    {
+     "file": "core/src/main/java/org/keycloak/representations/idm/ClientTypeRepresentation.java",
+     "line": 28,
+     "rev": "A",
+     "why": "changed together 3x, no import either way"
+    }
+   ]
+  },
+  {
+   "kind": "modularity_violation",
+   "file_at_a": "core/src/main/java/org/keycloak/representations/idm/ClientTypeRepresentation.java|services/src/main/java/org/keycloak/services/clienttype/client/TypeAwareClientModelDelegate.java",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "Hidden coupling: ClientTypeRepresentation.java <-> TypeAwareClientModelDelegate.java",
+    "why": "changed together 3x, no import either way",
+    "file": "core/src/main/java/org/keycloak/representations/idm/ClientTypeRepresentation.java",
+    "line": 28
+   },
+   "metric": null,
+   "label": "measurement_effect",
+   "reason": "co-change finding: the history window moved (12 months before A vs A..B), not necessarily the code",
+   "evidence": [
+    {
+     "file": "core/src/main/java/org/keycloak/representations/idm/ClientTypeRepresentation.java",
+     "line": 28,
+     "rev": "A",
+     "why": "changed together 3x, no import either way"
+    }
+   ]
+  },
+  {
+   "kind": "modularity_violation",
+   "file_at_a": "core/src/main/java/org/keycloak/representations/idm/OrganizationDomainRepresentation.java|model/jpa/src/main/java/org/keycloak/organization/jpa/JpaOrganizationProvider.java",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "Hidden coupling: OrganizationDomainRepresentation.java <-> JpaOrganizationProvider.java",
+    "why": "changed together 3x, no import either way",
+    "file": "core/src/main/java/org/keycloak/representations/idm/OrganizationDomainRepresentation.java",
+    "line": 25
+   },
+   "metric": null,
+   "label": "measurement_effect",
+   "reason": "co-change finding: the history window moved (12 months before A vs A..B), not necessarily the code",
+   "evidence": [
+    {
+     "file": "core/src/main/java/org/keycloak/representations/idm/OrganizationDomainRepresentation.java",
+     "line": 25,
+     "rev": "A",
+     "why": "changed together 3x, no import either way"
+    }
+   ]
+  },
+  {
+   "kind": "modularity_violation",
+   "file_at_a": "core/src/main/java/org/keycloak/representations/idm/OrganizationDomainRepresentation.java|model/jpa/src/main/java/org/keycloak/organization/jpa/OrganizationAdapter.java",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "Hidden coupling: OrganizationDomainRepresentation.java <-> OrganizationAdapter.java",
+    "why": "changed together 3x, no import either way",
+    "file": "core/src/main/java/org/keycloak/representations/idm/OrganizationDomainRepresentation.java",
+    "line": 25
+   },
+   "metric": null,
+   "label": "measurement_effect",
+   "reason": "co-change finding: the history window moved (12 months before A vs A..B), not necessarily the code",
+   "evidence": [
+    {
+     "file": "core/src/main/java/org/keycloak/representations/idm/OrganizationDomainRepresentation.java",
+     "line": 25,
+     "rev": "A",
+     "why": "changed together 3x, no import either way"
+    }
+   ]
+  },
+  {
+   "kind": "modularity_violation",
+   "file_at_a": "core/src/main/java/org/keycloak/representations/idm/OrganizationDomainRepresentation.java|server-spi/src/main/java/org/keycloak/models/OrganizationModel.java",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "Hidden coupling: OrganizationDomainRepresentation.java <-> OrganizationModel.java",
+    "why": "changed together 3x, no import either way",
+    "file": "core/src/main/java/org/keycloak/representations/idm/OrganizationDomainRepresentation.java",
+    "line": 25
+   },
+   "metric": null,
+   "label": "measurement_effect",
+   "reason": "co-change finding: the history window moved (12 months before A vs A..B), not necessarily the code",
+   "evidence": [
+    {
+     "file": "core/src/main/java/org/keycloak/representations/idm/OrganizationDomainRepresentation.java",
+     "line": 25,
+     "rev": "A",
+     "why": "changed together 3x, no import either way"
+    }
+   ]
+  },
+  {
+   "kind": "modularity_violation",
+   "file_at_a": "core/src/main/java/org/keycloak/representations/idm/OrganizationDomainRepresentation.java|services/src/main/java/org/keycloak/organization/admin/resource/OrganizationResource.java",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "Hidden coupling: OrganizationDomainRepresentation.java <-> OrganizationResource.java",
+    "why": "changed together 3x, no import either way",
+    "file": "core/src/main/java/org/keycloak/representations/idm/OrganizationDomainRepresentation.java",
+    "line": 25
+   },
+   "metric": null,
+   "label": "measurement_effect",
+   "reason": "co-change finding: the history window moved (12 months before A vs A..B), not necessarily the code",
+   "evidence": [
+    {
+     "file": "core/src/main/java/org/keycloak/representations/idm/OrganizationDomainRepresentation.java",
+     "line": 25,
+     "rev": "A",
+     "why": "changed together 3x, no import either way"
+    }
+   ]
+  },
+  {
+   "kind": "modularity_violation",
+   "file_at_a": "core/src/main/java/org/keycloak/representations/idm/OrganizationRepresentation.java|model/jpa/src/main/java/org/keycloak/models/jpa/entities/OrganizationEntity.java",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "Hidden coupling: OrganizationRepresentation.java <-> OrganizationEntity.java",
+    "why": "changed together 6x, no import either way",
+    "file": "core/src/main/java/org/keycloak/representations/idm/OrganizationRepresentation.java",
+    "line": 28
+   },
+   "metric": null,
+   "label": "measurement_effect",
+   "reason": "co-change finding: the history window moved (12 months before A vs A..B), not necessarily the code",
+   "evidence": [
+    {
+     "file": "core/src/main/java/org/keycloak/representations/idm/OrganizationRepresentation.java",
+     "line": 28,
+     "rev": "A",
+     "why": "changed together 6x, no import either way"
+    }
+   ]
+  },
+  {
+   "kind": "modularity_violation",
+   "file_at_a": "core/src/main/java/org/keycloak/representations/idm/OrganizationRepresentation.java|model/jpa/src/main/java/org/keycloak/organization/jpa/JpaOrganizationProvider.java",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "Hidden coupling: OrganizationRepresentation.java <-> JpaOrganizationProvider.java",
+    "why": "changed together 7x, no import either way",
+    "file": "core/src/main/java/org/keycloak/representations/idm/OrganizationRepresentation.java",
+    "line": 28
+   },
+   "metric": null,
+   "label": "measurement_effect",
+   "reason": "co-change finding: the history window moved (12 months before A vs A..B), not necessarily the code",
+   "evidence": [
+    {
+     "file": "core/src/main/java/org/keycloak/representations/idm/OrganizationRepresentation.java",
+     "line": 28,
+     "rev": "A",
+     "why": "changed together 7x, no import either way"
+    }
+   ]
+  },
+  {
+   "kind": "modularity_violation",
+   "file_at_a": "core/src/main/java/org/keycloak/representations/idm/OrganizationRepresentation.java|model/jpa/src/main/java/org/keycloak/organization/jpa/OrganizationAdapter.java",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "Hidden coupling: OrganizationRepresentation.java <-> OrganizationAdapter.java",
+    "why": "changed together 8x, no import either way",
+    "file": "core/src/main/java/org/keycloak/representations/idm/OrganizationRepresentation.java",
+    "line": 28
+   },
+   "metric": null,
+   "label": "measurement_effect",
+   "reason": "co-change finding: the history window moved (12 months before A vs A..B), not necessarily the code",
+   "evidence": [
+    {
+     "file": "core/src/main/java/org/keycloak/representations/idm/OrganizationRepresentation.java",
+     "line": 28,
+     "rev": "A",
+     "why": "changed together 8x, no import either way"
+    }
+   ]
+  },
+  {
+   "kind": "modularity_violation",
+   "file_at_a": "core/src/main/java/org/keycloak/representations/idm/OrganizationRepresentation.java|server-spi/src/main/java/org/keycloak/models/OrganizationModel.java",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "Hidden coupling: OrganizationRepresentation.java <-> OrganizationModel.java",
+    "why": "changed together 7x, no import either way",
+    "file": "core/src/main/java/org/keycloak/representations/idm/OrganizationRepresentation.java",
+    "line": 28
+   },
+   "metric": null,
+   "label": "measurement_effect",
+   "reason": "co-change finding: the history window moved (12 months before A vs A..B), not necessarily the code",
+   "evidence": [
+    {
+     "file": "core/src/main/java/org/keycloak/representations/idm/OrganizationRepresentation.java",
+     "line": 28,
+     "rev": "A",
+     "why": "changed together 7x, no import either way"
+    }
+   ]
+  },
+  {
+   "kind": "modularity_violation",
+   "file_at_a": "model/infinispan/src/main/java/org/keycloak/cluster/infinispan/InfinispanClusterProviderFactory.java|model/infinispan/src/main/java/org/keycloak/connections/infinispan/remote/RemoteInfinispanConnectionProvider.java",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "Hidden coupling: InfinispanClusterProviderFactory.java <-> RemoteInfinispanConnectionProvider.java",
+    "why": "changed together 3x, no import either way",
+    "file": "model/infinispan/src/main/java/org/keycloak/cluster/infinispan/InfinispanClusterProviderFactory.java",
+    "line": 60
+   },
+   "metric": null,
+   "label": "measurement_effect",
+   "reason": "co-change finding: the history window moved (12 months before A vs A..B), not necessarily the code",
+   "evidence": [
+    {
+     "file": "model/infinispan/src/main/java/org/keycloak/cluster/infinispan/InfinispanClusterProviderFactory.java",
+     "line": 60,
+     "rev": "A",
+     "why": "changed together 3x, no import either way"
+    }
+   ]
+  },
+  {
+   "kind": "modularity_violation",
+   "file_at_a": "model/infinispan/src/main/java/org/keycloak/cluster/infinispan/InfinispanClusterProviderFactory.java|model/infinispan/src/main/java/org/keycloak/models/sessions/infinispan/InfinispanAuthenticationSessionProviderFactory.java",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "Hidden coupling: InfinispanClusterProviderFactory.java <-> InfinispanAuthenticationSessionProviderFactory.java",
+    "why": "changed together 3x, no import either way",
+    "file": "model/infinispan/src/main/java/org/keycloak/cluster/infinispan/InfinispanClusterProviderFactory.java",
+    "line": 60
+   },
+   "metric": null,
+   "label": "measurement_effect",
+   "reason": "co-change finding: the history window moved (12 months before A vs A..B), not necessarily the code",
+   "evidence": [
+    {
+     "file": "model/infinispan/src/main/java/org/keycloak/cluster/infinispan/InfinispanClusterProviderFactory.java",
+     "line": 60,
+     "rev": "A",
+     "why": "changed together 3x, no import either way"
+    }
+   ]
+  },
+  {
+   "kind": "modularity_violation",
+   "file_at_a": "model/infinispan/src/main/java/org/keycloak/cluster/infinispan/InfinispanClusterProviderFactory.java|model/infinispan/src/main/java/org/keycloak/models/sessions/infinispan/InfinispanUserLoginFailureProviderFactory.java",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "Hidden coupling: InfinispanClusterProviderFactory.java <-> InfinispanUserLoginFailureProviderFactory.java",
+    "why": "changed together 4x, no import either way",
+    "file": "model/infinispan/src/main/java/org/keycloak/cluster/infinispan/InfinispanClusterProviderFactory.java",
+    "line": 60
+   },
+   "metric": null,
+   "label": "measurement_effect",
+   "reason": "co-change finding: the history window moved (12 months before A vs A..B), not necessarily the code",
+   "evidence": [
+    {
+     "file": "model/infinispan/src/main/java/org/keycloak/cluster/infinispan/InfinispanClusterProviderFactory.java",
+     "line": 60,
+     "rev": "A",
+     "why": "changed together 4x, no import either way"
+    }
+   ]
+  },
+  {
+   "kind": "modularity_violation",
+   "file_at_a": "model/infinispan/src/main/java/org/keycloak/cluster/infinispan/InfinispanClusterProviderFactory.java|model/infinispan/src/main/java/org/keycloak/models/sessions/infinispan/InfinispanUserSessionProviderFactory.java",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "Hidden coupling: InfinispanClusterProviderFactory.java <-> InfinispanUserSessionProviderFactory.java",
+    "why": "changed together 3x, no import either way",
+    "file": "model/infinispan/src/main/java/org/keycloak/cluster/infinispan/InfinispanClusterProviderFactory.java",
+    "line": 60
+   },
+   "metric": null,
+   "label": "measurement_effect",
+   "reason": "co-change finding: the history window moved (12 months before A vs A..B), not necessarily the code",
+   "evidence": [
+    {
+     "file": "model/infinispan/src/main/java/org/keycloak/cluster/infinispan/InfinispanClusterProviderFactory.java",
+     "line": 60,
+     "rev": "A",
+     "why": "changed together 3x, no import either way"
+    }
+   ]
+  },
+  {
+   "kind": "modularity_violation",
+   "file_at_a": "model/infinispan/src/main/java/org/keycloak/cluster/infinispan/InfinispanClusterProviderFactory.java|model/infinispan/src/main/java/org/keycloak/models/sessions/infinispan/remote/RemoteInfinispanAuthenticationSessionProviderFactory.java",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "Hidden coupling: InfinispanClusterProviderFactory.java <-> RemoteInfinispanAuthenticationSessionProviderFactory.java",
+    "why": "changed together 3x, no import either way",
+    "file": "model/infinispan/src/main/java/org/keycloak/cluster/infinispan/InfinispanClusterProviderFactory.java",
+    "line": 60
+   },
+   "metric": null,
+   "label": "measurement_effect",
+   "reason": "co-change finding: the history window moved (12 months before A vs A..B), not necessarily the code",
+   "evidence": [
+    {
+     "file": "model/infinispan/src/main/java/org/keycloak/cluster/infinispan/InfinispanClusterProviderFactory.java",
+     "line": 60,
+     "rev": "A",
+     "why": "changed together 3x, no import either way"
+    }
+   ]
+  },
+  {
+   "kind": "modularity_violation",
+   "file_at_a": "model/infinispan/src/main/java/org/keycloak/cluster/infinispan/remote/RemoteInfinispanClusterProviderFactory.java|model/infinispan/src/main/java/org/keycloak/connections/infinispan/DefaultInfinispanConnectionProviderFactory.java",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "Hidden coupling: RemoteInfinispanClusterProviderFactory.java <-> DefaultInfinispanConnectionProviderFactory.java",
+    "why": "changed together 3x, no import either way",
+    "file": "model/infinispan/src/main/java/org/keycloak/cluster/infinispan/remote/RemoteInfinispanClusterProviderFactory.java",
+    "line": 43
+   },
+   "metric": null,
+   "label": "measurement_effect",
+   "reason": "co-change finding: the history window moved (12 months before A vs A..B), not necessarily the code",
+   "evidence": [
+    {
+     "file": "model/infinispan/src/main/java/org/keycloak/cluster/infinispan/remote/RemoteInfinispanClusterProviderFactory.java",
+     "line": 43,
+     "rev": "A",
+     "why": "changed together 3x, no import either way"
+    }
+   ]
+  },
+  {
+   "kind": "modularity_violation",
+   "file_at_a": "model/infinispan/src/main/java/org/keycloak/cluster/infinispan/remote/RemoteInfinispanClusterProviderFactory.java|model/infinispan/src/main/java/org/keycloak/connections/infinispan/remote/RemoteInfinispanConnectionProvider.java",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "Hidden coupling: RemoteInfinispanClusterProviderFactory.java <-> RemoteInfinispanConnectionProvider.java",
+    "why": "changed together 3x, no import either way",
+    "file": "model/infinispan/src/main/java/org/keycloak/cluster/infinispan/remote/RemoteInfinispanClusterProviderFactory.java",
+    "line": 43
+   },
+   "metric": null,
+   "label": "measurement_effect",
+   "reason": "co-change finding: the history window moved (12 months before A vs A..B), not necessarily the code",
+   "evidence": [
+    {
+     "file": "model/infinispan/src/main/java/org/keycloak/cluster/infinispan/remote/RemoteInfinispanClusterProviderFactory.java",
+     "line": 43,
+     "rev": "A",
+     "why": "changed together 3x, no import either way"
+    }
+   ]
+  },
+  {
+   "kind": "modularity_violation",
+   "file_at_a": "model/infinispan/src/main/java/org/keycloak/cluster/infinispan/remote/RemoteInfinispanClusterProviderFactory.java|model/infinispan/src/main/java/org/keycloak/models/sessions/infinispan/InfinispanAuthenticationSessionProviderFactory.java",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "Hidden coupling: RemoteInfinispanClusterProviderFactory.java <-> InfinispanAuthenticationSessionProviderFactory.java",
+    "why": "changed together 3x, no import either way",
+    "file": "model/infinispan/src/main/java/org/keycloak/cluster/infinispan/remote/RemoteInfinispanClusterProviderFactory.java",
+    "line": 43
+   },
+   "metric": null,
+   "label": "measurement_effect",
+   "reason": "co-change finding: the history window moved (12 months before A vs A..B), not necessarily the code",
+   "evidence": [
+    {
+     "file": "model/infinispan/src/main/java/org/keycloak/cluster/infinispan/remote/RemoteInfinispanClusterProviderFactory.java",
+     "line": 43,
+     "rev": "A",
+     "why": "changed together 3x, no import either way"
+    }
+   ]
+  },
+  {
+   "kind": "modularity_violation",
+   "file_at_a": "model/infinispan/src/main/java/org/keycloak/cluster/infinispan/remote/RemoteInfinispanClusterProviderFactory.java|model/infinispan/src/main/java/org/keycloak/models/sessions/infinispan/InfinispanUserLoginFailureProviderFactory.java",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "Hidden coupling: RemoteInfinispanClusterProviderFactory.java <-> InfinispanUserLoginFailureProviderFactory.java",
+    "why": "changed together 3x, no import either way",
+    "file": "model/infinispan/src/main/java/org/keycloak/cluster/infinispan/remote/RemoteInfinispanClusterProviderFactory.java",
+    "line": 43
+   },
+   "metric": null,
+   "label": "measurement_effect",
+   "reason": "co-change finding: the history window moved (12 months before A vs A..B), not necessarily the code",
+   "evidence": [
+    {
+     "file": "model/infinispan/src/main/java/org/keycloak/cluster/infinispan/remote/RemoteInfinispanClusterProviderFactory.java",
+     "line": 43,
+     "rev": "A",
+     "why": "changed together 3x, no import either way"
+    }
+   ]
+  },
+  {
+   "kind": "modularity_violation",
+   "file_at_a": "model/infinispan/src/main/java/org/keycloak/cluster/infinispan/remote/RemoteInfinispanClusterProviderFactory.java|model/infinispan/src/main/java/org/keycloak/models/sessions/infinispan/remote/RemoteInfinispanAuthenticationSessionProviderFactory.java",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "Hidden coupling: RemoteInfinispanClusterProviderFactory.java <-> RemoteInfinispanAuthenticationSessionProviderFactory.java",
+    "why": "changed together 3x, no import either way",
+    "file": "model/infinispan/src/main/java/org/keycloak/cluster/infinispan/remote/RemoteInfinispanClusterProviderFactory.java",
+    "line": 43
+   },
+   "metric": null,
+   "label": "measurement_effect",
+   "reason": "co-change finding: the history window moved (12 months before A vs A..B), not necessarily the code",
+   "evidence": [
+    {
+     "file": "model/infinispan/src/main/java/org/keycloak/cluster/infinispan/remote/RemoteInfinispanClusterProviderFactory.java",
+     "line": 43,
+     "rev": "A",
+     "why": "changed together 3x, no import either way"
+    }
+   ]
+  },
+  {
+   "kind": "modularity_violation",
+   "file_at_a": "model/infinispan/src/main/java/org/keycloak/connections/infinispan/DefaultInfinispanConnectionProviderFactory.java|model/infinispan/src/main/java/org/keycloak/models/sessions/infinispan/InfinispanAuthenticationSessionProviderFactory.java",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "Hidden coupling: DefaultInfinispanConnectionProviderFactory.java <-> InfinispanAuthenticationSessionProviderFactory.java",
+    "why": "changed together 3x, no import either way",
+    "file": "model/infinispan/src/main/java/org/keycloak/connections/infinispan/DefaultInfinispanConnectionProviderFactory.java",
+    "line": 100
+   },
+   "metric": null,
+   "label": "measurement_effect",
+   "reason": "co-change finding: the history window moved (12 months before A vs A..B), not necessarily the code",
+   "evidence": [
+    {
+     "file": "model/infinispan/src/main/java/org/keycloak/connections/infinispan/DefaultInfinispanConnectionProviderFactory.java",
+     "line": 100,
+     "rev": "A",
+     "why": "changed together 3x, no import either way"
+    }
+   ]
+  },
+  {
+   "kind": "modularity_violation",
+   "file_at_a": "model/infinispan/src/main/java/org/keycloak/connections/infinispan/remote/RemoteInfinispanConnectionProvider.java|model/infinispan/src/main/java/org/keycloak/infinispan/util/InfinispanUtils.java",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "Hidden coupling: RemoteInfinispanConnectionProvider.java <-> InfinispanUtils.java",
+    "why": "changed together 3x, no import either way",
+    "file": "model/infinispan/src/main/java/org/keycloak/connections/infinispan/remote/RemoteInfinispanConnectionProvider.java",
+    "line": 38
+   },
+   "metric": null,
+   "label": "measurement_effect",
+   "reason": "co-change finding: the history window moved (12 months before A vs A..B), not necessarily the code",
+   "evidence": [
+    {
+     "file": "model/infinispan/src/main/java/org/keycloak/connections/infinispan/remote/RemoteInfinispanConnectionProvider.java",
+     "line": 38,
+     "rev": "A",
+     "why": "changed together 3x, no import either way"
+    }
+   ]
+  },
+  {
+   "kind": "modularity_violation",
+   "file_at_a": "model/infinispan/src/main/java/org/keycloak/connections/infinispan/remote/RemoteInfinispanConnectionProvider.java|model/infinispan/src/main/java/org/keycloak/models/sessions/infinispan/InfinispanAuthenticationSessionProviderFactory.java",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "Hidden coupling: RemoteInfinispanConnectionProvider.java <-> InfinispanAuthenticationSessionProviderFactory.java",
+    "why": "changed together 3x, no import either way",
+    "file": "model/infinispan/src/main/java/org/keycloak/connections/infinispan/remote/RemoteInfinispanConnectionProvider.java",
+    "line": 38
+   },
+   "metric": null,
+   "label": "measurement_effect",
+   "reason": "co-change finding: the history window moved (12 months before A vs A..B), not necessarily the code",
+   "evidence": [
+    {
+     "file": "model/infinispan/src/main/java/org/keycloak/connections/infinispan/remote/RemoteInfinispanConnectionProvider.java",
+     "line": 38,
+     "rev": "A",
+     "why": "changed together 3x, no import either way"
+    }
+   ]
+  },
+  {
+   "kind": "modularity_violation",
+   "file_at_a": "model/infinispan/src/main/java/org/keycloak/connections/infinispan/remote/RemoteInfinispanConnectionProvider.java|model/infinispan/src/main/java/org/keycloak/models/sessions/infinispan/InfinispanUserLoginFailureProviderFactory.java",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "Hidden coupling: RemoteInfinispanConnectionProvider.java <-> InfinispanUserLoginFailureProviderFactory.java",
+    "why": "changed together 3x, no import either way",
+    "file": "model/infinispan/src/main/java/org/keycloak/connections/infinispan/remote/RemoteInfinispanConnectionProvider.java",
+    "line": 38
+   },
+   "metric": null,
+   "label": "measurement_effect",
+   "reason": "co-change finding: the history window moved (12 months before A vs A..B), not necessarily the code",
+   "evidence": [
+    {
+     "file": "model/infinispan/src/main/java/org/keycloak/connections/infinispan/remote/RemoteInfinispanConnectionProvider.java",
+     "line": 38,
+     "rev": "A",
+     "why": "changed together 3x, no import either way"
+    }
+   ]
+  },
+  {
+   "kind": "modularity_violation",
+   "file_at_a": "model/infinispan/src/main/java/org/keycloak/connections/infinispan/remote/RemoteInfinispanConnectionProvider.java|model/infinispan/src/main/java/org/keycloak/models/sessions/infinispan/remote/RemoteInfinispanAuthenticationSessionProviderFactory.java",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "Hidden coupling: RemoteInfinispanConnectionProvider.java <-> RemoteInfinispanAuthenticationSessionProviderFactory.java",
+    "why": "changed together 3x, no import either way",
+    "file": "model/infinispan/src/main/java/org/keycloak/connections/infinispan/remote/RemoteInfinispanConnectionProvider.java",
+    "line": 38
+   },
+   "metric": null,
+   "label": "measurement_effect",
+   "reason": "co-change finding: the history window moved (12 months before A vs A..B), not necessarily the code",
+   "evidence": [
+    {
+     "file": "model/infinispan/src/main/java/org/keycloak/connections/infinispan/remote/RemoteInfinispanConnectionProvider.java",
+     "line": 38,
+     "rev": "A",
+     "why": "changed together 3x, no import either way"
+    }
+   ]
+  },
+  {
+   "kind": "modularity_violation",
+   "file_at_a": "model/infinispan/src/main/java/org/keycloak/models/cache/infinispan/RealmAdapter.java|model/storage-private/src/main/java/org/keycloak/storage/datastore/DefaultExportImportManager.java",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "Hidden coupling: RealmAdapter.java <-> DefaultExportImportManager.java",
+    "why": "changed together 7x, no import either way",
+    "file": "model/infinispan/src/main/java/org/keycloak/models/cache/infinispan/RealmAdapter.java",
+    "line": 70
+   },
+   "metric": null,
+   "label": "measurement_effect",
+   "reason": "co-change finding: the history window moved (12 months before A vs A..B), not necessarily the code",
+   "evidence": [
+    {
+     "file": "model/infinispan/src/main/java/org/keycloak/models/cache/infinispan/RealmAdapter.java",
+     "line": 70,
+     "rev": "A",
+     "why": "changed together 7x, no import either way"
+    }
+   ]
+  },
+  {
+   "kind": "modularity_violation",
+   "file_at_a": "model/infinispan/src/main/java/org/keycloak/models/cache/infinispan/UserCacheSession.java|model/storage-private/src/main/java/org/keycloak/storage/UserStorageManager.java",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "Hidden coupling: UserCacheSession.java <-> UserStorageManager.java",
+    "why": "changed together 8x, no import either way",
+    "file": "model/infinispan/src/main/java/org/keycloak/models/cache/infinispan/UserCacheSession.java",
+    "line": 88
+   },
+   "metric": null,
+   "label": "measurement_effect",
+   "reason": "co-change finding: the history window moved (12 months before A vs A..B), not necessarily the code",
+   "evidence": [
+    {
+     "file": "model/infinispan/src/main/java/org/keycloak/models/cache/infinispan/UserCacheSession.java",
+     "line": 88,
+     "rev": "A",
+     "why": "changed together 8x, no import either way"
+    }
+   ]
+  },
+  {
+   "kind": "modularity_violation",
+   "file_at_a": "model/infinispan/src/main/java/org/keycloak/models/cache/infinispan/entities/CachedRealm.java|model/storage-private/src/main/java/org/keycloak/storage/datastore/DefaultExportImportManager.java",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "Hidden coupling: CachedRealm.java <-> DefaultExportImportManager.java",
+    "why": "changed together 7x, no import either way",
+    "file": "model/infinispan/src/main/java/org/keycloak/models/cache/infinispan/entities/CachedRealm.java",
+    "line": 61
+   },
+   "metric": null,
+   "label": "measurement_effect",
+   "reason": "co-change finding: the history window moved (12 months before A vs A..B), not necessarily the code",
+   "evidence": [
+    {
+     "file": "model/infinispan/src/main/java/org/keycloak/models/cache/infinispan/entities/CachedRealm.java",
+     "line": 61,
+     "rev": "A",
+     "why": "changed together 7x, no import either way"
+    }
+   ]
+  },
+  {
+   "kind": "modularity_violation",
+   "file_at_a": "model/infinispan/src/main/java/org/keycloak/models/cache/infinispan/organization/CachedOrganization.java|services/src/main/java/org/keycloak/organization/admin/resource/OrganizationsResource.java",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "Hidden coupling: CachedOrganization.java <-> OrganizationsResource.java",
+    "why": "changed together 3x, no import either way",
+    "file": "model/infinispan/src/main/java/org/keycloak/models/cache/infinispan/organization/CachedOrganization.java",
+    "line": 33
+   },
+   "metric": null,
+   "label": "measurement_effect",
+   "reason": "co-change finding: the history window moved (12 months before A vs A..B), not necessarily the code",
+   "evidence": [
+    {
+     "file": "model/infinispan/src/main/java/org/keycloak/models/cache/infinispan/organization/CachedOrganization.java",
+     "line": 33,
+     "rev": "A",
+     "why": "changed together 3x, no import either way"
+    }
+   ]
+  },
+  {
+   "kind": "modularity_violation",
+   "file_at_a": "model/jpa/src/main/java/org/keycloak/models/jpa/GroupAdapter.java|model/jpa/src/main/java/org/keycloak/organization/jpa/OrganizationAdapter.java",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "Hidden coupling: GroupAdapter.java <-> OrganizationAdapter.java",
+    "why": "changed together 3x, no import either way",
+    "file": "model/jpa/src/main/java/org/keycloak/models/jpa/GroupAdapter.java",
+    "line": 51
+   },
+   "metric": null,
+   "label": "measurement_effect",
+   "reason": "co-change finding: the history window moved (12 months before A vs A..B), not necessarily the code",
+   "evidence": [
+    {
+     "file": "model/jpa/src/main/java/org/keycloak/models/jpa/GroupAdapter.java",
+     "line": 51,
+     "rev": "A",
+     "why": "changed together 3x, no import either way"
+    }
+   ]
+  },
+  {
+   "kind": "modularity_violation",
+   "file_at_a": "model/jpa/src/main/java/org/keycloak/models/jpa/RealmAdapter.java|model/storage-private/src/main/java/org/keycloak/storage/datastore/DefaultExportImportManager.java",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "Hidden coupling: RealmAdapter.java <-> DefaultExportImportManager.java",
+    "why": "changed together 8x, no import either way",
+    "file": "model/jpa/src/main/java/org/keycloak/models/jpa/RealmAdapter.java",
+    "line": 62
+   },
+   "metric": null,
+   "label": "measurement_effect",
+   "reason": "co-change finding: the history window moved (12 months before A vs A..B), not necessarily the code",
+   "evidence": [
+    {
+     "file": "model/jpa/src/main/java/org/keycloak/models/jpa/RealmAdapter.java",
+     "line": 62,
+     "rev": "A",
+     "why": "changed together 8x, no import either way"
+    }
+   ]
+  },
+  {
+   "kind": "modularity_violation",
+   "file_at_a": "model/jpa/src/main/java/org/keycloak/models/jpa/UserAdapter.java|model/jpa/src/main/java/org/keycloak/organization/jpa/JpaOrganizationProvider.java",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "Hidden coupling: UserAdapter.java <-> JpaOrganizationProvider.java",
+    "why": "changed together 3x, no import either way",
+    "file": "model/jpa/src/main/java/org/keycloak/models/jpa/UserAdapter.java",
+    "line": 71
+   },
+   "metric": null,
+   "label": "measurement_effect",
+   "reason": "co-change finding: the history window moved (12 months before A vs A..B), not necessarily the code",
+   "evidence": [
+    {
+     "file": "model/jpa/src/main/java/org/keycloak/models/jpa/UserAdapter.java",
+     "line": 71,
+     "rev": "A",
+     "why": "changed together 3x, no import either way"
+    }
+   ]
+  },
+  {
+   "kind": "modularity_violation",
+   "file_at_a": "model/jpa/src/main/java/org/keycloak/models/jpa/entities/OrganizationDomainEntity.java|model/jpa/src/main/java/org/keycloak/organization/jpa/JpaOrganizationProvider.java",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "Hidden coupling: OrganizationDomainEntity.java <-> JpaOrganizationProvider.java",
+    "why": "changed together 3x, no import either way",
+    "file": "model/jpa/src/main/java/org/keycloak/models/jpa/entities/OrganizationDomainEntity.java",
+    "line": 42
+   },
+   "metric": null,
+   "label": "measurement_effect",
+   "reason": "co-change finding: the history window moved (12 months before A vs A..B), not necessarily the code",
+   "evidence": [
+    {
+     "file": "model/jpa/src/main/java/org/keycloak/models/jpa/entities/OrganizationDomainEntity.java",
+     "line": 42,
+     "rev": "A",
+     "why": "changed together 3x, no import either way"
+    }
+   ]
+  },
+  {
+   "kind": "modularity_violation",
+   "file_at_a": "model/jpa/src/main/java/org/keycloak/models/jpa/entities/OrganizationEntity.java|services/src/main/java/org/keycloak/organization/admin/resource/OrganizationResource.java",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "Hidden coupling: OrganizationEntity.java <-> OrganizationResource.java",
+    "why": "changed together 10x, no import either way",
+    "file": "model/jpa/src/main/java/org/keycloak/models/jpa/entities/OrganizationEntity.java",
+    "line": 51
+   },
+   "metric": null,
+   "label": "measurement_effect",
+   "reason": "co-change finding: the history window moved (12 months before A vs A..B), not necessarily the code",
+   "evidence": [
+    {
+     "file": "model/jpa/src/main/java/org/keycloak/models/jpa/entities/OrganizationEntity.java",
+     "line": 51,
+     "rev": "A",
+     "why": "changed together 10x, no import either way"
+    }
+   ]
+  },
+  {
+   "kind": "modularity_violation",
+   "file_at_a": "model/jpa/src/main/java/org/keycloak/organization/jpa/JpaOrganizationProvider.java|model/storage-private/src/main/java/org/keycloak/exportimport/util/ExportUtils.java",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "Hidden coupling: JpaOrganizationProvider.java <-> ExportUtils.java",
+    "why": "changed together 7x, no import either way",
+    "file": "model/jpa/src/main/java/org/keycloak/organization/jpa/JpaOrganizationProvider.java",
+    "line": 74
+   },
+   "metric": null,
+   "label": "measurement_effect",
+   "reason": "co-change finding: the history window moved (12 months before A vs A..B), not necessarily the code",
+   "evidence": [
+    {
+     "file": "model/jpa/src/main/java/org/keycloak/organization/jpa/JpaOrganizationProvider.java",
+     "line": 74,
+     "rev": "A",
+     "why": "changed together 7x, no import either way"
+    }
+   ]
+  },
+  {
+   "kind": "modularity_violation",
+   "file_at_a": "model/jpa/src/main/java/org/keycloak/organization/jpa/JpaOrganizationProvider.java|server-spi/src/main/java/org/keycloak/models/OrganizationDomainModel.java",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "Hidden coupling: JpaOrganizationProvider.java <-> OrganizationDomainModel.java",
+    "why": "changed together 3x, no import either way",
+    "file": "model/jpa/src/main/java/org/keycloak/organization/jpa/JpaOrganizationProvider.java",
+    "line": 74
+   },
+   "metric": null,
+   "label": "measurement_effect",
+   "reason": "co-change finding: the history window moved (12 months before A vs A..B), not necessarily the code",
+   "evidence": [
+    {
+     "file": "model/jpa/src/main/java/org/keycloak/organization/jpa/JpaOrganizationProvider.java",
+     "line": 74,
+     "rev": "A",
+     "why": "changed together 3x, no import either way"
+    }
+   ]
+  },
+  {
+   "kind": "modularity_violation",
+   "file_at_a": "model/storage-private/src/main/java/org/keycloak/storage/datastore/DefaultExportImportManager.java|rest/admin-ui-ext/src/main/java/org/keycloak/admin/ui/rest/model/AuthenticationMapper.java",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "Hidden coupling: DefaultExportImportManager.java <-> AuthenticationMapper.java",
+    "why": "changed together 3x, no import either way",
+    "file": "model/storage-private/src/main/java/org/keycloak/storage/datastore/DefaultExportImportManager.java",
+    "line": 145
+   },
+   "metric": null,
+   "label": "measurement_effect",
+   "reason": "co-change finding: the history window moved (12 months before A vs A..B), not necessarily the code",
+   "evidence": [
+    {
+     "file": "model/storage-private/src/main/java/org/keycloak/storage/datastore/DefaultExportImportManager.java",
+     "line": 145,
+     "rev": "A",
+     "why": "changed together 3x, no import either way"
+    }
+   ]
+  },
+  {
+   "kind": "modularity_violation",
+   "file_at_a": "model/storage-private/src/main/java/org/keycloak/storage/datastore/DefaultExportImportManager.java|server-spi-private/src/main/java/org/keycloak/models/utils/RealmModelDelegate.java",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "Hidden coupling: DefaultExportImportManager.java <-> RealmModelDelegate.java",
+    "why": "changed together 5x, no import either way",
+    "file": "model/storage-private/src/main/java/org/keycloak/storage/datastore/DefaultExportImportManager.java",
+    "line": 145
+   },
+   "metric": null,
+   "label": "measurement_effect",
+   "reason": "co-change finding: the history window moved (12 months before A vs A..B), not necessarily the code",
+   "evidence": [
+    {
+     "file": "model/storage-private/src/main/java/org/keycloak/storage/datastore/DefaultExportImportManager.java",
+     "line": 145,
+     "rev": "A",
+     "why": "changed together 5x, no import either way"
+    }
+   ]
+  },
+  {
+   "kind": "modularity_violation",
+   "file_at_a": "quarkus/config-api/src/main/java/org/keycloak/config/OptionBuilder.java|quarkus/runtime/src/main/java/org/keycloak/quarkus/runtime/cli/Picocli.java",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "Hidden coupling: OptionBuilder.java <-> Picocli.java",
+    "why": "changed together 5x, no import either way",
+    "file": "quarkus/config-api/src/main/java/org/keycloak/config/OptionBuilder.java",
+    "line": 13
+   },
+   "metric": null,
+   "label": "measurement_effect",
+   "reason": "co-change finding: the history window moved (12 months before A vs A..B), not necessarily the code",
+   "evidence": [
+    {
+     "file": "quarkus/config-api/src/main/java/org/keycloak/config/OptionBuilder.java",
+     "line": 13,
+     "rev": "A",
+     "why": "changed together 5x, no import either way"
+    }
+   ]
+  },
+  {
+   "kind": "modularity_violation",
+   "file_at_a": "quarkus/config-api/src/main/java/org/keycloak/config/OptionBuilder.java|quarkus/runtime/src/main/java/org/keycloak/quarkus/runtime/cli/ShortErrorMessageHandler.java",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "Hidden coupling: OptionBuilder.java <-> ShortErrorMessageHandler.java",
+    "why": "changed together 3x, no import either way",
+    "file": "quarkus/config-api/src/main/java/org/keycloak/config/OptionBuilder.java",
+    "line": 13
+   },
+   "metric": null,
+   "label": "measurement_effect",
+   "reason": "co-change finding: the history window moved (12 months before A vs A..B), not necessarily the code",
+   "evidence": [
+    {
+     "file": "quarkus/config-api/src/main/java/org/keycloak/config/OptionBuilder.java",
+     "line": 13,
+     "rev": "A",
+     "why": "changed together 3x, no import either way"
+    }
+   ]
+  },
+  {
+   "kind": "modularity_violation",
+   "file_at_a": "quarkus/runtime/src/main/java/org/keycloak/quarkus/runtime/KeycloakRecorder.java|server-spi-private/src/main/java/org/keycloak/cluster/ManagedCacheManagerProvider.java",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "Hidden coupling: KeycloakRecorder.java <-> ManagedCacheManagerProvider.java",
+    "why": "changed together 3x, no import either way",
+    "file": "quarkus/runtime/src/main/java/org/keycloak/quarkus/runtime/KeycloakRecorder.java",
+    "line": 70
+   },
+   "metric": null,
+   "label": "measurement_effect",
+   "reason": "co-change finding: the history window moved (12 months before A vs A..B), not necessarily the code",
+   "evidence": [
+    {
+     "file": "quarkus/runtime/src/main/java/org/keycloak/quarkus/runtime/KeycloakRecorder.java",
+     "line": 70,
+     "rev": "A",
+     "why": "changed together 3x, no import either way"
+    }
+   ]
+  },
+  {
+   "kind": "modularity_violation",
+   "file_at_a": "server-spi-private/src/main/java/org/keycloak/authorization/AdminPermissionsSchema.java|services/src/main/java/org/keycloak/services/resources/admin/permissions/MgmtPermissionsV2.java",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "Hidden coupling: AdminPermissionsSchema.java <-> MgmtPermissionsV2.java",
+    "why": "changed together 4x, no import either way",
+    "file": "server-spi-private/src/main/java/org/keycloak/authorization/AdminPermissionsSchema.java",
+    "line": 52
+   },
+   "metric": null,
+   "label": "measurement_effect",
+   "reason": "co-change finding: the history window moved (12 months before A vs A..B), not necessarily the code",
+   "evidence": [
+    {
+     "file": "server-spi-private/src/main/java/org/keycloak/authorization/AdminPermissionsSchema.java",
+     "line": 52,
+     "rev": "A",
+     "why": "changed together 4x, no import either way"
+    }
+   ]
+  },
+  {
+   "kind": "modularity_violation",
+   "file_at_a": "server-spi-private/src/main/java/org/keycloak/authorization/AdminPermissionsSchema.java|services/src/main/java/org/keycloak/services/resources/admin/permissions/UserPermissions.java",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "Hidden coupling: AdminPermissionsSchema.java <-> UserPermissions.java",
+    "why": "changed together 3x, no import either way",
+    "file": "server-spi-private/src/main/java/org/keycloak/authorization/AdminPermissionsSchema.java",
+    "line": 52
+   },
+   "metric": null,
+   "label": "measurement_effect",
+   "reason": "co-change finding: the history window moved (12 months before A vs A..B), not necessarily the code",
+   "evidence": [
+    {
+     "file": "server-spi-private/src/main/java/org/keycloak/authorization/AdminPermissionsSchema.java",
+     "line": 52,
+     "rev": "A",
+     "why": "changed together 3x, no import either way"
+    }
+   ]
+  },
+  {
+   "kind": "modularity_violation",
+   "file_at_a": "server-spi-private/src/main/java/org/keycloak/events/Details.java|server-spi-private/src/main/java/org/keycloak/models/Constants.java",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "Hidden coupling: Details.java <-> Constants.java",
+    "why": "changed together 4x, no import either way",
+    "file": "server-spi-private/src/main/java/org/keycloak/events/Details.java",
+    "line": 23
+   },
+   "metric": null,
+   "label": "measurement_effect",
+   "reason": "co-change finding: the history window moved (12 months before A vs A..B), not necessarily the code",
+   "evidence": [
+    {
+     "file": "server-spi-private/src/main/java/org/keycloak/events/Details.java",
+     "line": 23,
+     "rev": "A",
+     "why": "changed together 4x, no import either way"
+    }
+   ]
+  },
+  {
+   "kind": "modularity_violation",
+   "file_at_a": "server-spi-private/src/main/java/org/keycloak/events/Errors.java|server-spi-private/src/main/java/org/keycloak/models/Constants.java",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "Hidden coupling: Errors.java <-> Constants.java",
+    "why": "changed together 3x, no import either way",
+    "file": "server-spi-private/src/main/java/org/keycloak/events/Errors.java",
+    "line": 23
+   },
+   "metric": null,
+   "label": "measurement_effect",
+   "reason": "co-change finding: the history window moved (12 months before A vs A..B), not necessarily the code",
+   "evidence": [
+    {
+     "file": "server-spi-private/src/main/java/org/keycloak/events/Errors.java",
+     "line": 23,
+     "rev": "A",
+     "why": "changed together 3x, no import either way"
+    }
+   ]
+  },
+  {
+   "kind": "modularity_violation",
+   "file_at_a": "server-spi-private/src/main/java/org/keycloak/migration/MigrationProvider.java|services/src/main/java/org/keycloak/protocol/oidc/OIDCLoginProtocolFactory.java",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "Hidden coupling: MigrationProvider.java <-> OIDCLoginProtocolFactory.java",
+    "why": "changed together 3x, no import either way",
+    "file": "server-spi-private/src/main/java/org/keycloak/migration/MigrationProvider.java",
+    "line": 34
+   },
+   "metric": null,
+   "label": "measurement_effect",
+   "reason": "co-change finding: the history window moved (12 months before A vs A..B), not necessarily the code",
+   "evidence": [
+    {
+     "file": "server-spi-private/src/main/java/org/keycloak/migration/MigrationProvider.java",
+     "line": 34,
+     "rev": "A",
+     "why": "changed together 3x, no import either way"
+    }
+   ]
+  },
+  {
+   "kind": "modularity_violation",
+   "file_at_a": "server-spi-private/src/main/java/org/keycloak/models/utils/RepresentationToModel.java|services/src/main/java/org/keycloak/services/clienttype/DefaultClientTypeManager.java",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "Hidden coupling: RepresentationToModel.java <-> DefaultClientTypeManager.java",
+    "why": "changed together 3x, no import either way",
+    "file": "server-spi-private/src/main/java/org/keycloak/models/utils/RepresentationToModel.java",
+    "line": 136
+   },
+   "metric": null,
+   "label": "measurement_effect",
+   "reason": "co-change finding: the history window moved (12 months before A vs A..B), not necessarily the code",
+   "evidence": [
+    {
+     "file": "server-spi-private/src/main/java/org/keycloak/models/utils/RepresentationToModel.java",
+     "line": 136,
+     "rev": "A",
+     "why": "changed together 3x, no import either way"
+    }
+   ]
+  },
+  {
+   "kind": "modularity_violation",
+   "file_at_a": "server-spi-private/src/main/java/org/keycloak/models/utils/RepresentationToModel.java|services/src/main/java/org/keycloak/services/clienttype/client/TypeAwareClientModelDelegate.java",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "Hidden coupling: RepresentationToModel.java <-> TypeAwareClientModelDelegate.java",
+    "why": "changed together 4x, no import either way",
+    "file": "server-spi-private/src/main/java/org/keycloak/models/utils/RepresentationToModel.java",
+    "line": 136
+   },
+   "metric": null,
+   "label": "measurement_effect",
+   "reason": "co-change finding: the history window moved (12 months before A vs A..B), not necessarily the code",
+   "evidence": [
+    {
+     "file": "server-spi-private/src/main/java/org/keycloak/models/utils/RepresentationToModel.java",
+     "line": 136,
+     "rev": "A",
+     "why": "changed together 4x, no import either way"
+    }
+   ]
+  },
+  {
+   "kind": "modularity_violation",
+   "file_at_a": "server-spi-private/src/main/java/org/keycloak/models/utils/RepresentationToModel.java|services/src/main/java/org/keycloak/services/clienttype/client/TypedClientAttribute.java",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "Hidden coupling: RepresentationToModel.java <-> TypedClientAttribute.java",
+    "why": "changed together 3x, no import either way",
+    "file": "server-spi-private/src/main/java/org/keycloak/models/utils/RepresentationToModel.java",
+    "line": 136
+   },
+   "metric": null,
+   "label": "measurement_effect",
+   "reason": "co-change finding: the history window moved (12 months before A vs A..B), not necessarily the code",
+   "evidence": [
+    {
+     "file": "server-spi-private/src/main/java/org/keycloak/models/utils/RepresentationToModel.java",
+     "line": 136,
+     "rev": "A",
+     "why": "changed together 3x, no import either way"
+    }
+   ]
+  },
+  {
+   "kind": "modularity_violation",
+   "file_at_a": "server-spi-private/src/main/java/org/keycloak/models/utils/RepresentationToModel.java|services/src/main/java/org/keycloak/services/clienttype/impl/DefaultClientType.java",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "Hidden coupling: RepresentationToModel.java <-> DefaultClientType.java",
+    "why": "changed together 4x, no import either way",
+    "file": "server-spi-private/src/main/java/org/keycloak/models/utils/RepresentationToModel.java",
+    "line": 136
+   },
+   "metric": null,
+   "label": "measurement_effect",
+   "reason": "co-change finding: the history window moved (12 months before A vs A..B), not necessarily the code",
+   "evidence": [
+    {
+     "file": "server-spi-private/src/main/java/org/keycloak/models/utils/RepresentationToModel.java",
+     "line": 136,
+     "rev": "A",
+     "why": "changed together 4x, no import either way"
+    }
+   ]
+  },
+  {
+   "kind": "modularity_violation",
+   "file_at_a": "server-spi-private/src/main/java/org/keycloak/models/utils/RepresentationToModel.java|services/src/main/java/org/keycloak/services/clienttype/impl/DefaultClientTypeProvider.java",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "Hidden coupling: RepresentationToModel.java <-> DefaultClientTypeProvider.java",
+    "why": "changed together 4x, no import either way",
+    "file": "server-spi-private/src/main/java/org/keycloak/models/utils/RepresentationToModel.java",
+    "line": 136
+   },
+   "metric": null,
+   "label": "measurement_effect",
+   "reason": "co-change finding: the history window moved (12 months before A vs A..B), not necessarily the code",
+   "evidence": [
+    {
+     "file": "server-spi-private/src/main/java/org/keycloak/models/utils/RepresentationToModel.java",
+     "line": 136,
+     "rev": "A",
+     "why": "changed together 4x, no import either way"
+    }
+   ]
+  },
+  {
+   "kind": "modularity_violation",
+   "file_at_a": "server-spi/src/main/java/org/keycloak/models/OrganizationDomainModel.java|services/src/main/java/org/keycloak/organization/admin/resource/OrganizationResource.java",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "Hidden coupling: OrganizationDomainModel.java <-> OrganizationResource.java",
+    "why": "changed together 4x, no import either way",
+    "file": "server-spi/src/main/java/org/keycloak/models/OrganizationDomainModel.java",
+    "line": 27
+   },
+   "metric": null,
+   "label": "measurement_effect",
+   "reason": "co-change finding: the history window moved (12 months before A vs A..B), not necessarily the code",
+   "evidence": [
+    {
+     "file": "server-spi/src/main/java/org/keycloak/models/OrganizationDomainModel.java",
+     "line": 27,
+     "rev": "A",
+     "why": "changed together 4x, no import either way"
+    }
+   ]
+  },
+  {
+   "kind": "modularity_violation",
+   "file_at_a": "services/src/main/java/org/keycloak/authentication/actiontoken/inviteorg/InviteOrgActionTokenHandler.java|services/src/main/java/org/keycloak/organization/admin/resource/OrganizationInvitationResource.java",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "Hidden coupling: InviteOrgActionTokenHandler.java <-> OrganizationInvitationResource.java",
+    "why": "changed together 5x, no import either way",
+    "file": "services/src/main/java/org/keycloak/authentication/actiontoken/inviteorg/InviteOrgActionTokenHandler.java",
+    "line": 52
+   },
+   "metric": null,
+   "label": "measurement_effect",
+   "reason": "co-change finding: the history window moved (12 months before A vs A..B), not necessarily the code",
+   "evidence": [
+    {
+     "file": "services/src/main/java/org/keycloak/authentication/actiontoken/inviteorg/InviteOrgActionTokenHandler.java",
+     "line": 52,
+     "rev": "A",
+     "why": "changed together 5x, no import either way"
+    }
+   ]
+  },
+  {
+   "kind": "modularity_violation",
+   "file_at_a": "services/src/main/java/org/keycloak/authentication/authenticators/browser/CookieAuthenticator.java|services/src/main/java/org/keycloak/organization/authentication/authenticators/browser/OrganizationAuthenticator.java",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "Hidden coupling: CookieAuthenticator.java <-> OrganizationAuthenticator.java",
+    "why": "changed together 3x, no import either way",
+    "file": "services/src/main/java/org/keycloak/authentication/authenticators/browser/CookieAuthenticator.java",
+    "line": 40
+   },
+   "metric": null,
+   "label": "measurement_effect",
+   "reason": "co-change finding: the history window moved (12 months before A vs A..B), not necessarily the code",
+   "evidence": [
+    {
+     "file": "services/src/main/java/org/keycloak/authentication/authenticators/browser/CookieAuthenticator.java",
+     "line": 40,
+     "rev": "A",
+     "why": "changed together 3x, no import either way"
+    }
+   ]
+  },
+  {
+   "kind": "modularity_violation",
+   "file_at_a": "services/src/main/java/org/keycloak/authentication/authenticators/browser/UsernameForm.java|services/src/main/java/org/keycloak/forms/login/freemarker/model/IdentityProviderBean.java",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "Hidden coupling: UsernameForm.java <-> IdentityProviderBean.java",
+    "why": "changed together 3x, no import either way",
+    "file": "services/src/main/java/org/keycloak/authentication/authenticators/browser/UsernameForm.java",
+    "line": 35
+   },
+   "metric": null,
+   "label": "measurement_effect",
+   "reason": "co-change finding: the history window moved (12 months before A vs A..B), not necessarily the code",
+   "evidence": [
+    {
+     "file": "services/src/main/java/org/keycloak/authentication/authenticators/browser/UsernameForm.java",
+     "line": 35,
+     "rev": "A",
+     "why": "changed together 3x, no import either way"
+    }
+   ]
+  },
+  {
+   "kind": "modularity_violation",
+   "file_at_a": "services/src/main/java/org/keycloak/authorization/authorization/AuthorizationTokenService.java|services/src/main/java/org/keycloak/protocol/oidc/grants/ClientCredentialsGrantType.java",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "Hidden coupling: AuthorizationTokenService.java <-> ClientCredentialsGrantType.java",
+    "why": "changed together 3x, no import either way",
+    "file": "services/src/main/java/org/keycloak/authorization/authorization/AuthorizationTokenService.java",
+    "line": 106
+   },
+   "metric": null,
+   "label": "measurement_effect",
+   "reason": "co-change finding: the history window moved (12 months before A vs A..B), not necessarily the code",
+   "evidence": [
+    {
+     "file": "services/src/main/java/org/keycloak/authorization/authorization/AuthorizationTokenService.java",
+     "line": 106,
+     "rev": "A",
+     "why": "changed together 3x, no import either way"
+    }
+   ]
+  },
+  {
+   "kind": "modularity_violation",
+   "file_at_a": "services/src/main/java/org/keycloak/broker/saml/SAMLIdentityProviderFactory.java|services/src/main/java/org/keycloak/organization/forms/login/freemarker/model/OrganizationAwareIdentityProviderBean.java",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "Hidden coupling: SAMLIdentityProviderFactory.java <-> OrganizationAwareIdentityProviderBean.java",
+    "why": "changed together 3x, no import either way",
+    "file": "services/src/main/java/org/keycloak/broker/saml/SAMLIdentityProviderFactory.java",
+    "line": 48
+   },
+   "metric": null,
+   "label": "measurement_effect",
+   "reason": "co-change finding: the history window moved (12 months before A vs A..B), not necessarily the code",
+   "evidence": [
+    {
+     "file": "services/src/main/java/org/keycloak/broker/saml/SAMLIdentityProviderFactory.java",
+     "line": 48,
+     "rev": "A",
+     "why": "changed together 3x, no import either way"
+    }
+   ]
+  },
+  {
+   "kind": "modularity_violation",
+   "file_at_a": "services/src/main/java/org/keycloak/email/freemarker/FreeMarkerEmailTemplateProvider.java|services/src/main/java/org/keycloak/organization/admin/resource/OrganizationMemberResource.java",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "Hidden coupling: FreeMarkerEmailTemplateProvider.java <-> OrganizationMemberResource.java",
+    "why": "changed together 4x, no import either way",
+    "file": "services/src/main/java/org/keycloak/email/freemarker/FreeMarkerEmailTemplateProvider.java",
+    "line": 54
+   },
+   "metric": null,
+   "label": "measurement_effect",
+   "reason": "co-change finding: the history window moved (12 months before A vs A..B), not necessarily the code",
+   "evidence": [
+    {
+     "file": "services/src/main/java/org/keycloak/email/freemarker/FreeMarkerEmailTemplateProvider.java",
+     "line": 54,
+     "rev": "A",
+     "why": "changed together 4x, no import either way"
+    }
+   ]
+  },
+  {
+   "kind": "modularity_violation",
+   "file_at_a": "services/src/main/java/org/keycloak/protocol/docker/DockerAuthV2Protocol.java|services/src/main/java/org/keycloak/services/managers/AuthenticationManager.java",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "Hidden coupling: DockerAuthV2Protocol.java <-> AuthenticationManager.java",
+    "why": "changed together 3x, no import either way",
+    "file": "services/src/main/java/org/keycloak/protocol/docker/DockerAuthV2Protocol.java",
+    "line": 34
+   },
+   "metric": null,
+   "label": "measurement_effect",
+   "reason": "co-change finding: the history window moved (12 months before A vs A..B), not necessarily the code",
+   "evidence": [
+    {
+     "file": "services/src/main/java/org/keycloak/protocol/docker/DockerAuthV2Protocol.java",
+     "line": 34,
+     "rev": "A",
+     "why": "changed together 3x, no import either way"
+    }
+   ]
+  },
+  {
+   "kind": "modularity_violation",
+   "file_at_a": "services/src/main/java/org/keycloak/protocol/saml/SamlProtocol.java|services/src/main/java/org/keycloak/services/managers/AuthenticationManager.java",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "Hidden coupling: SamlProtocol.java <-> AuthenticationManager.java",
+    "why": "changed together 3x, no import either way",
+    "file": "services/src/main/java/org/keycloak/protocol/saml/SamlProtocol.java",
+    "line": 122
+   },
+   "metric": null,
+   "label": "measurement_effect",
+   "reason": "co-change finding: the history window moved (12 months before A vs A..B), not necessarily the code",
+   "evidence": [
+    {
+     "file": "services/src/main/java/org/keycloak/protocol/saml/SamlProtocol.java",
+     "line": 122,
+     "rev": "A",
+     "why": "changed together 3x, no import either way"
+    }
+   ]
+  },
+  {
+   "kind": "unstable_interface",
+   "file_at_a": "core/src/main/java/org/keycloak/representations/idm/OrganizationRepresentation.java",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "Unstable interface: OrganizationRepresentation.java",
+    "why": "13 dependents, 6 change with it",
+    "file": "core/src/main/java/org/keycloak/representations/idm/OrganizationRepresentation.java",
+    "line": 28
+   },
+   "metric": null,
+   "label": "measurement_effect",
+   "reason": "co-change finding: the history window moved (12 months before A vs A..B), not necessarily the code",
+   "evidence": [
+    {
+     "file": "core/src/main/java/org/keycloak/representations/idm/OrganizationRepresentation.java",
+     "line": 28,
+     "rev": "A",
+     "why": "13 dependents, 6 change with it"
+    }
+   ]
+  },
+  {
+   "kind": "unstable_interface",
+   "file_at_a": "js/libs/ui-shared/src/context/KeycloakContext.tsx",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "Unstable interface: KeycloakContext.tsx",
+    "why": "38 dependents, 6 change with it",
+    "file": "js/libs/ui-shared/src/context/KeycloakContext.tsx",
+    "line": 17
+   },
+   "metric": null,
+   "label": "measurement_effect",
+   "reason": "co-change finding: the history window moved (12 months before A vs A..B), not necessarily the code",
+   "evidence": [
+    {
+     "file": "js/libs/ui-shared/src/context/KeycloakContext.tsx",
+     "line": 17,
+     "rev": "A",
+     "why": "38 dependents, 6 change with it"
+    }
+   ]
+  },
+  {
+   "kind": "unstable_interface",
+   "file_at_a": "model/infinispan/src/main/java/org/keycloak/infinispan/util/InfinispanUtils.java",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "Unstable interface: InfinispanUtils.java",
+    "why": "18 dependents, 14 change with it",
+    "file": "model/infinispan/src/main/java/org/keycloak/infinispan/util/InfinispanUtils.java",
+    "line": 29
+   },
+   "metric": null,
+   "label": "measurement_effect",
+   "reason": "co-change finding: the history window moved (12 months before A vs A..B), not necessarily the code",
+   "evidence": [
+    {
+     "file": "model/infinispan/src/main/java/org/keycloak/infinispan/util/InfinispanUtils.java",
+     "line": 29,
+     "rev": "A",
+     "why": "18 dependents, 14 change with it"
+    }
+   ]
+  },
+  {
+   "kind": "unstable_interface",
+   "file_at_a": "model/infinispan/src/main/java/org/keycloak/marshalling/Marshalling.java",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "Unstable interface: Marshalling.java",
+    "why": "81 dependents, 6 change with it",
+    "file": "model/infinispan/src/main/java/org/keycloak/marshalling/Marshalling.java",
+    "line": 44
+   },
+   "metric": null,
+   "label": "measurement_effect",
+   "reason": "co-change finding: the history window moved (12 months before A vs A..B), not necessarily the code",
+   "evidence": [
+    {
+     "file": "model/infinispan/src/main/java/org/keycloak/marshalling/Marshalling.java",
+     "line": 44,
+     "rev": "A",
+     "why": "81 dependents, 6 change with it"
+    }
+   ]
+  },
+  {
+   "kind": "unstable_interface",
+   "file_at_a": "model/infinispan/src/main/java/org/keycloak/models/sessions/infinispan/changes/SessionUpdateTask.java",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "Unstable interface: SessionUpdateTask.java",
+    "why": "20 dependents, 10 change with it",
+    "file": "model/infinispan/src/main/java/org/keycloak/models/sessions/infinispan/changes/SessionUpdateTask.java",
+    "line": 25
+   },
+   "metric": null,
+   "label": "measurement_effect",
+   "reason": "co-change finding: the history window moved (12 months before A vs A..B), not necessarily the code",
+   "evidence": [
+    {
+     "file": "model/infinispan/src/main/java/org/keycloak/models/sessions/infinispan/changes/SessionUpdateTask.java",
+     "line": 25,
+     "rev": "A",
+     "why": "20 dependents, 10 change with it"
+    }
+   ]
+  },
+  {
+   "kind": "unstable_interface",
+   "file_at_a": "model/infinispan/src/main/java/org/keycloak/models/sessions/infinispan/entities/AuthenticatedClientSessionEntity.java",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "Unstable interface: AuthenticatedClientSessionEntity.java",
+    "why": "12 dependents, 6 change with it",
+    "file": "model/infinispan/src/main/java/org/keycloak/models/sessions/infinispan/entities/AuthenticatedClientSessionEntity.java",
+    "line": 42
+   },
+   "metric": null,
+   "label": "measurement_effect",
+   "reason": "co-change finding: the history window moved (12 months before A vs A..B), not necessarily the code",
+   "evidence": [
+    {
+     "file": "model/infinispan/src/main/java/org/keycloak/models/sessions/infinispan/entities/AuthenticatedClientSessionEntity.java",
+     "line": 42,
+     "rev": "A",
+     "why": "12 dependents, 6 change with it"
+    }
+   ]
+  },
+  {
+   "kind": "unstable_interface",
+   "file_at_a": "server-spi-private/src/main/java/org/keycloak/authorization/AdminPermissionsSchema.java",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "Unstable interface: AdminPermissionsSchema.java",
+    "why": "18 dependents, 7 change with it",
+    "file": "server-spi-private/src/main/java/org/keycloak/authorization/AdminPermissionsSchema.java",
+    "line": 52
+   },
+   "metric": null,
+   "label": "measurement_effect",
+   "reason": "co-change finding: the history window moved (12 months before A vs A..B), not necessarily the code",
+   "evidence": [
+    {
+     "file": "server-spi-private/src/main/java/org/keycloak/authorization/AdminPermissionsSchema.java",
+     "line": 52,
+     "rev": "A",
+     "why": "18 dependents, 7 change with it"
+    }
+   ]
+  },
+  {
+   "kind": "unstable_interface",
+   "file_at_a": "server-spi-private/src/main/java/org/keycloak/protocol/LoginProtocol.java",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "Unstable interface: LoginProtocol.java",
+    "why": "30 dependents, 7 change with it",
+    "file": "server-spi-private/src/main/java/org/keycloak/protocol/LoginProtocol.java",
+    "line": 38
+   },
+   "metric": null,
+   "label": "measurement_effect",
+   "reason": "co-change finding: the history window moved (12 months before A vs A..B), not necessarily the code",
+   "evidence": [
+    {
+     "file": "server-spi-private/src/main/java/org/keycloak/protocol/LoginProtocol.java",
+     "line": 38,
+     "rev": "A",
+     "why": "30 dependents, 7 change with it"
+    }
+   ]
+  },
+  {
+   "kind": "unstable_interface",
+   "file_at_a": "services/src/main/java/org/keycloak/protocol/oid4vc/issuance/credentialbuilder/CredentialBody.java",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "Unstable interface: CredentialBody.java",
+    "why": "10 dependents, 5 change with it",
+    "file": "services/src/main/java/org/keycloak/protocol/oid4vc/issuance/credentialbuilder/CredentialBody.java",
+    "line": 27
+   },
+   "metric": null,
+   "label": "measurement_effect",
+   "reason": "co-change finding: the history window moved (12 months before A vs A..B), not necessarily the code",
+   "evidence": [
+    {
+     "file": "services/src/main/java/org/keycloak/protocol/oid4vc/issuance/credentialbuilder/CredentialBody.java",
+     "line": 27,
+     "rev": "A",
+     "why": "10 dependents, 5 change with it"
+    }
+   ]
+  },
+  {
+   "kind": "unstable_interface",
+   "file_at_a": "services/src/main/java/org/keycloak/protocol/oid4vc/issuance/credentialbuilder/CredentialBuilder.java",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "Unstable interface: CredentialBuilder.java",
+    "why": "10 dependents, 5 change with it",
+    "file": "services/src/main/java/org/keycloak/protocol/oid4vc/issuance/credentialbuilder/CredentialBuilder.java",
+    "line": 24
+   },
+   "metric": null,
+   "label": "measurement_effect",
+   "reason": "co-change finding: the history window moved (12 months before A vs A..B), not necessarily the code",
+   "evidence": [
+    {
+     "file": "services/src/main/java/org/keycloak/protocol/oid4vc/issuance/credentialbuilder/CredentialBuilder.java",
+     "line": 24,
+     "rev": "A",
+     "why": "10 dependents, 5 change with it"
+    }
+   ]
+  },
+  {
+   "kind": "unstable_interface",
+   "file_at_a": "services/src/main/java/org/keycloak/services/resources/LoginActionsService.java",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "Unstable interface: LoginActionsService.java",
+    "why": "17 dependents, 7 change with it",
+    "file": "services/src/main/java/org/keycloak/services/resources/LoginActionsService.java",
+    "line": 122
+   },
+   "metric": null,
+   "label": "measurement_effect",
+   "reason": "co-change finding: the history window moved (12 months before A vs A..B), not necessarily the code",
+   "evidence": [
+    {
+     "file": "services/src/main/java/org/keycloak/services/resources/LoginActionsService.java",
+     "line": 122,
+     "rev": "A",
+     "why": "17 dependents, 7 change with it"
+    }
+   ]
+  },
+  {
+   "kind": "unstable_interface",
+   "file_at_a": "services/src/main/java/org/keycloak/services/util/DefaultClientSessionContext.java",
+   "file_at_b": null,
+   "finding_at_a": {
+    "title": "Unstable interface: DefaultClientSessionContext.java",
+    "why": "12 dependents, 5 change with it",
+    "file": "services/src/main/java/org/keycloak/services/util/DefaultClientSessionContext.java",
+    "line": 55
+   },
+   "metric": null,
+   "label": "measurement_effect",
+   "reason": "co-change finding: the history window moved (12 months before A vs A..B), not necessarily the code",
+   "evidence": [
+    {
+     "file": "services/src/main/java/org/keycloak/services/util/DefaultClientSessionContext.java",
+     "line": 55,
+     "rev": "A",
+     "why": "12 dependents, 5 change with it"
+    }
+   ]
+  },
+  {
+   "kind": "god_class",
+   "file_at_a": "model/jpa/src/main/java/org/keycloak/connections/jpa/DefaultJpaConnectionProviderFactory.java",
+   "file_at_b": "testsuite/integration-arquillian/servers/auth-server/services/testsuite-providers/src/main/java/org/keycloak/connections/jpa/DefaultJpaConnectionProviderFactory.java",
+   "finding_at_a": {
+    "title": "God class: DefaultJpaConnectionProviderFactory.java",
+    "why": "WMC 72, fan-out 23",
+    "file": "model/jpa/src/main/java/org/keycloak/connections/jpa/DefaultJpaConnectionProviderFactory.java",
+    "line": 1
+   },
+   "metric": "wmc",
+   "label": "renamed",
+   "reason": "finding persists at B under testsuite/integration-arquillian/servers/auth-server/services/testsuite-providers/src/main/java/org/keycloak/connections/jpa/DefaultJpaConnectionProviderFactory.java",
+   "evidence": [
+    {
+     "file": "testsuite/integration-arquillian/servers/auth-server/services/testsuite-providers/src/main/java/org/keycloak/connections/jpa/DefaultJpaConnectionProviderFactory.java",
+     "line": 1,
+     "rev": "B",
+     "why": "renamed"
+    }
+   ]
+  },
+  {
+   "kind": "god_class",
+   "file_at_a": "server-spi-private/src/main/java/org/keycloak/authorization/AdminPermissionsSchema.java",
+   "file_at_b": "server-spi-private/src/main/java/org/keycloak/authorization/fgap/AdminPermissionsSchema.java",
+   "finding_at_a": {
+    "title": "God class: AdminPermissionsSchema.java",
+    "why": "WMC 67, fan-out 27",
+    "file": "server-spi-private/src/main/java/org/keycloak/authorization/AdminPermissionsSchema.java",
+    "line": 1
+   },
+   "metric": "wmc",
+   "label": "renamed",
+   "reason": "finding persists at B under server-spi-private/src/main/java/org/keycloak/authorization/fgap/AdminPermissionsSchema.java",
+   "evidence": [
+    {
+     "file": "server-spi-private/src/main/java/org/keycloak/authorization/fgap/AdminPermissionsSchema.java",
+     "line": 1,
+     "rev": "B",
+     "why": "renamed"
+    }
+   ]
+  },
+  {
+   "kind": "god_class",
+   "file_at_a": "services/src/main/java/org/keycloak/services/resources/admin/permissions/ClientPermissions.java",
+   "file_at_b": "services/src/main/java/org/keycloak/services/resources/admin/fgap/ClientPermissions.java",
+   "finding_at_a": {
+    "title": "God class: ClientPermissions.java",
+    "why": "WMC 158, fan-out 23",
+    "file": "services/src/main/java/org/keycloak/services/resources/admin/permissions/ClientPermissions.java",
+    "line": 1
+   },
+   "metric": "wmc",
+   "label": "renamed",
+   "reason": "finding persists at B under services/src/main/java/org/keycloak/services/resources/admin/fgap/ClientPermissions.java",
+   "evidence": [
+    {
+     "file": "services/src/main/java/org/keycloak/services/resources/admin/fgap/ClientPermissions.java",
+     "line": 1,
+     "rev": "B",
+     "why": "renamed"
+    }
+   ]
+  },
+  {
+   "kind": "god_class",
+   "file_at_a": "services/src/main/java/org/keycloak/services/resources/admin/permissions/GroupPermissions.java",
+   "file_at_b": "services/src/main/java/org/keycloak/services/resources/admin/fgap/GroupPermissions.java",
+   "finding_at_a": {
+    "title": "God class: GroupPermissions.java",
+    "why": "WMC 98, fan-out 17",
+    "file": "services/src/main/java/org/keycloak/services/resources/admin/permissions/GroupPermissions.java",
+    "line": 1
+   },
+   "metric": "wmc",
+   "label": "renamed",
+   "reason": "finding persists at B under services/src/main/java/org/keycloak/services/resources/admin/fgap/GroupPermissions.java",
+   "evidence": [
+    {
+     "file": "services/src/main/java/org/keycloak/services/resources/admin/fgap/GroupPermissions.java",
+     "line": 1,
+     "rev": "B",
+     "why": "renamed"
+    }
+   ]
+  },
+  {
+   "kind": "god_class",
+   "file_at_a": "services/src/main/java/org/keycloak/services/resources/admin/permissions/MgmtPermissions.java",
+   "file_at_b": "services/src/main/java/org/keycloak/services/resources/admin/fgap/MgmtPermissions.java",
+   "finding_at_a": {
+    "title": "God class: MgmtPermissions.java",
+    "why": "WMC 81, fan-out 42",
+    "file": "services/src/main/java/org/keycloak/services/resources/admin/permissions/MgmtPermissions.java",
+    "line": 1
+   },
+   "metric": "wmc",
+   "label": "renamed",
+   "reason": "finding persists at B under services/src/main/java/org/keycloak/services/resources/admin/fgap/MgmtPermissions.java",
+   "evidence": [
+    {
+     "file": "services/src/main/java/org/keycloak/services/resources/admin/fgap/MgmtPermissions.java",
+     "line": 1,
+     "rev": "B",
+     "why": "renamed"
+    }
+   ]
+  },
+  {
+   "kind": "god_class",
+   "file_at_a": "services/src/main/java/org/keycloak/services/resources/admin/permissions/RolePermissions.java",
+   "file_at_b": "services/src/main/java/org/keycloak/services/resources/admin/fgap/RolePermissions.java",
+   "finding_at_a": {
+    "title": "God class: RolePermissions.java",
+    "why": "WMC 159, fan-out 21",
+    "file": "services/src/main/java/org/keycloak/services/resources/admin/permissions/RolePermissions.java",
+    "line": 1
+   },
+   "metric": "wmc",
+   "label": "renamed",
+   "reason": "finding persists at B under services/src/main/java/org/keycloak/services/resources/admin/fgap/RolePermissions.java",
+   "evidence": [
+    {
+     "file": "services/src/main/java/org/keycloak/services/resources/admin/fgap/RolePermissions.java",
+     "line": 1,
+     "rev": "B",
+     "why": "renamed"
+    }
+   ]
+  },
+  {
+   "kind": "god_class",
+   "file_at_a": "services/src/main/java/org/keycloak/services/resources/admin/permissions/UserPermissions.java",
+   "file_at_b": "services/src/main/java/org/keycloak/services/resources/admin/fgap/UserPermissions.java",
+   "finding_at_a": {
+    "title": "God class: UserPermissions.java",
+    "why": "WMC 108, fan-out 25",
+    "file": "services/src/main/java/org/keycloak/services/resources/admin/permissions/UserPermissions.java",
+    "line": 1
+   },
+   "metric": "wmc",
+   "label": "renamed",
+   "reason": "finding persists at B under services/src/main/java/org/keycloak/services/resources/admin/fgap/UserPermissions.java",
+   "evidence": [
+    {
+     "file": "services/src/main/java/org/keycloak/services/resources/admin/fgap/UserPermissions.java",
+     "line": 1,
+     "rev": "B",
+     "why": "renamed"
+    }
+   ]
+  }
+ ]
+}

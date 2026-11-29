@@ -1,0 +1,1401 @@
+{
+ "open_prs": {
+  "55319": {
+   "created": "2026-11-18",
+   "files": [
+    "docs/documentation/upgrading/topics/changes/changes-27_0_0.adoc",
+    "model/infinispan/src/main/java/org/keycloak/models/sessions/infinispan/PersistentUserSessionProvider.java",
+    "model/infinispan/src/main/java/org/keycloak/models/sessions/infinispan/remote/RemoteUserSessionProvider.java",
+    "model/jpa/src/main/java/org/keycloak/models/jpa/session/JpaUserSessionPersisterProvider.java",
+    "model/jpa/src/main/java/org/keycloak/models/jpa/session/PersistentClientSessionEntity.java",
+    "model/jpa/src/main/java/org/keycloak/models/jpa/session/PersistentUserSessionEntity.java",
+    "model/jpa/src/main/resources/META-INF/queries-mariadb.properties",
+    "model/jpa/src/main/resources/META-INF/queries-mysql.properties",
+    "model/storage-private/src/main/java/org/keycloak/models/session/DisabledUserSessionPersisterProvider.java",
+    "model/storage-private/src/main/java/org/keycloak/models/session/UserSessionPersisterProvider.java",
+    "testsuite/model/src/test/java/org/keycloak/testsuite/model/session/UserSessionPersisterProviderTest.java",
+    "testsuite/model/src/test/java/org/keycloak/testsuite/model/session/UserSessionProviderOfflineModelTest.java",
+    "testsuite/utils/src/main/java/org/keycloak/testsuite/util/cli/LoadPersistentSessionsCommand.java",
+    "testsuite/utils/src/main/java/org/keycloak/testsuite/util/cli/TestsuiteCLI.java"
+   ],
+   "title": "Removed unused UserSessionPersisterProvider#loadUserSessionsStream for startup and the 25.0.0 session migration"
+  },
+  "55320": {
+   "created": "2026-11-18",
+   "files": [
+    "themes/src/main/resources/theme/keycloak.v2/login/theme.properties"
+   ],
+   "title": "Button styling and action spacing inconsistencies in keycloak.v2 (26.8)"
+  },
+  "55323": {
+   "created": "2026-11-18",
+   "files": [
+    "federation/ldap/src/main/java/org/keycloak/storage/ldap/idm/store/ldap/LDAPOperationManager.java",
+    "federation/ldap/src/test/java/org/keycloak/storage/ldap/idm/store/ldap/LDAPOperationManagerFailoverTest.java"
+   ],
+   "title": "Restore LDAP connection URL failover for user authentication"
+  },
+  "55329": {
+   "created": "2026-11-18",
+   "files": [
+    "docs/documentation/server_admin/topics/identity-broker/saml.adoc"
+   ],
+   "title": "Document SAML identity provider metadata key cache settings"
+  },
+  "55331": {
+   "created": "2026-11-18",
+   "files": [
+    "docs/documentation/server_admin/topics/identity-broker/saml.adoc",
+    "docs/documentation/upgrading/topics/changes/changes-27_0_0.adoc",
+    "saml-core/src/main/java/org/keycloak/saml/processing/core/saml/v2/util/SAMLMetadataUtil.java",
+    "services/src/main/java/org/keycloak/broker/saml/SAMLEndpoint.java",
+    "services/src/main/java/org/keycloak/broker/saml/SAMLIdentityProvider.java",
+    "services/src/main/java/org/keycloak/protocol/saml/SamlAbstractMetadataPublicKeyLoader.java",
+    "services/src/main/java/org/keycloak/protocol/saml/SamlMetadataPublicKeyLoader.java",
+    "services/src/test/java/org/keycloak/protocol/saml/SamlMetadataKeyLocatorTest.java",
+    "tests/base/src/test/java/org/keycloak/tests/broker/saml/SamlBrokerMetadataEntityIdTest.java"
+   ],
+   "title": "Match SAML identity provider metadata to the configured entity ID"
+  },
+  "55333": {
+   "created": "2026-11-18",
+   "files": [
+    "js/apps/admin-ui/src/groups/GroupTable.tsx",
+    "js/apps/admin-ui/src/groups/GroupsSection.css",
+    "js/apps/admin-ui/src/groups/components/GroupTree.tsx",
+    "js/apps/admin-ui/test/groups/list.spec.ts"
+   ],
+   "title": "Preserve consecutive spaces in admin group names (#50004)"
+  },
+  "55337": {
+   "created": "2026-11-19",
+   "files": [
+    "docs/documentation/release_notes/topics/27_0_0.adoc",
+    "docs/documentation/server_admin/topics/identity-broker/saml.adoc",
+    "js/apps/admin-ui/maven-resources/theme/keycloak.v2/admin/messages/messages_en.properties",
+    "js/apps/admin-ui/src/identity-providers/add/DescriptorSettings.tsx",
+    "js/apps/admin-ui/test/identity-providers/saml-metadata-signature.spec.ts",
+    "saml-core/src/main/java/org/keycloak/saml/processing/core/saml/v2/util/SAMLMetadataUtil.java",
+    "saml-core/src/test/java/org/keycloak/saml/processing/core/saml/v2/util/SAMLMetadataUtilTest.java",
+    "services/src/main/java/org/keycloak/broker/saml/SAMLEndpoint.java",
+    "services/src/main/java/org/keycloak/broker/saml/SAMLIdentityProvider.java",
+    "services/src/main/java/org/keycloak/broker/saml/SAMLIdentityProviderConfig.java",
+    "services/src/main/java/org/keycloak/protocol/saml/SamlAbstractMetadataPublicKeyLoader.java",
+    "services/src/main/java/org/keycloak/protocol/saml/SamlMetadataPublicKeyLoader.java",
+    "services/src/test/java/org/keycloak/protocol/saml/SamlMetadataKeyLocatorTest.java",
+    "tests/base/src/test/java/org/keycloak/tests/broker/saml/KcSamlMetadataSignatureBrokerTest.java"
+   ],
+   "title": "Support optional signature validation for SAML identity provider metadata"
+  },
+  "55338": {
+   "created": "2026-11-19",
+   "files": [
+    "docs/documentation/server_admin/topics/identity-broker/saml.adoc",
+    "docs/documentation/upgrading/topics/changes/changes-27_0_0.adoc",
+    "model/infinispan/src/main/java/org/keycloak/keys/infinispan/InfinispanPublicKeyStorageProvider.java",
+    "model/infinispan/src/main/java/org/keycloak/keys/infinispan/InfinispanPublicKeyStorageProviderFactory.java",
+    "model/infinispan/src/test/java/org/keycloak/keys/infinispan/InfinispanKeyStorageProviderTest.java",
+    "server-spi-private/src/main/java/org/keycloak/keys/PublicKeyStorageProvider.java",
+    "services/src/main/java/org/keycloak/broker/saml/SAMLEndpoint.java",
+    "services/src/main/java/org/keycloak/protocol/saml/SamlMetadataKeyLocator.java",
+    "services/src/test/java/org/keycloak/protocol/saml/SamlMetadataKeyLocatorTest.java",
+    "tests/base/src/test/java/org/keycloak/tests/broker/saml/SamlBrokerMetadataKeysReloadTest.java",
+    "testsuite/integration-arquillian/tests/base/src/test/java/org/keycloak/testsuite/broker/KcSamlMetadataSignedBrokerTest.java"
+   ],
+   "title": "Reload SAML identity provider metadata keys in the background"
+  },
+  "55342": {
+   "created": "2026-11-19",
+   "files": [
+    "common/src/main/java/org/keycloak/common/Profile.java",
+    "docs/documentation/server_admin/topics/scim/managing-groups.adoc",
+    "docs/documentation/server_admin/topics/scim/managing-users.adoc",
+    "model/jpa/src/main/java/org/keycloak/models/jpa/entities/ScimGroupOwnerEntity.java",
+    "model/jpa/src/main/resources/META-INF/jpa-changelog-27.0.0.xml",
+    "scim/core/src/main/java/org/keycloak/scim/protocol/ForbiddenException.java",
+    "scim/core/src/main/java/org/keycloak/scim/resource/spi/BaseResourceTypeProvider.java",
+    "scim/core/src/main/java/org/keycloak/scim/resource/spi/ScimResourceTypeProvider.java",
+    "scim/model/src/main/java/org/keycloak/scim/model/group/GroupCoreModelSchema.java",
+    "scim/model/src/main/java/org/keycloak/scim/model/group/GroupOwnership.java",
+    "scim/model/src/main/java/org/keycloak/scim/model/group/GroupResourceTypeProvider.java",
+    "scim/model/src/main/java/org/keycloak/scim/model/user/UserCoreModelSchema.java",
+    "scim/services/src/main/java/org/keycloak/scim/services/Error.java",
+    "scim/services/src/main/java/org/keycloak/scim/services/ScimResourceTypeResource.java",
+    "scim/tests/base/src/test/java/org/keycloak/tests/scim/tck/GroupOwnershipAttributeOffRealmConfig.java",
+    "scim/tests/base/src/test/java/org/keycloak/tests/scim/tck/GroupOwnershipAttributeOffTest.java",
+    "scim/tests/base/src/test/java/org/keycloak/tests/scim/tck/GroupOwnershipBoundaryTest.java",
+    "scim/tests/base/src/test/java/org/keycloak/tests/scim/tck/GroupOwnershipFeatureOffTest.java",
+    "scim/tests/base/src/test/java/org/keycloak/tests/scim/tck/GroupOwnershipOffChecks.java",
+    "scim/tests/base/src/test/java/org/keycloak/tests/scim/tck/GroupOwnershipRealmConfig.java",
+    "scim/tests/base/src/test/java/org/keycloak/tests/scim/tck/GroupOwnershipServerConfig.java",
+    "scim/tests/base/src/test/java/org/keycloak/tests/scim/tck/GroupOwnershipSupport.java",
+    "scim/tests/base/src/test/java/org/keycloak/tests/scim/tck/GroupOwnershipTest.java"
+   ],
+   "title": "Accept a SCIM group PUT with members from the SCIM client that owns the group"
+  },
+  "55343": {
+   "created": "2026-11-19",
+   "files": [
+    "services/src/main/java/org/keycloak/protocol/oidc/grants/device/DeviceGrantType.java",
+    "tests/base/src/test/java/org/keycloak/tests/oauth/DeviceGrantPkceEnforcedClientTest.java"
+   ],
+   "title": "Enforce client level PKCE for the device grant at the token endpoint"
+  },
+  "55344": {
+   "created": "2026-11-19",
+   "files": [
+    "saml-core/src/main/java/org/keycloak/saml/processing/core/util/XMLSignatureUtil.java",
+    "saml-core/src/test/java/org/keycloak/saml/processing/api/saml/v2/sig/SAML2SignatureTest.java"
+   ],
+   "title": "Only accept assertion-only signatures on a SAML Response"
+  },
+  "55345": {
+   "created": "2026-11-19",
+   "files": [
+    "docs/documentation/release_notes/topics/27_0_0.adoc",
+    "docs/guides/securing-apps/mcp-authz-server.adoc",
+    "services/src/main/java/org/keycloak/protocol/oauth2/cimd/clientpolicy/executor/AbstractClientIdMetadataDocumentExecutor.java",
+    "services/src/main/java/org/keycloak/protocol/oidc/TokenManager.java",
+    "services/src/main/java/org/keycloak/protocol/oidc/endpoints/AuthorizationEndpointChecker.java",
+    "services/src/main/java/org/keycloak/protocol/oidc/endpoints/TokenEndpoint.java",
+    "services/src/main/java/org/keycloak/protocol/oidc/endpoints/request/AuthorizationEndpointRequestParserProcessor.java",
+    "services/src/main/java/org/keycloak/protocol/oidc/endpoints/request/AuthzEndpointQueryStringParser.java",
+    "services/src/main/java/org/keycloak/protocol/oidc/endpoints/request/AuthzEndpointRequestObjectParser.java",
+    "services/src/main/java/org/keycloak/protocol/oidc/endpoints/request/AuthzEndpointRequestParser.java",
+    "services/src/main/java/org/keycloak/protocol/oidc/grants/JWTAuthorizationGrantType.java",
+    "services/src/main/java/org/keycloak/protocol/oidc/grants/OAuth2GrantTypeBase.java",
+    "services/src/main/java/org/keycloak/protocol/oidc/grants/PreAuthorizedCodeGrantType.java",
+    "services/src/main/java/org/keycloak/protocol/oidc/grants/RefreshTokenGrantType.java",
+    "services/src/main/java/org/keycloak/protocol/oidc/grants/ResourceOwnerPasswordCredentialsGrantType.java",
+    "services/src/main/java/org/keycloak/protocol/oidc/par/endpoints/ParEndpoint.java",
+    "services/src/main/java/org/keycloak/protocol/oidc/par/endpoints/request/ParEndpointRequestParserProcessor.java",
+    "services/src/main/java/org/keycloak/protocol/oidc/resourceindicators/ResourceIndicators.java",
+    "services/src/main/java/org/keycloak/protocol/oidc/resourceindicators/ResourceIndicatorsPostProcessor.java",
+    "services/src/main/java/org/keycloak/protocol/oidc/resourceindicators/ResourceIndicatorsPostProcessorFactory.java",
+    "services/src/test/java/org/keycloak/protocol/oidc/resourceindicators/ResourceIndicatorsPostProcessorTest.java",
+    "tests/base/src/test/java/org/keycloak/tests/client/policies/ClientIdMetadataDocumentTest.java",
+    "tests/base/src/test/java/org/keycloak/tests/oauth/ResourceIndicatorsTest.java",
+    "tests/base/src/test/java/org/keycloak/tests/oid4vc/OID4VCResourceIndicatorsTest.java",
+    "tests/utils-shared/src/main/java/org/keycloak/testsuite/util/oauth/JWTAuthorizationGrantRequest.java",
+    "tests/utils-shared/src/main/java/org/keycloak/testsuite/util/oauth/LoginUrlBuilder.java",
+    "tests/utils-shared/src/main/java/org/keycloak/testsuite/util/oauth/ParRequest.java"
+   ],
+   "title": "Support multiple resource parameters"
+  },
+  "55350": {
+   "created": "2026-11-19",
+   "files": [
+    "test-framework/oauth/src/main/java/org/keycloak/testframework/oauth/DefaultOIDCClientApplicationProviderConfig.java",
+    "test-framework/oauth/src/main/java/org/keycloak/testframework/oauth/JwksProvider.java",
+    "test-framework/oauth/src/main/java/org/keycloak/testframework/oauth/OAuthTestFrameworkExtension.java",
+    "test-framework/oauth/src/main/java/org/keycloak/testframework/oauth/OIDCClientApplicationProvider.java",
+    "test-framework/oauth/src/main/java/org/keycloak/testframework/oauth/OIDCClientApplicationProviderConfig.java",
+    "test-framework/oauth/src/main/java/org/keycloak/testframework/oauth/OIDCClientApplicationProviderConfiguration.java",
+    "test-framework/oauth/src/main/java/org/keycloak/testframework/oauth/OIDCClientApplicationProviderSupplier.java",
+    "test-framework/oauth/src/main/java/org/keycloak/testframework/oauth/annotations/InjectOIDCClientApplicationProvider.java",
+    "test-framework/tests/src/test/java/org/keycloak/testframework/tests/OIDCClientApplicationProviderTest.java",
+    "tests/base/src/test/java/org/keycloak/tests/oidc/AbstractWellKnownProviderTest.java",
+    "tests/base/src/test/java/org/keycloak/tests/oidc/OIDCAdvancedRequestParamsTest.java",
+    "tests/base/src/test/java/org/keycloak/tests/oidc/OIDCBackwardsCompatibilityTest.java",
+    "tests/base/src/test/java/org/keycloak/tests/oidc/OIDCParameterizedScopeTest.java",
+    "tests/base/src/test/java/org/keycloak/tests/oidc/OIDCPublicClientTest.java",
+    "tests/base/src/test/java/org/keycloak/tests/oidc/OIDCScopeTest.java",
+    "tests/base/src/test/java/org/keycloak/tests/oidc/OIDCWellKnownProviderTest.java",
+    "tests/base/src/test/java/org/keycloak/tests/oidc/UserInfoTest.java",
+    "tests/base/src/test/java/org/keycloak/tests/oidc/flows/AbstractOIDCResponseTypeTest.java",
+    "tests/base/src/test/java/org/keycloak/tests/oidc/flows/OIDCBasicResponseTypeCodeTest.java",
+    "tests/base/src/test/java/org/keycloak/tests/suites/StatelessTestSuite.java",
+    "tests/base/src/test/java/org/keycloak/tests/suites/VolatileSessionsTestSuite.java",
+    "testsuite/integration-arquillian/tests/base/src/test/java/org/keycloak/testsuite/oidc/AbstractWellKnownProviderTest.java",
+    "testsuite/integration-arquillian/tests/base/src/test/java/org/keycloak/testsuite/oidc/OIDCAdvancedRequestParamsTest.java",
+    "testsuite/integration-arquillian/tests/base/src/test/java/org/keycloak/testsuite/oidc/OIDCParameterizedScopeTest.java",
+    "testsuite/integration-arquillian/tests/base/src/test/java/org/keycloak/testsuite/oidc/OIDCScopeTest.java",
+    "testsuite/integration-arquillian/tests/base/src/test/java/org/keycloak/testsuite/oidc/flows/AbstractOIDCResponseTypeTest.java",
+    "testsuite/integration-arquillian/tests/base/testsuites/stateless-suite",
+    "testsuite/integration-arquillian/tests/base/testsuites/volatile-sessions-suite"
+   ],
+   "title": "Updating OIDCBasicResponseTypeCodeTest to the new test framework"
+  },
+  "55353": {
+   "created": "2026-11-19",
+   "files": [
+    "docs/documentation/upgrading/topics/changes/changes-26_8_3.adoc",
+    "pom.xml",
+    "server-spi-private/src/main/java/org/keycloak/email/EmailSenderProvider.java",
+    "services/src/main/java/org/keycloak/email/DefaultEmailSenderProvider.java",
+    "services/src/main/java/org/keycloak/email/freemarker/FreeMarkerEmailTemplateProvider.java",
+    "test-framework/email-server/pom.xml",
+    "tests/base/src/test/java/org/keycloak/tests/admin/SMTPConnectionTest.java"
+   ],
+   "title": "Require SMTPUTF8 capability for UTF-8 email"
+  },
+  "55356": {
+   "created": "2026-11-19",
+   "files": [
+    "services/src/main/java/org/keycloak/protocol/oidc/endpoints/AuthorizationEndpointChecker.java",
+    "services/src/main/java/org/keycloak/protocol/oidc/grants/AuthorizationCodeGrantType.java",
+    "services/src/main/java/org/keycloak/protocol/oidc/utils/PkceUtils.java",
+    "tests/base/src/test/java/org/keycloak/tests/oidc/PkceEnforcedClientTest.java"
+   ],
+   "title": "Enforce client level PKCE at the token endpoint"
+  },
+  "55358": {
+   "created": "2026-11-19",
+   "files": [
+    "services/src/main/java/org/keycloak/protocol/oidc/endpoints/AuthorizationEndpointChecker.java",
+    "services/src/main/java/org/keycloak/protocol/oidc/grants/AuthorizationCodeGrantType.java",
+    "services/src/main/java/org/keycloak/protocol/oidc/utils/PkceUtils.java",
+    "tests/base/src/test/java/org/keycloak/tests/oauth/PkceEnforcedClientTest.java"
+   ],
+   "title": "Enforce client level PKCE at the token endpoint"
+  },
+  "55364": {
+   "created": "2026-11-19",
+   "files": [
+    "test-framework/core/src/main/java/org/keycloak/testframework/server/DistributionKeycloakServer.java",
+    "test-framework/core/src/main/java/org/keycloak/testframework/server/StartupDiagnostics.java",
+    "test-framework/core/src/test/java/org/keycloak/testframework/server/StartupDiagnosticsTest.java"
+   ],
+   "title": "Log server output and thread dump when the test framework server fails to start"
+  },
+  "55366": {
+   "created": "2026-11-19",
+   "files": [
+    "services/src/main/java/org/keycloak/protocol/oauth2/cimd/clientpolicy/executor/AbstractClientIdMetadataDocumentExecutor.java",
+    "test-framework/oauth/src/main/java/org/keycloak/testframework/oauth/CimdProvider.java",
+    "tests/base/src/test/java/org/keycloak/tests/client/policies/ClientIdMetadataDocumentTest.java"
+   ],
+   "title": "[26.8] Ignore unknown properties when parsing Client ID Metadata Documents"
+  },
+  "55367": {
+   "created": "2026-11-19",
+   "files": [
+    "services/src/main/java/org/keycloak/authentication/AuthenticationProcessor.java",
+    "services/src/main/java/org/keycloak/protocol/oidc/grants/ResourceOwnerPasswordCredentialsGrantType.java",
+    "services/src/main/java/org/keycloak/protocol/oidc/grants/ciba/CibaGrantType.java",
+    "test-framework/builders/src/main/java/org/keycloak/testframework/realm/RealmBuilder.java",
+    "tests/base/src/test/java/org/keycloak/tests/forms/AuthCookieAndPasswordLoginTest.java",
+    "testsuite/integration-arquillian/tests/base/src/test/java/org/keycloak/testsuite/actions/AbstractAppInitiatedActionTest.java",
+    "testsuite/integration-arquillian/tests/base/src/test/java/org/keycloak/testsuite/actions/AppInitiatedActionUpdateEmailWithVerificationTest.java"
+   ],
+   "title": "Recover correct user session when auth session expired (26.8)"
+  },
+  "55368": {
+   "created": "2026-11-19",
+   "files": [
+    "services/src/main/java/org/keycloak/authentication/AuthenticationProcessor.java",
+    "services/src/main/java/org/keycloak/protocol/oidc/grants/ResourceOwnerPasswordCredentialsGrantType.java",
+    "test-framework/core/src/main/java/org/keycloak/testframework/realm/RealmConfigBuilder.java",
+    "tests/base/src/test/java/org/keycloak/tests/forms/AuthCookieAndPasswordLoginTest.java",
+    "testsuite/integration-arquillian/tests/base/src/test/java/org/keycloak/testsuite/actions/AbstractAppInitiatedActionTest.java",
+    "testsuite/integration-arquillian/tests/base/src/test/java/org/keycloak/testsuite/actions/AppInitiatedActionUpdateEmailWithVerificationTest.java"
+   ],
+   "title": "Recover correct user session when auth session expired (26.6)"
+  },
+  "55369": {
+   "created": "2026-11-19",
+   "files": [
+    "docs/documentation/authorization_services/topics/permission-overview.adoc",
+    "docs/documentation/authorization_services/topics/policy-overview.adoc",
+    "docs/documentation/authorization_services/topics/resource-create.adoc",
+    "docs/documentation/authorization_services/topics/resource-server-enable-authorization.adoc",
+    "docs/documentation/release_notes/topics/24_0_0.adoc",
+    "docs/documentation/release_notes/topics/25_0_0.adoc",
+    "docs/documentation/release_notes/topics/26_2_0.adoc",
+    "docs/documentation/release_notes/topics/26_4_0.adoc",
+    "docs/documentation/release_notes/topics/26_5_0.adoc",
+    "docs/documentation/release_notes/topics/26_6_0.adoc",
+    "docs/documentation/release_notes/topics/26_7_0.adoc",
+    "docs/documentation/release_notes/topics/26_8_0.adoc",
+    "docs/documentation/server_admin/topics/account.adoc",
+    "docs/documentation/server_admin/topics/admin-console-permissions/fine-grain-v2.adoc",
+    "docs/documentation/server_admin/topics/admin-console-permissions/fine-grain.adoc",
+    "docs/documentation/server_admin/topics/assembly-managing-workflows.adoc",
+    "docs/documentation/server_admin/topics/authentication/authentication-sessions.adoc",
+    "docs/documentation/server_admin/topics/authentication/flows.adoc",
+    "docs/documentation/server_admin/topics/authentication/kerberos.adoc",
+    "docs/documentation/server_admin/topics/authentication/x509.adoc",
+    "docs/documentation/server_admin/topics/clients/assembly-client-oidc.adoc",
+    "docs/documentation/server_admin/topics/clients/client-policies.adoc",
+    "docs/documentation/server_admin/topics/clients/con-client-scopes.adoc",
+    "docs/documentation/server_admin/topics/clients/con-parameterized-client-scopes.adoc",
+    "docs/documentation/server_admin/topics/clients/con-protocol-mappers.adoc",
+    "docs/documentation/server_admin/topics/clients/oidc/con-audience.adoc",
+    "docs/documentation/server_admin/topics/clients/oidc/con-basic-settings.adoc",
+    "docs/documentation/server_admin/topics/clients/oidc/con-confidential-client-credentials.adoc",
+    "docs/documentation/server_admin/topics/clients/oidc/con-dpop.adoc",
+    "docs/documentation/server_admin/topics/clients/oidc/con-secret-rotation.adoc",
+    "docs/documentation/server_admin/topics/clients/oidc/con-token-role-mappings.adoc",
+    "docs/documentation/server_admin/topics/clients/oidc/proc-using-a-service-account.adoc",
+    "docs/documentation/server_admin/topics/clients/saml/idp-initiated-login.adoc",
+    "docs/documentation/server_admin/topics/identity-broker.adoc",
+    "docs/documentation/server_admin/topics/identity-broker/client-initiated-account-linking.adoc",
+    "docs/documentation/server_admin/topics/oid4vci/credential-offer-aia.adoc",
+    "docs/documentation/server_admin/topics/oid4vci/proofs.adoc",
+    "docs/documentation/server_admin/topics/oid4vci/vc-issuer-configuration.adoc",
+    "docs/documentation/server_admin/topics/roles-groups/con-default-roles.adoc",
+    "docs/documentation/server_admin/topics/roles-groups/con-role-scope-mappings.adoc",
+    "docs/documentation/server_admin/topics/roles-groups/proc-specifying-default-groups.adoc",
+    "docs/documentation/server_admin/topics/roles-groups/proc-using-default-roles.adoc",
+    "docs/documentation/server_admin/topics/scim/accessing-endpoints.adoc",
+    "docs/documentation/server_admin/topics/sessions/offline.adoc",
+    "docs/documentation/server_admin/topics/sessions/timeouts.adoc",
+    "docs/documentation/server_admin/topics/sessions/transient.adoc",
+    "docs/documentation/server_admin/topics/sso-protocols/con-oidc-auth-flows.adoc",
+    "docs/documentation/server_admin/topics/sso-protocols/con-sso-dist-reg.adoc",
+    "docs/documentation/server_admin/topics/threat/auth-sessions-limit.adoc",
+    "docs/documentation/server_admin/topics/threat/open-redirect.adoc",
+    "docs/documentation/server_admin/topics/threat/redirect.adoc",
+    "docs/documentation/server_admin/topics/threat/ssrf.adoc",
+    "docs/documentation/server_admin/topics/user-federation.adoc",
+    "docs/documentation/server_admin/topics/user-federation/ldap.adoc",
+    "docs/documentation/server_admin/topics/users/con-aia.adoc",
+    "docs/documentation/server_admin/topics/users/con-required-actions.adoc",
+    "docs/documentation/server_admin/topics/users/con-user-registration.adoc",
+    "docs/documentation/server_admin/topics/users/proc-searching-user.adoc",
+    "docs/documentation/server_admin/topics/vault.adoc",
+    "docs/documentation/server_development/topics/auth-spi.adoc",
+    "docs/documentation/server_development/topics/identity-brokering.adoc",
+    "docs/documentation/server_development/topics/identity-brokering/tokens.adoc",
+    "docs/documentation/topics/templates/document-attributes.adoc",
+    "docs/documentation/upgrading/topics/changes/changes-25_0_0.adoc",
+    "docs/documentation/upgrading/topics/changes/changes-26_2_0.adoc",
+    "docs/documentation/upgrading/topics/changes/changes-26_4_3.adoc",
+    "docs/documentation/upgrading/topics/changes/changes-26_5_4.adoc",
+    "docs/documentation/upgrading/topics/changes/changes-26_7_0.adoc",
+    "docs/documentation/upgrading/topics/changes/changes-26_7_5.adoc",
+    "docs/documentation/upgrading/topics/changes/changes-26_8_0.adoc",
+    "docs/documentation/upgrading/topics/changes/changes-26_8_1.adoc",
+    "docs/guides/securing-apps/authzen-authorization.adoc",
+    "docs/guides/securing-apps/client-registration.adoc",
+    "docs/guides/securing-apps/jwt-authorization-grant.adoc",
+    "docs/guides/securing-apps/partials/oidc/available-endpoints.adoc",
+    "docs/guides/securing-apps/partials/oidc/fapi-support.adoc",
+    "docs/guides/securing-apps/partials/oidc/oauth21-support.adoc",
+    "docs/guides/securing-apps/partials/oidc/oidc-errors.adoc",
+    "docs/guides/securing-apps/partials/saml/saml-errors.adoc",
+    "docs/guides/securing-apps/specifications.adoc",
+    "docs/guides/securing-apps/token-exchange.adoc",
+    "docs/guides/server/mutual-tls.adoc",
+    "docs/guides/ui-customization/themes.adoc",
+    "js/apps/admin-ui/src/help-urls.ts",
+    "js/libs/keycloak-admin-client/README.md"
+   ],
+   "title": "Make cross-document references work in upstream and downstream"
+  },
+  "55371": {
+   "created": "2026-11-19",
+   "files": [
+    "testsuite/integration-arquillian/tests/base/src/test/java/org/keycloak/testsuite/cluster/AbstractInvalidationClusterTest.java"
+   ],
+   "title": "Fix flaky RealmInvalidationClusterTest by waiting for cluster cache sync"
+  },
+  "55372": {
+   "created": "2026-11-19",
+   "files": [
+    "testsuite/integration-arquillian/tests/base/src/test/java/org/keycloak/testsuite/cluster/AbstractInvalidationClusterTest.java"
+   ],
+   "title": "Fix flaky RealmInvalidationClusterTest by waiting for cluster cache sync"
+  },
+  "55386": {
+   "created": "2026-11-19",
+   "files": [
+    "js/apps/account-ui/maven-resources-community/theme/keycloak.v3/account/messages/messages_cs.properties",
+    "js/apps/account-ui/maven-resources-community/theme/keycloak.v3/account/messages/messages_nl.properties",
+    "js/apps/account-ui/maven-resources-community/theme/keycloak.v3/account/messages/messages_pt_BR.properties",
+    "js/apps/account-ui/maven-resources-community/theme/keycloak.v3/account/messages/messages_zh_Hant.properties",
+    "js/apps/admin-ui/maven-resources-community/theme/keycloak.v2/admin/messages/messages_ca.properties",
+    "js/apps/admin-ui/maven-resources-community/theme/keycloak.v2/admin/messages/messages_cs.properties",
+    "js/apps/admin-ui/maven-resources-community/theme/keycloak.v2/admin/messages/messages_de.properties",
+    "js/apps/admin-ui/maven-resources-community/theme/keycloak.v2/admin/messages/messages_fr.properties",
+    "js/apps/admin-ui/maven-resources-community/theme/keycloak.v2/admin/messages/messages_nl.properties",
+    "js/apps/admin-ui/maven-resources-community/theme/keycloak.v2/admin/messages/messages_pt_BR.properties",
+    "js/apps/admin-ui/maven-resources-community/theme/keycloak.v2/admin/messages/messages_sv.properties",
+    "themes/src/main/resources-community/theme/base/admin/messages/messages_cs.properties",
+    "themes/src/main/resources-community/theme/base/admin/messages/messages_fr.properties",
+    "themes/src/main/resources-community/theme/base/admin/messages/messages_pt_BR.properties",
+    "themes/src/main/resources-community/theme/base/email/messages/messages_cs.properties",
+    "themes/src/main/resources-community/theme/base/email/messages/messages_da.properties",
+    "themes/src/main/resources-community/theme/base/email/messages/messages_fr.properties",
+    "themes/src/main/resources-community/theme/base/email/messages/messages_sv.properties",
+    "themes/src/main/resources-community/theme/base/email/messages/messages_zh_Hant.properties",
+    "themes/src/main/resources-community/theme/base/login/messages/messages_cs.properties",
+    "themes/src/main/resources-community/theme/base/login/messages/messages_da.properties",
+    "themes/src/main/resources-community/theme/base/login/messages/messages_fr.properties",
+    "themes/src/main/resources-community/theme/base/login/messages/messages_pt_BR.properties",
+    "themes/src/main/resources-community/theme/base/login/messages/messages_sv.properties"
+   ],
+   "title": "Translations update from Hosted Weblate"
+  },
+  "55394": {
+   "created": "2026-11-20",
+   "files": [
+    "services/src/main/java/org/keycloak/protocol/saml/installation/ModAuthMellonClientInstallation.java",
+    "services/src/test/java/org/keycloak/protocol/saml/installation/ModAuthMellonClientInstallationTest.java"
+   ],
+   "title": "Format XML files in the mod_auth_mellon installation zip"
+  },
+  "55395": {
+   "created": "2026-11-20",
+   "files": [
+    "core/src/main/java/org/keycloak/jose/jws/AlgorithmType.java",
+    "crypto/default/src/main/java/org/keycloak/crypto/def/BCCertificateUtilsProvider.java",
+    "services/src/main/java/org/keycloak/keys/GeneratedMlDsaKeyProvider.java",
+    "services/src/main/java/org/keycloak/keys/GeneratedMlDsaKeyProviderFactory.java",
+    "services/src/main/java/org/keycloak/keys/JavaKeystoreKeyProvider.java",
+    "services/src/main/java/org/keycloak/keys/JavaKeystoreKeyProviderFactory.java",
+    "services/src/main/java/org/keycloak/utils/FeatureHelper.java",
+    "tests/base/src/test/java/org/keycloak/tests/keys/GeneratedMlDsaKeyProviderTest.java",
+    "tests/base/src/test/java/org/keycloak/tests/keys/JavaKeystoreKeyProviderTest.java"
+   ],
+   "title": "Support loading ML-DSA keys from Java keystores"
+  },
+  "55398": {
+   "created": "2026-11-20",
+   "files": [
+    "services/src/main/java/org/keycloak/services/resources/LoginActionsService.java",
+    "testsuite/integration-arquillian/tests/base/src/test/java/org/keycloak/testsuite/oauth/OAuthGrantTest.java",
+    "themes/src/main/resources/theme/base/login/login-oauth-grant.ftl"
+   ],
+   "title": "Do not complete login from a consent request without a valid session code"
+  },
+  "55402": {
+   "created": "2026-11-20",
+   "files": [
+    "core/src/main/java/org/keycloak/representations/idm/authorization/AuthorizationResponse.java",
+    "core/src/main/java/org/keycloak/util/DPoPGenerator.java",
+    "docs/documentation/authorization_services/topics/service-authorization-obtaining-permission.adoc",
+    "docs/documentation/release_notes/topics/27_0_0.adoc",
+    "docs/documentation/server_admin/topics/clients/oidc/con-advanced-settings.adoc",
+    "docs/documentation/upgrading/topics/changes/changes-27_0_0.adoc",
+    "docs/guides/securing-apps/client-registration.adoc",
+    "docs/guides/securing-apps/dpop.adoc",
+    "server-spi-private/src/main/java/org/keycloak/protocol/oidc/verifier/TokenBindingException.java",
+    "server-spi-private/src/main/java/org/keycloak/protocol/oidc/verifier/TokenVerificationContext.java",
+    "server-spi-private/src/main/java/org/keycloak/protocol/oidc/verifier/TokenVerifierProvider.java",
+    "server-spi-private/src/main/java/org/keycloak/protocol/oidc/verifier/TokenVerifierProviderManager.java",
+    "services/src/main/java/org/keycloak/authorization/authorization/AuthorizationTokenService.java",
+    "services/src/main/java/org/keycloak/protocol/ProtocolMapperUtils.java",
+    "services/src/main/java/org/keycloak/protocol/oid4vc/issuance/OID4VCIssuerEndpoint.java",
+    "services/src/main/java/org/keycloak/protocol/oidc/AccessTokenIntrospectionProvider.java",
+    "services/src/main/java/org/keycloak/protocol/oidc/OIDCLoginProtocolFactory.java",
+    "services/src/main/java/org/keycloak/protocol/oidc/TokenManager.java",
+    "services/src/main/java/org/keycloak/protocol/oidc/endpoints/LogoutEndpoint.java",
+    "services/src/main/java/org/keycloak/protocol/oidc/endpoints/TokenEndpoint.java",
+    "services/src/main/java/org/keycloak/protocol/oidc/endpoints/UserInfoEndpoint.java",
+    "services/src/main/java/org/keycloak/protocol/oidc/grants/OAuth2GrantTypeBase.java",
+    "services/src/main/java/org/keycloak/protocol/oidc/grants/PermissionGrantType.java",
+    "services/src/main/java/org/keycloak/protocol/oidc/grants/ciba/endpoints/BackchannelAuthenticationCallbackEndpoint.java",
+    "services/src/main/java/org/keycloak/protocol/oidc/tokenexchange/StandardTokenExchangeProvider.java",
+    "services/src/main/java/org/keycloak/protocol/oidc/tokenexchange/TokenExchangeDelegationProvider.java",
+    "services/src/main/java/org/keycloak/protocol/oidc/verifier/DPoPTokenVerifierProvider.java",
+    "services/src/main/java/org/keycloak/protocol/oidc/verifier/DPoPTokenVerifierProviderFactory.java",
+    "services/src/main/java/org/keycloak/protocol/oidc/verifier/MtlsTokenVerifierProvider.java",
+    "services/src/main/java/org/keycloak/protocol/oidc/verifier/MtlsTokenVerifierProviderFactory.java",
+    "services/src/main/java/org/keycloak/services/clientpolicy/condition/ClientUpdaterContextCondition.java",
+    "services/src/main/java/org/keycloak/services/clientregistration/AbstractClientRegistrationProvider.java",
+    "services/src/main/java/org/keycloak/services/clientregistration/ClientRegistrationAuth.java",
+    "services/src/main/java/org/keycloak/services/clientregistration/ClientRegistrationTokenUtils.java",
+    "services/src/main/java/org/keycloak/services/managers/AppAuthManager.java",
+    "services/src/main/java/org/keycloak/services/managers/AuthenticationManager.java",
+    "services/src/main/java/org/keycloak/services/resources/IdentityBrokerService.java",
+    "services/src/main/java/org/keycloak/services/util/DPoPUtil.java",
+    "services/src/main/resources/META-INF/services/org.keycloak.protocol.oidc.verifier.TokenVerifierProviderFactory",
+    "services/src/test/java/org/keycloak/protocol/oidc/verifier/TokenVerifierProviderTest.java",
+    "tests/base/src/test/java/org/keycloak/tests/authz/services/uma/UmaGrantTypeTest.java",
+    "tests/base/src/test/java/org/keycloak/tests/broker/IdentityProviderStoreTokenV2Test.java",
+    "tests/base/src/test/java/org/keycloak/tests/client/ClientRegistrationAuthTest.java",
+    "tests/base/src/test/java/org/keycloak/tests/oauth/DPoPTest.java",
+    "tests/base/src/test/java/org/keycloak/tests/oauth/DPoPTokenBindingTest.java",
+    "tests/base/src/test/java/org/keycloak/tests/oauth/HolderOfKeyTokenTest.java",
+    "tests/base/src/test/java/org/keycloak/tests/oauth/tokenexchange/ClientDelegationCibaTest.java",
+    "tests/base/src/test/java/org/keycloak/tests/oid4vc/OID4VCBasicWallet.java",
+    "tests/base/src/test/java/org/keycloak/tests/oid4vc/OID4VCITokenAudienceRestrictionTest.java",
+    "tests/base/src/test/java/org/keycloak/tests/oid4vc/abca/HAIPIssuerConformanceTest.java",
+    "tests/utils-shared/src/main/java/org/keycloak/testsuite/util/oauth/PermissionGrantRequest.java"
+   ],
+   "title": "Centralize DPoP and mTLS access token binding verification"
+  },
+  "55408": {
+   "created": "2026-11-20",
+   "files": [
+    "js/apps/admin-ui/src/user/EditUser.tsx",
+    "js/apps/admin-ui/src/user/UserIdentityProviderLinks.tsx"
+   ],
+   "title": "Show IdP link and unlink actions for FGAP user manage permission"
+  },
+  "55409": {
+   "created": "2026-11-20",
+   "files": [
+    "quarkus/runtime/src/main/java/org/keycloak/quarkus/runtime/configuration/mappers/DatabasePropertyMappers.java",
+    "quarkus/runtime/src/main/java/org/keycloak/quarkus/runtime/integration/jaxrs/QuarkusKeycloakApplication.java",
+    "quarkus/runtime/src/main/java/org/keycloak/quarkus/runtime/services/health/KeycloakReadyHealthCheck.java",
+    "quarkus/runtime/src/main/java/org/keycloak/quarkus/runtime/storage/database/AgroalStalePoolWarning.java",
+    "quarkus/runtime/src/test/java/org/keycloak/quarkus/runtime/configuration/ConfigurationTest.java",
+    "quarkus/runtime/src/test/java/org/keycloak/quarkus/runtime/storage/database/AgroalStalePoolWarningTest.java"
+   ],
+   "title": "Bound the readiness probe database check with network and overall timeouts"
+  },
+  "55417": {
+   "created": "2026-11-20",
+   "files": [
+    "docs/documentation/server_admin/topics/clients/oidc/proc-using-a-service-account.adoc",
+    "docs/documentation/server_admin/topics/sessions/transient.adoc",
+    "docs/documentation/upgrading/topics/changes/changes-27_0_0.adoc",
+    "js/apps/admin-ui/maven-resources/theme/keycloak.v2/admin/messages/messages_en.properties",
+    "js/apps/admin-ui/src/clients/AdvancedTab.tsx",
+    "js/apps/admin-ui/src/clients/advanced/OpenIdConnectCompatibilityModes.tsx",
+    "js/apps/admin-ui/test/clients/advanced.ts",
+    "server-spi-private/src/main/java/org/keycloak/protocol/oidc/OIDCConfigAttributes.java",
+    "services/src/main/java/org/keycloak/protocol/oidc/OIDCAdvancedConfigWrapper.java",
+    "services/src/main/java/org/keycloak/protocol/oidc/grants/ClientCredentialsGrantType.java",
+    "tests/base/src/test/java/org/keycloak/tests/client/OIDCClientRegistrationResponseTypesAndGrantsTest.java",
+    "tests/base/src/test/java/org/keycloak/tests/oauth/OfflineTokenBasicFlowTest.java",
+    "tests/base/src/test/java/org/keycloak/tests/oauth/OfflineTokenRefreshTest.java",
+    "tests/base/src/test/java/org/keycloak/tests/oauth/OfflineTokenSessionManagementTest.java",
+    "tests/base/src/test/java/org/keycloak/tests/oauth/RefreshTokenTest.java",
+    "tests/base/src/test/java/org/keycloak/tests/session/AdminSessionDeletionTest.java",
+    "testsuite/integration-arquillian/tests/base/src/test/java/org/keycloak/testsuite/authz/AuthzClientCredentialsTest.java",
+    "testsuite/integration-arquillian/tests/base/src/test/java/org/keycloak/testsuite/broker/KcOidcBrokerConfiguration.java",
+    "testsuite/integration-arquillian/tests/base/src/test/java/org/keycloak/testsuite/broker/KcOidcBrokerTransientSessionsTest.java",
+    "testsuite/integration-arquillian/tests/base/src/test/java/org/keycloak/testsuite/oauth/AbstractClientAuthSignedJWTTest.java",
+    "testsuite/integration-arquillian/tests/base/src/test/java/org/keycloak/testsuite/oauth/ClientAuthSignedJWTTest.java",
+    "testsuite/integration-arquillian/tests/base/src/test/java/org/keycloak/testsuite/oauth/ServiceAccountTest.java",
+    "testsuite/integration-arquillian/tests/base/src/test/java/org/keycloak/testsuite/oauth/ServiceAccountUserProfileTest.java"
+   ],
+   "title": "Removing  'Use refresh tokens for client credentials grant'"
+  },
+  "55419": {
+   "created": "2026-11-20",
+   "files": [
+    "docs/documentation/server_admin/topics/workflows/managing-workflows.adoc",
+    "services/src/main/java/org/keycloak/workflow/admin/resource/WorkflowResource.java",
+    "services/src/main/java/org/keycloak/workflow/admin/resource/WorkflowsResource.java",
+    "tests/base/src/test/java/org/keycloak/tests/admin/authz/fgap/RealmAdminAccessTest.java",
+    "tests/base/src/test/java/org/keycloak/tests/workflow/WorkflowManagementTest.java"
+   ],
+   "title": "Allow view-realm access to workflow GET endpoints"
+  },
+  "55422": {
+   "created": "2026-11-20",
+   "files": [
+    "docs/documentation/upgrading/topics/changes/changes-27_0_0.adoc",
+    "quarkus/deployment/src/main/java/org/keycloak/quarkus/deployment/KeycloakProcessor.java",
+    "quarkus/runtime/pom.xml",
+    "quarkus/tests/integration/pom.xml",
+    "quarkus/tests/integration/src/test-providers/java/com/acme/provider/singlenamed/SingleNamedPuTestProvider.java",
+    "quarkus/tests/integration/src/test-providers/resources/com/acme/provider/singlenamed/cached-persistence.xml",
+    "quarkus/tests/integration/src/test-providers/resources/com/acme/provider/singlenamed/uncached-persistence.xml",
+    "quarkus/tests/integration/src/test/java/org/keycloak/it/cli/dist/SingleNamedPuOrmXmlDistTest.java"
+   ],
+   "title": "Exclude `jcache` dependency"
+  },
+  "55427": {
+   "created": "2026-11-21",
+   "files": [
+    "services/src/main/java/org/keycloak/authentication/authenticators/client/AbstractBaseJWTValidator.java",
+    "tests/base/src/test/java/org/keycloak/tests/oauth/AbstractJWTAuthorizationGrantTest.java"
+   ],
+   "title": "Keep assertion jti in the single-use store until iat + max expiration"
+  },
+  "55428": {
+   "created": "2026-11-21",
+   "files": [
+    "services/src/main/java/org/keycloak/organization/admin/resource/OrganizationInvitationResource.java",
+    "tests/base/src/test/java/org/keycloak/tests/organization/admin/OrganizationInvitationTokenTest.java"
+   ],
+   "title": "Pass redirect_uri in organization invite registration link"
+  },
+  "55432": {
+   "created": "2026-11-21",
+   "files": [
+    "model/jpa/src/main/java/org/keycloak/connections/jpa/dialect/KeycloakOracleDialect.java",
+    "model/jpa/src/test/java/org/keycloak/connections/jpa/dialect/KeycloakOracleDialectTest.java",
+    "tests/base/pom.xml",
+    "tests/base/src/test/java/org/keycloak/tests/db/OracleConflictTest.java"
+   ],
+   "title": "[Quarkus 4] Preserve Oracle conflict insert hints with Hibernate 8"
+  },
+  "55433": {
+   "created": "2026-11-21",
+   "files": [
+    "docs/documentation/upgrading/topics/changes/changes-27_0_0.adoc",
+    "model/storage-private/src/main/java/org/keycloak/migration/migrators/MigrateTo27_0_0.java",
+    "server-spi-private/src/main/java/org/keycloak/models/utils/DefaultAuthenticationFlows.java",
+    "tests/base/src/test/java/org/keycloak/tests/migration/AbstractMigrationTest.java"
+   ],
+   "title": "Add missing 2FA executions to built-in flows of upgraded realms"
+  },
+  "55437": {
+   "created": "2026-11-21",
+   "files": [
+    "testsuite/integration-arquillian/servers/auth-server/services/testsuite-providers/pom.xml",
+    "testsuite/integration-arquillian/servers/auth-server/services/testsuite-providers/src/main/java/org/keycloak/connections/jpa/DefaultJpaConnectionProviderFactory.java"
+   ],
+   "title": "[Quarkus 4] Adapt legacy test-server bootstrap to Hibernate 8"
+  },
+  "55439": {
+   "created": "2026-11-21",
+   "files": [
+    "docs/documentation/upgrading/topics/changes/changes-27_0_0.adoc",
+    "quarkus/deployment/src/main/java/org/keycloak/quarkus/deployment/KeycloakProcessor.java",
+    "quarkus/runtime/src/main/java/org/keycloak/quarkus/runtime/storage/database/jpa/AbstractJpaConnectionProviderFactory.java",
+    "quarkus/tests/integration/src/test-providers/java/com/acme/provider/legacy/jpa/entity/CustomJpaEntityProvider.java",
+    "quarkus/tests/integration/src/test-providers/java/com/acme/provider/legacy/jpa/entity/ValidationModeObserver.java",
+    "quarkus/tests/integration/src/test-providers/java/com/acme/provider/legacy/jpa/unused/IgnoredJarEntity.java",
+    "quarkus/tests/integration/src/test-providers/resources/com/acme/provider/legacy/jpa/entity/persistence.xml",
+    "quarkus/tests/integration/src/test/java/org/keycloak/it/cli/dist/CustomJpaEntityProviderDistTest.java"
+   ],
+   "title": "[Quarkus 4] Adapt custom JPA persistence units to Hibernate 8"
+  },
+  "55441": {
+   "created": "2026-11-21",
+   "files": [
+    "docs/guides/operator/advanced-configuration.adoc"
+   ],
+   "title": "Document that an empty NetworkPolicy rule list allows all sources"
+  },
+  "55451": {
+   "created": "2026-11-22",
+   "files": [
+    "model/infinispan/src/main/java/org/keycloak/models/sessions/infinispan/listeners/BaseUserSessionExpirationListener.java",
+    "model/jpa/src/main/java/org/keycloak/models/jpa/session/UserSessionExpirationLogic.java",
+    "services/src/main/java/org/keycloak/authentication/AuthenticationProcessor.java",
+    "services/src/main/java/org/keycloak/authentication/authenticators/browser/OTPFormAuthenticator.java",
+    "services/src/main/java/org/keycloak/protocol/oidc/grants/AuthorizationCodeGrantType.java",
+    "services/src/main/java/org/keycloak/protocol/oidc/refresh/AbstractRefreshTokenProvider.java",
+    "tests/base/src/test/java/org/keycloak/tests/forms/LoginTest.java",
+    "tests/base/src/test/java/org/keycloak/tests/model/UserSessionExpirationUserStorageFailureTest.java",
+    "tests/base/src/test/java/org/keycloak/tests/oauth/OfflineTokenRefreshTest.java",
+    "tests/custom-providers/src/main/java/org/keycloak/tests/providers/federation/RollbackOnlyUserStorageProviderFactory.java",
+    "tests/custom-providers/src/main/resources/META-INF/services/org.keycloak.storage.UserStorageProviderFactory",
+    "testsuite/integration-arquillian/tests/base/src/test/java/org/keycloak/testsuite/forms/ResetPasswordTest.java",
+    "testsuite/model/src/test/java/org/keycloak/testsuite/model/session/UserSessionExpirationTest.java"
+   ],
+   "title": "Use canonical usernames in user events"
+  },
+  "55453": {
+   "created": "2026-11-22",
+   "files": [
+    "services/src/main/java/org/keycloak/organization/admin/resource/OrganizationGroupResource.java",
+    "tests/base/src/test/java/org/keycloak/tests/organization/group/OrganizationGroupsTest.java"
+   ],
+   "title": "Keep the description and attributes when creating an organization subgroup"
+  },
+  "55455": {
+   "created": "2026-11-23",
+   "files": [
+    "services/src/main/java/org/keycloak/protocol/oidc/endpoints/LogoutEndpoint.java",
+    "tests/base/src/test/java/org/keycloak/tests/oauth/RPInitiatedLogoutSidlessIdTokenHintTest.java"
+   ],
+   "title": "Require logout confirmation when the id_token_hint has no sid"
+  },
+  "55459": {
+   "created": "2026-11-23",
+   "files": [
+    "docs/guides/ui-customization/localization.adoc",
+    "services/src/main/java/org/keycloak/forms/login/freemarker/FreeMarkerLoginFormsProvider.java",
+    "services/src/main/java/org/keycloak/services/error/KeycloakErrorHandler.java",
+    "tests/base/src/test/java/org/keycloak/tests/i18n/LoginPageTitleTest.java",
+    "tests/custom-providers/src/main/resources/META-INF/keycloak-themes.json",
+    "tests/custom-providers/src/main/resources/theme/page-titles/login/messages/messages_en.properties",
+    "tests/custom-providers/src/main/resources/theme/page-titles/login/theme.properties"
+   ],
+   "title": "Allow a page-specific title for each login page"
+  },
+  "55460": {
+   "created": "2026-11-23",
+   "files": [
+    "federation/ldap/src/main/java/org/keycloak/storage/ldap/mappers/membership/group/GroupLDAPStorageMapper.java",
+    "testsuite/integration-arquillian/tests/base/src/test/java/org/keycloak/testsuite/federation/ldap/LDAPGroupMapperTest.java",
+    "testsuite/integration-arquillian/tests/base/src/test/java/org/keycloak/testsuite/federation/ldap/noimport/LDAPGroupMapperNoImportTest.java"
+   ],
+   "title": "Fix GroupLDAPStorageMapper.leaveGroup deleting same-named out-of-path\u2026"
+  },
+  "55464": {
+   "created": "2026-11-23",
+   "files": [
+    "authz/policy/common/src/main/java/org/keycloak/authorization/policy/provider/group/GroupPolicyProvider.java"
+   ],
+   "title": "Cache getGroupByName and group paths per request"
+  },
+  "55467": {
+   "created": "2026-11-23",
+   "files": [
+    "services/src/main/java/org/keycloak/broker/saml/SAMLEndpoint.java",
+    "services/src/main/java/org/keycloak/broker/saml/SAMLIdentityProvider.java",
+    "services/src/main/java/org/keycloak/protocol/saml/SamlProtocol.java"
+   ],
+   "title": "Validate SAML broker logout response against logout request"
+  },
+  "55474": {
+   "created": "2026-11-24",
+   "files": [
+    "pom.xml"
+   ],
+   "title": "Update Undertow test dependency to 2.3.25.Final (26.8)"
+  },
+  "55475": {
+   "created": "2026-11-24",
+   "files": [
+    "pom.xml"
+   ],
+   "title": "Update Undertow test dependency to 2.3.25.Final (26.6)"
+  },
+  "55478": {
+   "created": "2026-11-24",
+   "files": [
+    "model/storage-private/src/main/java/org/keycloak/exportimport/util/ExportUtils.java",
+    "model/storage-private/src/test/java/org/keycloak/exportimport/util/ExportUtilsTest.java"
+   ],
+   "title": "Copy component config when exporting realm components"
+  },
+  "55479": {
+   "created": "2026-11-24",
+   "files": [
+    "js/apps/account-ui/package.json",
+    "js/apps/admin-ui/package.json",
+    "js/libs/ui-shared/package.json",
+    "js/pnpm-lock.yaml"
+   ],
+   "title": "Bump i18next from 25.7.3 to 26.3.4 in /js"
+  },
+  "55483": {
+   "created": "2026-11-24",
+   "files": [
+    "core/src/main/java/org/keycloak/representations/idm/FederatedIdentityLinkRepresentation.java",
+    "integration/admin-client-core/src/main/java/org/keycloak/admin/client/resource/UserResource.java",
+    "js/apps/admin-ui/src/user/UserIdentityProviderLinks.tsx",
+    "js/libs/keycloak-admin-client/src/defs/federatedIdentityLinkRepresentation.ts",
+    "js/libs/keycloak-admin-client/src/resources/users.ts",
+    "model/jpa/src/main/java/org/keycloak/models/jpa/JpaIdentityProviderStorageProvider.java",
+    "services/src/main/java/org/keycloak/services/resources/admin/UserResource.java",
+    "tests/base/src/test/java/org/keycloak/tests/admin/PermissionsTest.java",
+    "tests/base/src/test/java/org/keycloak/tests/admin/user/UserFedarationTest.java",
+    "tests/base/src/test/java/org/keycloak/tests/organization/member/OrganizationMemberIdpLinkTest.java"
+   ],
+   "title": "Add admin REST endpoint to safely list a user's identity provider links"
+  },
+  "55485": {
+   "created": "2026-11-24",
+   "files": [
+    "testsuite/utils/src/main/java/org/keycloak/testsuite/KeycloakServer.java"
+   ],
+   "title": "Ensure data directory is recreated in KeycloakServer.initTempDirectory (#53771)"
+  },
+  "55486": {
+   "created": "2026-11-24",
+   "files": [
+    "services/src/main/java/org/keycloak/services/resources/SessionCodeChecks.java",
+    "tests/base/src/test/java/org/keycloak/tests/forms/LoginTest.java"
+   ],
+   "title": "[26.8] Reject in-progress login flow actions for disabled users"
+  },
+  "55487": {
+   "created": "2026-11-24",
+   "files": [
+    "docs/documentation/upgrading/topics/changes/changes-26_8_0.adoc"
+   ],
+   "title": "Mention reset credentials in 26.8 email verification upgrade note"
+  },
+  "55491": {
+   "created": "2026-11-24",
+   "files": [
+    "js/apps/admin-ui/src/context/whoami/WhoAmI.tsx",
+    "js/apps/admin-ui/test/masthead/main.spec.ts"
+   ],
+   "title": "Set the admin console html lang attribute from the user locale"
+  },
+  "55494": {
+   "created": "2026-11-24",
+   "files": [
+    "js/apps/admin-ui/src/clients/authorization/AuthorizationEvaluate.tsx",
+    "js/apps/admin-ui/test/clients/authorization.spec.ts"
+   ],
+   "title": "Use the selected client when evaluating authorization policies"
+  },
+  "55498": {
+   "created": "2026-11-24",
+   "files": [
+    "js/apps/admin-ui/maven-resources/theme/keycloak.v2/admin/messages/messages_en.properties",
+    "js/apps/admin-ui/src/components/json-file-upload/FileUploadForm.tsx",
+    "js/apps/admin-ui/src/components/json-file-upload/JsonFileUpload.tsx",
+    "js/apps/admin-ui/src/realm/add/NewRealmForm.tsx",
+    "js/apps/admin-ui/test/masthead/realm.spec.ts"
+   ],
+   "title": "Show an error when an uploaded JSON file is not valid"
+  },
+  "55501": {
+   "created": "2026-11-25",
+   "files": [
+    "quarkus/runtime/src/main/java/org/keycloak/quarkus/runtime/configuration/mappers/HttpPropertyMappers.java",
+    "quarkus/runtime/src/main/java/org/keycloak/quarkus/runtime/configuration/mappers/ManagementPropertyMappers.java",
+    "quarkus/runtime/src/test/java/org/keycloak/quarkus/runtime/configuration/mappers/TlsStoreDispatchTest.java"
+   ],
+   "title": "Keep custom HTTPS truststore type when a PEM server certificate is configured"
+  },
+  "55502": {
+   "created": "2026-11-25",
+   "files": [
+    "services/src/main/java/org/keycloak/authorization/common/KeycloakIdentity.java",
+    "tests/base/src/test/java/org/keycloak/tests/authz/services/uma/UmaStaleIdTokenRevocationTest.java"
+   ],
+   "title": "Reject revoked ID tokens in UMA permission grants"
+  },
+  "55504": {
+   "created": "2026-11-25",
+   "files": [
+    "docs/documentation/server_admin/topics/admin-console-permissions/fine-grain-v2.adoc",
+    "docs/documentation/server_admin/topics/clients/con-protocol-mappers.adoc",
+    "js/apps/admin-ui/maven-resources/theme/keycloak.v2/admin/messages/messages_en.properties"
+   ],
+   "title": "Clarify 'Allowed restricted client attributes for client administrators' docs and tooltips"
+  },
+  "55506": {
+   "created": "2026-11-25",
+   "files": [
+    "services/src/main/java/org/keycloak/services/resources/account/resources/ResourceService.java",
+    "tests/base/src/test/java/org/keycloak/tests/account/ResourcesRestServiceTest.java"
+   ],
+   "title": "Validate owner-managed access and resource scopes when sharing via the Account API"
+  },
+  "55510": {
+   "created": "2026-11-25",
+   "files": [
+    "js/apps/account-ui/src/api.ts",
+    "js/apps/account-ui/test/resources.spec.ts"
+   ],
+   "title": "Report an error when sharing a resource fails in the account console"
+  },
+  "55511": {
+   "created": "2026-11-25",
+   "files": [
+    "services/src/main/java/org/keycloak/authentication/requiredactions/VerifyEmail.java",
+    "services/src/main/java/org/keycloak/authentication/requiredactions/util/EmailCooldownManager.java",
+    "tests/base/src/test/java/org/keycloak/tests/forms/RegisterWithEmailVerificationTest.java",
+    "testsuite/model/src/test/java/org/keycloak/testsuite/model/singleUseObject/SingleUseObjectModelTest.java"
+   ],
+   "title": "Admit a single concurrent verification email send per cooldown window"
+  },
+  "55516": {
+   "created": "2026-11-25",
+   "files": [
+    "model/infinispan/src/main/java/org/keycloak/models/sessions/infinispan/InfinispanUserLoginFailureProviderFactory.java",
+    "model/infinispan/src/main/java/org/keycloak/models/sessions/infinispan/InfinispanUserSessionProviderFactory.java",
+    "model/infinispan/src/main/java/org/keycloak/models/sessions/infinispan/changes/UserSessionPersistentChangelogBasedTransaction.java",
+    "model/infinispan/src/main/java/org/keycloak/models/sessions/infinispan/events/AbstractUserSessionClusterListener.java",
+    "model/infinispan/src/main/java/org/keycloak/models/sessions/infinispan/expiration/ExpirationTaskFactory.java",
+    "model/jpa/src/main/java/org/keycloak/events/jpa/JpaEventStoreProviderFactory.java",
+    "model/jpa/src/main/java/org/keycloak/models/jpa/JpaRealmProviderFactory.java"
+   ],
+   "title": "Reach Keycloak's own providers instead of the default provider"
+  },
+  "55520": {
+   "created": "2026-11-25",
+   "files": [
+    "federation/ldap/src/main/java/org/keycloak/storage/ldap/LDAPStorageProvider.java",
+    "federation/ldap/src/main/java/org/keycloak/storage/ldap/mappers/UserAttributeLDAPStorageMapper.java",
+    "model/infinispan/src/main/java/org/keycloak/models/cache/infinispan/RealmCacheSession.java",
+    "model/infinispan/src/main/java/org/keycloak/models/cache/infinispan/UserCacheSession.java",
+    "model/infinispan/src/main/java/org/keycloak/models/cache/infinispan/idp/InfinispanIdentityProviderStorageProvider.java",
+    "model/infinispan/src/main/java/org/keycloak/models/cache/infinispan/organization/InfinispanOrganizationProvider.java",
+    "model/storage-private/src/main/java/org/keycloak/migration/MigrationModelManager.java",
+    "model/storage-private/src/main/java/org/keycloak/storage/UserStorageManager.java",
+    "model/storage-private/src/main/java/org/keycloak/storage/UserStoragePrivateUtil.java",
+    "model/storage/src/main/java/org/keycloak/credential/UserCredentialManager.java",
+    "quarkus/runtime/src/main/java/org/keycloak/quarkus/runtime/tracing/OTelHttpClientFactory.java",
+    "server-spi/src/main/java/org/keycloak/provider/Provider.java",
+    "server-spi/src/main/java/org/keycloak/provider/ProviderFactory.java",
+    "server-spi/src/main/java/org/keycloak/provider/Unwrappable.java"
+   ],
+   "title": "Add unwrap() to providers and factories, so an extension can wrap them"
+  },
+  "55521": {
+   "created": "2026-11-25",
+   "files": [
+    "adapters/saml/core/src/main/java/org/keycloak/adapters/saml/profile/AbstractSamlAuthenticationHandler.java",
+    "adapters/saml/wildfly-elytron/src/main/java/org/keycloak/adapters/saml/elytron/ElytronSamlSessionStore.java",
+    "adapters/saml/wildfly-elytron/src/main/java/org/keycloak/adapters/saml/elytron/IdMapperUpdaterSessionListener.java",
+    "adapters/saml/wildfly-elytron/src/test/java/org/keycloak/adapters/saml/elytron/ElytronSamlSessionStoreTest.java",
+    "adapters/spi/adapter-spi/src/main/java/org/keycloak/adapters/spi/InMemorySessionIdMapper.java",
+    "adapters/spi/adapter-spi/src/main/java/org/keycloak/adapters/spi/SessionIdMapper.java",
+    "adapters/spi/adapter-spi/src/test/java/org/keycloak/adapters/spi/InMemorySessionIdMapperTest.java",
+    "docs/documentation/upgrading/topics/changes/changes-next-saml-session-id-mapper.adoc",
+    "testsuite/integration-arquillian/tests/base/src/test/java/org/keycloak/testsuite/adapter/servlet/SAMLLogoutAdapterTest.java"
+   ],
+   "title": "Invalidate all matching SAML adapter sessions on logout"
+  },
+  "55538": {
+   "created": "2026-11-25",
+   "files": [
+    "services/src/main/java/org/keycloak/services/resources/admin/ClientResource.java",
+    "tests/base/src/test/java/org/keycloak/tests/admin/PermissionsTest.java"
+   ],
+   "title": "Return 403 when invalidating the rotated client secret without permission"
+  },
+  "55546": {
+   "created": "2026-11-25",
+   "files": [
+    "rest/admin-v2/services/src/main/java/org/keycloak/rest/admin/api/client/DefaultClientApi.java",
+    "rest/admin-v2/services/src/main/java/org/keycloak/rest/admin/api/client/DefaultClientsApi.java",
+    "rest/admin-v2/tests/src/test/java/org/keycloak/tests/admin/client/v2/ClientApiV2AuthorizationTest.java"
+   ],
+   "title": "fix: aligning the anti-phishing check with scim"
+  },
+  "55557": {
+   "created": "2026-11-25",
+   "files": [
+    "js/libs/ui-shared/src/controls/table/KeycloakDataTable.test.tsx",
+    "js/libs/ui-shared/src/controls/table/KeycloakDataTable.tsx"
+   ],
+   "title": "Fix duplicate row selections in the Admin Console"
+  },
+  "55558": {
+   "created": "2026-11-25",
+   "files": [
+    "js/apps/account-ui/src/personal-info/PersonalInfo.tsx",
+    "js/apps/account-ui/test/personal-info/personal-info.spec.ts"
+   ],
+   "title": "Restore saved profile values on cancel"
+  },
+  "55559": {
+   "created": "2026-11-25",
+   "files": [
+    "js/apps/admin-ui/src/groups/components/GroupTree.tsx",
+    "js/apps/admin-ui/test/groups/list.spec.ts"
+   ],
+   "title": "Reset group tree pagination when search changes"
+  },
+  "55560": {
+   "created": "2026-11-25",
+   "files": [
+    "js/apps/admin-ui/src/authentication/components/DraggableTable.tsx",
+    "js/apps/admin-ui/src/realm-settings/user-profile/AttributesTab.tsx",
+    "js/apps/admin-ui/src/realm-settings/user-profile/UserProfileContext.tsx",
+    "js/apps/admin-ui/test/realm-settings/keys.spec.ts",
+    "js/apps/admin-ui/test/realm-settings/userprofile.spec.ts",
+    "js/apps/admin-ui/test/utils/AdminClient.ts"
+   ],
+   "title": "Preserve hidden positions when reordering profile attributes"
+  },
+  "55561": {
+   "created": "2026-11-25",
+   "files": [
+    ".github/workflows/operator-ci.yml",
+    "docs/guides/operator/installation.adoc",
+    "operator/src/main/kubernetes/kubernetes.yml",
+    "operator/src/main/resources/application.properties"
+   ],
+   "title": "Render the operator Helm chart's resources and scheduling from values"
+  },
+  "55563": {
+   "created": "2026-11-26",
+   "files": [
+    "js/apps/account-ui/package.json",
+    "js/apps/admin-ui/package.json",
+    "js/apps/create-keycloak-theme/package.json",
+    "js/apps/keycloak-server/package.json",
+    "js/libs/keycloak-admin-client/package.json",
+    "js/libs/ui-shared/package.json",
+    "js/package.json",
+    "js/pnpm-lock.yaml",
+    "js/themes-vendor/package.json"
+   ],
+   "title": "Bump the npm-dependencies group across 1 directory with 33 updates"
+  },
+  "55573": {
+   "created": "2026-11-26",
+   "files": [
+    "model/infinispan/src/main/java/org/keycloak/connections/infinispan/DefaultInfinispanConnectionProviderFactory.java",
+    "model/infinispan/src/test/java/org/keycloak/connections/infinispan/EmbeddedOperationalInfoTest.java",
+    "tests/base/src/test/java/org/keycloak/tests/admin/ServerInfoTest.java"
+   ],
+   "title": "Do not report clustered caches without configuration in the server info"
+  },
+  "55577": {
+   "created": "2026-11-26",
+   "files": [
+    "ssf/tests/base/src/test/java/org/keycloak/tests/ssf/transmitter/SsfTransmitterRestrictedAdminEventTests.java",
+    "ssf/transmitter/src/main/java/org/keycloak/ssf/transmitter/stream/storage/SsfStreamStore.java",
+    "ssf/transmitter/src/main/java/org/keycloak/ssf/transmitter/stream/storage/client/ClientStreamStore.java"
+   ],
+   "title": "Resolve SSF receiver streams without the acting admin's fine-grained permissions"
+  },
+  "55580": {
+   "created": "2026-11-26",
+   "files": [
+    "integration/client-cli/admin-cli/src/main/java/org/keycloak/client/cli/util/HttpUtil.java",
+    "integration/client-cli/admin-cli/src/main/java/org/keycloak/client/registration/cli/commands/DeleteCmd.java",
+    "integration/client-cli/admin-cli/src/main/java/org/keycloak/client/registration/cli/commands/GetCmd.java",
+    "integration/client-cli/admin-cli/src/main/java/org/keycloak/client/registration/cli/commands/UpdateCmd.java",
+    "integration/client-cli/admin-cli/src/test/java/org/keycloak/client/cli/util/HttpUtilEncodingTest.java"
+   ],
+   "title": "Encode kcreg client IDs as path segments"
+  },
+  "55582": {
+   "created": "2026-11-26",
+   "files": [
+    "docs/documentation/upgrading/topics/changes/changes-27_0_0.adoc",
+    "docs/guides/securing-apps/client-registration-cli.adoc",
+    "integration/client-cli/admin-cli/src/main/java/org/keycloak/client/registration/cli/CmdStdinContext.java",
+    "integration/client-cli/admin-cli/src/main/java/org/keycloak/client/registration/cli/EndpointType.java",
+    "integration/client-cli/admin-cli/src/main/java/org/keycloak/client/registration/cli/commands/AttrsCmd.java",
+    "integration/client-cli/admin-cli/src/main/java/org/keycloak/client/registration/cli/commands/CreateCmd.java",
+    "integration/client-cli/admin-cli/src/main/java/org/keycloak/client/registration/cli/commands/DeleteCmd.java",
+    "integration/client-cli/admin-cli/src/main/java/org/keycloak/client/registration/cli/commands/GetCmd.java",
+    "integration/client-cli/admin-cli/src/main/java/org/keycloak/client/registration/cli/commands/UpdateCmd.java",
+    "tests/base/src/test/java/org/keycloak/tests/cli/registration/AbstractRegCliTest.java",
+    "tests/base/src/test/java/org/keycloak/tests/cli/registration/KcRegCreateTest.java",
+    "tests/base/src/test/java/org/keycloak/tests/cli/registration/KcRegTest.java",
+    "tests/base/src/test/java/org/keycloak/tests/cli/registration/KcRegUpdateTest.java",
+    "tests/base/src/test/java/org/keycloak/tests/cli/registration/KcRegUpdateTokenTest.java"
+   ],
+   "title": "Make kcreg default to the OIDC registration endpoint"
+  },
+  "55584": {
+   "created": "2026-11-26",
+   "files": [
+    "docs/documentation/server_admin/topics/scim/managing-groups.adoc",
+    "docs/documentation/server_admin/topics/scim/managing-users.adoc",
+    "docs/documentation/upgrading/topics/changes/changes-26_8_3.adoc",
+    "scim/core/src/main/java/org/keycloak/scim/protocol/request/PatchRequest.java",
+    "scim/core/src/main/java/org/keycloak/scim/resource/schema/AbstractModelSchema.java",
+    "scim/core/src/main/java/org/keycloak/scim/resource/schema/ModelSchema.java",
+    "scim/core/src/main/java/org/keycloak/scim/resource/schema/attribute/AttributeMapper.java",
+    "scim/core/src/main/java/org/keycloak/scim/resource/schema/path/Path.java",
+    "scim/core/src/main/java/org/keycloak/scim/resource/spi/AbstractScimResourceTypeProvider.java",
+    "scim/model/src/main/java/org/keycloak/scim/model/group/GroupCoreModelSchema.java",
+    "scim/model/src/main/java/org/keycloak/scim/model/user/UserCoreModelSchema.java",
+    "scim/tests/base/src/test/java/org/keycloak/tests/scim/tck/AdminGroupProtectionTest.java",
+    "scim/tests/base/src/test/java/org/keycloak/tests/scim/tck/GroupTest.java",
+    "scim/tests/base/src/test/java/org/keycloak/tests/scim/tck/UserTest.java"
+   ],
+   "title": "Remove the SCIM group members or user groups listed in a PATCH remove value- #55310"
+  },
+  "55586": {
+   "created": "2026-11-26",
+   "files": [
+    "common/src/main/java/org/keycloak/common/Profile.java",
+    "core/src/main/java/org/keycloak/representations/idm/UserRepresentation.java",
+    "model/infinispan/src/main/java/org/keycloak/models/cache/infinispan/UserAdapter.java",
+    "model/infinispan/src/main/java/org/keycloak/models/cache/infinispan/entities/CachedUser.java",
+    "model/jpa/src/main/java/org/keycloak/models/jpa/JpaUserProvider.java",
+    "model/jpa/src/main/java/org/keycloak/models/jpa/UserAdapter.java",
+    "model/jpa/src/main/java/org/keycloak/models/jpa/entities/UserEntity.java",
+    "model/jpa/src/main/resources/META-INF/jpa-changelog-27.0.0.xml",
+    "model/storage-private/src/main/java/org/keycloak/storage/datastore/DefaultExportImportManager.java",
+    "model/storage/src/main/java/org/keycloak/storage/adapter/AbstractUserAdapterFederatedStorage.java",
+    "server-spi-private/src/main/java/org/keycloak/models/utils/ModelToRepresentation.java",
+    "server-spi-private/src/main/java/org/keycloak/storage/adapter/AbstractInMemoryUserAdapter.java",
+    "server-spi/src/main/java/org/keycloak/models/UserModel.java",
+    "server-spi/src/main/java/org/keycloak/models/utils/UserModelDelegate.java",
+    "services/src/main/java/org/keycloak/protocol/oidc/grants/ClientCredentialsGrantType.java",
+    "services/src/main/java/org/keycloak/protocol/oidc/grants/ResourceOwnerPasswordCredentialsGrantType.java",
+    "services/src/main/java/org/keycloak/protocol/oidc/grants/ciba/CibaGrantType.java",
+    "services/src/main/java/org/keycloak/services/managers/AuthenticationManager.java",
+    "services/src/main/java/org/keycloak/services/resources/admin/UsersResource.java",
+    "services/src/main/java/org/keycloak/userprofile/LoginActivityAttributeRegistrar.java",
+    "services/src/test/java/org/keycloak/userprofile/LoginActivityAttributeRegistrarTest.java",
+    "tests/base/src/test/java/org/keycloak/tests/admin/user/LastSuccessfulAuthenticationTest.java"
+   ],
+   "title": "Admin: Adding login auditing"
+  },
+  "55588": {
+   "created": "2026-11-26",
+   "files": [
+    "services/src/main/java/org/keycloak/authentication/authenticators/util/AcrStore.java",
+    "tests/base/src/test/java/org/keycloak/tests/forms/LevelOfAssuranceEssentialAcrTest.java"
+   ],
+   "title": "Fix second factor got skipped when login started from forgot password page."
+  },
+  "55589": {
+   "created": "2026-11-26",
+   "files": [
+    "services/src/main/java/org/keycloak/authentication/authenticators/util/AcrStore.java",
+    "tests/base/src/test/java/org/keycloak/tests/forms/LevelOfAssuranceEssentialAcrTest.java"
+   ],
+   "title": "Fix second factor got skipped when login started from forgot password page."
+  },
+  "55591": {
+   "created": "2026-11-26",
+   "files": [
+    "services/src/main/java/org/keycloak/authorization/authorization/AuthorizationTokenService.java",
+    "tests/base/src/test/java/org/keycloak/tests/authz/services/uma/UmaGrantTypeTest.java"
+   ],
+   "title": "Make UMA ticket resource resolution independent of permission order"
+  },
+  "55600": {
+   "created": "2026-11-26",
+   "files": [
+    "model/storage-private/src/main/java/org/keycloak/storage/datastore/DefaultExportImportManager.java",
+    "testsuite/integration-arquillian/tests/base/src/test/java/org/keycloak/testsuite/organization/exportimport/OrganizationExportTest.java"
+   ],
+   "title": "Preserve organization group descriptions when importing a realm"
+  },
+  "55610": {
+   "created": "2026-11-27",
+   "files": [
+    ".github/copilot-instructions.md",
+    ".github/workflows/ci.yml",
+    "authz/client/pom.xml",
+    "common/pom.xml",
+    "core/pom.xml",
+    "crypto/default/src/main/java/org/keycloak/crypto/def/BCUserIdentityExtractorProvider.java",
+    "crypto/elytron/src/main/java/org/keycloak/crypto/elytron/ElytronUserIdentityExtractorProvider.java",
+    "crypto/fips1402/src/main/java/org/keycloak/crypto/fips/BCFIPSUserIdentityExtractorProvider.java",
+    "crypto/fips1402/src/main/java/org/keycloak/crypto/fips/FIPS1402Provider.java",
+    "docs/building.md",
+    "docs/documentation/tests/pom.xml",
+    "docs/documentation/upgrading/topics/changes/changes-27_0_0.adoc",
+    "docs/guides/server/fips.adoc",
+    "docs/guides/server/supported-configurations.adoc",
+    "integration/admin-client-core/pom.xml",
+    "integration/admin-client-jackson3/pom.xml",
+    "integration/admin-client/pom.xml",
+    "integration/client-cli/pom.xml",
+    "integration/pom.xml",
+    "misc/db-compatibility-verifier/pom.xml",
+    "misc/theme-verifier/pom.xml",
+    "misc/vuln-to-issues/pom.xml",
+    "operator/README.md",
+    "pom.xml",
+    "rest/admin-v2/api/pom.xml",
+    "rest/admin-v2/api/src/main/java/org/keycloak/admin/api/ListOptions.java",
+    "rest/admin-v2/api/src/test/java/org/keycloak/admin/api/ListOptionsTest.java",
+    "rest/admin-v2/api/src/test/java/org/keycloak/admin/api/TypedResponseTest.java",
+    "rest/admin-v2/services/pom.xml",
+    "services/src/main/java/org/keycloak/truststore/TruststoreBuilder.java",
+    "testsuite/integration-arquillian/servers/auth-server/common/fips/kc.java.security",
+    "testsuite/integration-arquillian/tests/pom.xml"
+   ],
+   "title": "Remove OpenJDK 17 support on server side"
+  },
+  "55611": {
+   "created": "2026-11-27",
+   "files": [
+    "scim/core/src/main/java/org/keycloak/scim/resource/schema/AbstractModelSchema.java",
+    "scim/core/src/main/java/org/keycloak/scim/resource/schema/path/Path.java",
+    "scim/core/src/main/java/org/keycloak/scim/resource/spi/ScimNoTargetException.java",
+    "scim/core/src/test/java/org/keycloak/scim/resource/schema/path/PathTest.java",
+    "scim/services/src/main/java/org/keycloak/scim/services/Error.java",
+    "scim/tests/base/src/test/java/org/keycloak/tests/scim/tck/UserTest.java"
+   ],
+   "title": "Resolve SCIM PATCH value filters on any sub-attribute"
+  },
+  "55613": {
+   "created": "2026-11-27",
+   "files": [
+    "docs/documentation/server_admin/topics/login-settings/forgot-password.adoc",
+    "docs/documentation/upgrading/topics/changes/changes-26_8_3.adoc",
+    "services/src/main/java/org/keycloak/authentication/authenticators/resetcred/ResetCredentialEmail.java",
+    "services/src/main/java/org/keycloak/authentication/requiredactions/util/EmailCooldownManager.java",
+    "tests/base/src/test/java/org/keycloak/tests/forms/ResetPasswordTest.java",
+    "tests/base/src/test/java/org/keycloak/tests/i18n/EmailTest.java",
+    "tests/base/src/test/java/org/keycloak/tests/sessionlimits/UserSessionLimitsTest.java",
+    "testsuite/integration-arquillian/tests/base/src/test/java/org/keycloak/testsuite/federation/ldap/LDAPNoCacheTest.java",
+    "testsuite/integration-arquillian/tests/base/src/test/java/org/keycloak/testsuite/forms/ResetPasswordTest.java"
+   ],
+   "title": "Add a cooldown for reset password emails"
+  },
+  "55615": {
+   "created": "2026-11-27",
+   "files": [
+    "docs/documentation/upgrading/topics/changes/changes-27_0_0.adoc",
+    "docs/guides/operator/rolling-updates.adoc",
+    "operator/src/main/java/org/keycloak/operator/controllers/KeycloakController.java",
+    "operator/src/main/java/org/keycloak/operator/controllers/KeycloakUpdateJobDependentResource.java",
+    "operator/src/main/java/org/keycloak/operator/update/UpdateLogic.java",
+    "operator/src/main/java/org/keycloak/operator/update/impl/AutoUpdateLogic.java",
+    "operator/src/main/java/org/keycloak/operator/update/impl/BaseUpdateLogic.java",
+    "operator/src/test/java/org/keycloak/operator/testsuite/integration/UpdateTest.java",
+    "operator/src/test/java/org/keycloak/operator/update/impl/AutoUpdateLogicTest.java"
+   ],
+   "title": "Retry the update job when the compatibility check has no result"
+  },
+  "55620": {
+   "created": "2026-11-27",
+   "files": [
+    "services/src/main/java/org/keycloak/protocol/oidc/tokenexchange/V1TokenExchangeProvider.java",
+    "tests/base/src/test/java/org/keycloak/tests/oauth/tokenexchange/LegacyTokenExchangeTransientClientSessionTest.java"
+   ],
+   "title": "Keep the session id in legacy token exchange of transient client session tokens"
+  },
+  "55621": {
+   "created": "2026-11-27",
+   "files": [
+    "services/src/main/java/org/keycloak/broker/oid4vp/DcqlQuery.java",
+    "services/src/main/java/org/keycloak/broker/oid4vp/OID4VPIdentityProviderEndpoint.java",
+    "services/src/main/java/org/keycloak/broker/oid4vp/mappers/AbstractOID4VPClaimMapper.java",
+    "services/src/main/java/org/keycloak/broker/oid4vp/mappers/ClaimPath.java",
+    "services/src/test/java/org/keycloak/broker/oid4vp/mappers/ClaimPathTest.java",
+    "tests/base/src/test/java/org/keycloak/tests/oid4vc/OID4VCBasicWallet.java",
+    "tests/base/src/test/java/org/keycloak/tests/oid4vc/presentation/OID4VPCredentialWithoutMappersTest.java",
+    "tests/base/src/test/java/org/keycloak/tests/oid4vc/presentation/OID4VPMultiCredentialTest.java",
+    "tests/base/src/test/java/org/keycloak/tests/oid4vc/presentation/OID4VPTrustMaterialDelegationTest.java",
+    "tests/base/src/test/java/org/keycloak/tests/oid4vc/presentation/OID4VPX509HashDirectPostTest.java"
+   ],
+   "title": "[OID4VP] Enforce DCQL binding on verified presentations"
+  },
+  "55622": {
+   "created": "2026-11-27",
+   "files": [
+    "authz/policy/common/src/main/java/org/keycloak/authorization/policy/provider/aggregated/AggregatePolicyProvider.java",
+    "authz/policy/common/src/main/java/org/keycloak/authorization/policy/provider/group/GroupPolicyProvider.java",
+    "core/src/main/java/org/keycloak/representations/idm/authorization/PolicyEvaluationResponse.java",
+    "docs/documentation/server_admin/topics/admin-console-permissions/fine-grain-v2.adoc",
+    "docs/documentation/upgrading/topics/changes/changes-27_0_0.adoc",
+    "js/apps/admin-ui/maven-resources/theme/keycloak.v2/admin/messages/messages_en.properties",
+    "js/apps/admin-ui/src/permissions-configuration/permission-evaluation/PermissionEvaluationResult.tsx",
+    "js/libs/keycloak-admin-client/src/defs/policyResultRepresentation.ts",
+    "model/jpa/src/main/java/org/keycloak/models/jpa/JpaUserPartialEvaluationProvider.java",
+    "server-spi-private/src/main/java/org/keycloak/authorization/fgap/evaluation/FGAPDecision.java",
+    "server-spi-private/src/main/java/org/keycloak/authorization/fgap/evaluation/FGAPEvaluation.java",
+    "server-spi-private/src/main/java/org/keycloak/authorization/fgap/evaluation/FGAPPolicyEvaluator.java",
+    "server-spi-private/src/main/java/org/keycloak/authorization/fgap/evaluation/GroupMemberDecision.java",
+    "server-spi-private/src/main/java/org/keycloak/authorization/fgap/evaluation/GroupMemberPermissions.java",
+    "server-spi-private/src/main/java/org/keycloak/authorization/fgap/evaluation/partial/PartialEvaluationContext.java",
+    "server-spi-private/src/main/java/org/keycloak/authorization/fgap/evaluation/partial/PartialEvaluationPolicyProvider.java",
+    "server-spi-private/src/main/java/org/keycloak/authorization/fgap/evaluation/partial/PartialEvaluator.java",
+    "server-spi-private/src/main/java/org/keycloak/authorization/fgap/evaluation/partial/UserResourceTypePolicyEvaluator.java",
+    "server-spi-private/src/main/java/org/keycloak/authorization/permission/ResourcePermission.java",
+    "server-spi-private/src/main/java/org/keycloak/authorization/policy/evaluation/DefaultPolicyEvaluator.java",
+    "services/src/main/java/org/keycloak/authorization/admin/representation/FGAPPolicyEvaluationResponseBuilder.java",
+    "tests/base/src/test/java/org/keycloak/tests/admin/authz/fgap/UserResourceTypeEvaluationSpecTest.java",
+    "tests/base/src/test/java/org/keycloak/tests/admin/authz/fgap/UserResourceTypeEvaluationTest.java",
+    "tests/base/src/test/java/org/keycloak/tests/admin/authz/fgap/UserResourceTypeFilteringTest.java"
+   ],
+   "title": "FGAP v2: allow delegated admins to access users who also belong to groups delegated to other admins (parity with v1)"
+  },
+  "55626": {
+   "created": "2026-11-27",
+   "files": [
+    "quarkus/tests/integration/src/test/java/org/keycloak/it/cli/dist/OpenApiDistTest.java"
+   ],
+   "title": "[Quarkus 4] Make the Swagger UI test independent of redirect settings"
+  },
+  "55631": {
+   "created": "2026-11-27",
+   "files": [
+    "federation/ldap/src/main/java/org/keycloak/storage/ldap/mappers/membership/group/GroupLDAPStorageMapper.java",
+    "testsuite/integration-arquillian/tests/base/src/test/java/org/keycloak/testsuite/federation/ldap/LDAPGroupMapperSyncTest.java"
+   ],
+   "title": "Do not loop forever on LDAP group sync when the batch size for sync is 0"
+  },
+  "55635": {
+   "created": "2026-11-27",
+   "files": [
+    "federation/ldap/src/main/java/org/keycloak/storage/ldap/LDAPConfig.java",
+    "federation/ldap/src/test/java/org/keycloak/storage/ldap/LDAPConfigTest.java"
+   ],
+   "title": "Prevent LDAP group sync from looping forever when batch size is zero"
+  },
+  "55636": {
+   "created": "2026-11-27",
+   "files": [
+    "services/src/main/java/org/keycloak/authorization/authorization/AuthorizationTokenService.java",
+    "services/src/main/java/org/keycloak/protocol/oidc/grants/PermissionGrantType.java",
+    "tests/base/src/test/java/org/keycloak/tests/authz/services/uma/UmaClientValidationTest.java",
+    "tests/base/src/test/java/org/keycloak/tests/authz/services/uma/UmaDisabledResourceServerTest.java"
+   ],
+   "title": "Reject UMA requests targeting disabled resource server clients"
+  },
+  "55637": {
+   "created": "2026-11-27",
+   "files": [
+    "services/src/main/java/org/keycloak/authorization/authorization/AuthorizationTokenService.java",
+    "services/src/main/java/org/keycloak/protocol/oidc/grants/PermissionGrantType.java",
+    "tests/base/src/test/java/org/keycloak/tests/authz/services/uma/UmaClientValidationTest.java",
+    "tests/base/src/test/java/org/keycloak/tests/authz/services/uma/UmaDisabledResourceServerTest.java"
+   ],
+   "title": "Reject UMA requests targeting disabled resource server clients"
+  },
+  "55638": {
+   "created": "2026-11-27",
+   "files": [
+    "docs/documentation/server_development/topics/identity-brokering/tokens.adoc",
+    "docs/guides/securing-apps/token-exchange-migration.adoc",
+    "docs/guides/securing-apps/token-exchange.adoc"
+   ],
+   "title": "Migration Guide internal-external Token Exchange V1"
+  },
+  "55640": {
+   "created": "2026-11-27",
+   "files": [
+    "services/src/main/java/org/keycloak/authentication/requiredactions/UpdateTotp.java",
+    "testsuite/integration-arquillian/tests/base/src/test/java/org/keycloak/testsuite/actions/RequiredActionTotpSetupTest.java",
+    "testsuite/integration-arquillian/tests/base/src/test/java/org/keycloak/testsuite/federation/storage/UserStorageOTPTest.java"
+   ],
+   "title": "Emit error event when OTP setup code is invalid"
+  },
+  "55641": {
+   "created": "2026-11-27",
+   "files": [
+    "model/jpa/src/main/java/org/keycloak/models/workflow/JpaWorkflowStateProviderFactory.java",
+    "tests/base/src/test/java/org/keycloak/tests/workflow/step/DeleteClientStepTest.java"
+   ],
+   "title": "Clean up scheduled workflow state when a client is removed"
+  }
+ },
+ "pr:38570": {
+  "body": "Closes #38496\r\n\r\n<!---\r\nPlease read https://github.com/keycloak/keycloak/blob/main/CONTRIBUTING.md and follow these guidelines when contributing to Keycloak\r\n-->\r\n\r\nThis pull request introduces a new provider to create the Hot Rod client configuration. Users may extend the default implementation to fine-tune the setup. I have the method `org.keycloak.spi.infinispan.impl.remote.DefaultCacheRemoteConfigProviderFactory#createConfigurationBuilder()` protected for this purpose. \r\n\r\nI also considered creating a provider to instantiate the `RemoteCacheManager`, but I think it would be more complicated for users to extend it, mainly because of the indexes and schemas uploaded to the Infinispan cluster. To be safer, the method `org.keycloak.connections.infinispan.DefaultInfinispanConnectionProviderFactory#createRemoteCacheManager` is protected.\r\n\r\nTo be fair, I don't think users will ever need to extend any of these providers. ",
+  "labels": [
+   "team/cloud-native",
+   "team/core-clients",
+   "team/core-iam"
+  ],
+  "merged_at": "2025-04-16T15:08:43Z",
+  "title": "Create CacheRemoteConfigProvider"
+ },
+ "pr:42610": {
+  "body": "Closes #42608 \r\nCloses #42609\r\nCloses #42551\r\n\r\nSigned-off-by: stianst <stianst@gmail.com>\r\n",
+  "labels": [
+   "team/cloud-native",
+   "flaky-test",
+   "team/core-clients",
+   "team/core-iam",
+   "team/production-readiness"
+  ],
+  "merged_at": "2025-09-17T11:39:50Z",
+  "title": "Add federated subject configuration option to federated-jwt authenticator"
+ },
+ "pr:45978": {
+  "body": "Closes #45712\r\nCloses #46218\r\n\r\n* Adds a new module `scim` and sub-modules as a repository for all SCIM-related APIs, client, mode, services, and tests\r\n* The testsuite is based on the idea of providing a TCK for both SCIM client and server, so that we can make sure Keycloak is fully compliant with SCIM when integrating with other SCIM servers or acting as one.\r\n* The SCIM client is not intended to be used as a standalone client, but within the project code base or, eventually, by extensions.\r\n* The `model` module was created with flexibility in mind in order to make it easier to support additional resource types. There is a new SPI that provides the main hooks to automatically expose a resource type endpoint.\r\n* The `services` module was created based on the idea of keeping the protocol bits (server side) isolated from how we process resource types, so that it is only about processing SCIM requests and responses.\r\n* Initial support for `User`, `Group`, and `ServiceConfigProvider` resource types and their respective schemas\r\n* For the `User` resource type, the mechanism relies on the user profile metadata to map user attributes to a SCIM schema (core and enterprise schemas, basically) based on annotations, as well as to validate attribute values.\r\n* For the `Group` resource type, only the `displayName` is returned.\r\n* SCIM API protected using bearer authorization where the subject (e.g.: a service account) must be granted with admin roles such as `manage|view-users` and `manage|view-groups`.\r\n\r\n<!---\r\nPlease read https://github.com/keycloak/keycloak/blob/main/CONTRIBUTING.md and follow these guidelines when contributing to Keycloak\r\n-->\r\n",
+  "labels": [
+   "team/cloud-native",
+   "flaky-test",
+   "team/core-clients",
+   "team/core-iam",
+   "team/production-readiness"
+  ],
+  "merged_at": "2026-02-23T17:22:25Z",
+  "title": "Initial code for SCIM core and testsuite"
+ },
+ "pr:47874": {
+  "body": "close: #48114\r\n\r\nRather than relying on dependency exclusion, we can refactor to have a cleaner layer for clients to use. Basically the representations, validation annotations, and rest interfaces are now in the \"api\" module, with everything else in \"services\".\r\n\r\n<!---\r\nPlease read https://github.com/keycloak/keycloak/blob/main/CONTRIBUTING.md and follow these guidelines when contributing to Keycloak\r\n-->\r\n",
+  "labels": [
+   "team/cloud-native",
+   "flaky-test"
+  ],
+  "merged_at": "2026-04-16T13:18:42Z",
+  "title": "fix: creating a cleaner module for use by java clients"
+ },
+ "pr:48582": {
+  "body": "Closes #48095 \r\n\r\nAdds support for issuance of mDoc credentials.\r\n\r\nOID4VCI Conformance Tests passed using mdoc credential_format:\r\n  - oid4vci-1_0-issuer-metadata-test\r\n  - oid4vci-1_0-issuer-metadata-test-signed\r\n  - oid4vci-1_0-issuer-happy-flow\r\n  \r\n \r\n<img width=\"1428\" height=\"272\" alt=\"image\" src=\"https://github.com/user-attachments/assets/ccad68aa-d3a5-4df1-b4b7-739ac390d2de\" />\r\n\r\n\r\n<!---\r\nPlease read https://github.com/keycloak/keycloak/blob/main/CONTRIBUTING.md and follow these guidelines when contributing to Keycloak\r\n-->\r\n",
+  "labels": [
+   "flaky-test",
+   "team/core-protocols"
+  ],
+  "merged_at": "2026-08-25T15:54:27Z",
+  "title": "[OpenID4VCI] Add support for mDoc (#48095)"
+ },
+ "pr:48901": null,
+ "pr:53185": {
+  "body": "Adding scanning of `quarkus/deployment` with Snyk, due to limited amount of free scans we're only scanning this module for now. We can revisit in the future, and potentially drop Trivy completely if things don't improve.\r\n\r\nDropping scanning of the latest tag; as we know what issues are affecting the latest tag from issues with `backport/[stream]` pr `release/[unreleased version]`. This is already what the dashboard does.\r\n\r\nIn addition to supporting Snyk this also creates richer issues, populating with data from cve.org and adding the label `area/dependencies/quarkus` for dependencies declared in the Quarkus BOM, or label `area/dependencies/js` for pnpm dependencies. Behind the scenes we're using `find-dependency.sh` script to identify where a maven dependency is declared, this output will also be shown in the issue, making it easy to figure out where a maven dependency is declared.\r\n\r\nSome points worth mentioning around this PR:\r\n\r\n* I've had to introduce a custom GitHub API client has the hub4j library doesn't support advanced search, setting issue types, and searching labels. This is a general problem as hub4j library is far from complete, but there are no alternatives. Maybe we need to create our own at some point, or contribute to hub4j. For now this works though and the code is relatively small\r\n* The ignore files are fetched directly from the repository; this is because the step that parses the reports would otherwise have to check out multiple versions of the file; and somehow have a list of per-stream ignore files. That would be relatively messy, so the simpler option is just fetch the file directly from the repository\r\n\r\nExample summary output:\r\n<img width=\"1584\" height=\"719\" alt=\"image\" src=\"https://github.com/user-attachments/assets/1a31c4f9-24d8-446c-9067-df0c1a08d1a5\" />\r\n\r\nExample issue:\r\n<img width=\"1258\" height=\"939\" alt=\"image\" src=\"https://github.com/user-attachments/assets/a6476550-79e9-4d64-9626-f04c6521f21c\" />\r\n\r\nCloses #53184\r\n\r\nSigned-off-by: stianst <stianst@gmail.com>\r\n",
+  "labels": [
+   "status/hold",
+   "flaky-test"
+  ],
+  "merged_at": "2026-11-09T05:54:11Z",
+  "title": "Scan dependencies with Snyk as well as Trivy"
+ }
+}

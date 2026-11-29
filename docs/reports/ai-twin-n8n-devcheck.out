@@ -1,0 +1,16 @@
+# Port check: judge/ai_twin.py with the FROZEN rules (judge/ai_twin_rules.build_frozen_rules), scripts/ai_twin_check_dev_run.py ~/hackatum-repos/n8n fb1aec9c26, 2026-11-28 (after the review fixes, commit e0dd3aa).
+# Compare with the frozen n8n_all.out: same pairs (1451), authors (85), O1 diff -0.025, author-grouped CI [-0.071,+0.012], naive O2 +0.081. Last-digit differences in 3-decimal prints come from rounding to 4 decimals first.
+# 'commits read' 16852 vs 16849: the script's --since=2024-08-01 is read by git at the run's time of day; 'distinct twins' counts only pairs with a full window.
+== n8n (port, frozen rules) after A from 2025-03-01 00:00:00 +0000, history from 2024-08-01 00:00:00 +0000 (same days as the frozen script)
+commits read: 16852; after A: 14949; AI-marked 4129 (AI tool as author 1); bot 1074; autofix 1; unmarked 9745
+match strict: 1810/3819 = 47%; distinct twins 742; loose 3525/3819; pairs with full 30d window: 1451
+O1 blame jobs: 2952 (0 cached) in 140.51s
+O1 twin: n=1451 AI=0.1008 twin=0.1253 diff=-0.025 CI95 pairs[-0.039,-0.009] by author[-0.071,+0.012] authors=85
+O2 twin: n=1451 AI=0.7891 twin=0.7919 diff=-0.003 CI95 pairs[-0.029,+0.023] by author[-0.034,+0.033] authors=85
+O3 twin: n=1451 AI=0.8746 twin=0.8725 diff=+0.002 CI95 pairs[-0.015,+0.019] by author[-0.019,+0.021] authors=85
+O4 twin: n=1451 AI=529.46 twin=510.41 diff=+19.050 CI95 pairs[+6.030,+32.050] by author[+7.110,+32.820] authors=85
+NAIVE O1: AI n=300 0.0788 vs unmarked n=300 0.1099 diff=-0.031 CI95[-0.064,-0.000]
+NAIVE O2: AI n=3098 0.766 vs unmarked n=8158 0.6855 diff=+0.081 CI95[+0.062,+0.099]
+NAIVE O3: AI n=3098 0.8457 vs unmarked n=8158 0.7556 diff=+0.090 CI95[+0.075,+0.106]
+NAIVE O4: AI n=3098 640.3 vs unmarked n=8158 396.54 diff=+243.760 CI95[+146.870,+360.370]
+verdict: no_detectable_difference mde 5.9 pts; reasons: -

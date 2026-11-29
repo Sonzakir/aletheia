@@ -1,0 +1,435 @@
+diff --git a/pom.xml b/pom.xml
+index 9ffb098..f0f3f31 100644
+--- a/pom.xml
++++ b/pom.xml
+@@ -21,12 +21,17 @@
+ 		<dependency>
+ 			<groupId>org.eclipse.jdt</groupId>
+ 			<artifactId>org.eclipse.jdt.core</artifactId>
+-			<version>3.31.0</version>
++			<version>3.40.0</version>
+ 		</dependency>
+ 		<dependency>
+-			<groupId>org.eclipse.text</groupId>
++			<groupId>org.eclipse.platform</groupId>
+ 			<artifactId>org.eclipse.text</artifactId>
+-			<version>3.5.101</version>
++			<version>3.14.100</version>
++		</dependency>
++		<dependency>
++			<groupId>org.eclipse.platform</groupId>
++			<artifactId>org.eclipse.equinox.common</artifactId>
++			<version>3.19.200</version>
+ 		</dependency>
+ 		<dependency>
+ 			<groupId>commons-cli</groupId>
+diff --git a/src/Designite/SourceModel/SM_Package.java b/src/Designite/SourceModel/SM_Package.java
+index 20a5298..cd2b48a 100644
+--- a/src/Designite/SourceModel/SM_Package.java
++++ b/src/Designite/SourceModel/SM_Package.java
+@@ -142,6 +142,21 @@ public class SM_Package extends SM_SourceItem implements Parsable{
+ 		String path = inputArgs.getOutputFolder()
+ 				+ File.separator + Constants.TYPE_METRICS_PATH_SUFFIX;
+ 		CSVUtils.addToCSVFile(path, getMetricsAsARow(metrics, typeName));
++		exportForeignDataAccessesToCSV(metrics, typeName);
++	}
++
++	private void exportForeignDataAccessesToCSV(TypeMetrics metrics, String typeName) {
++		String path = inputArgs.getOutputFolder()
++				+ File.separator + Constants.FOREIGN_DATA_PATH_SUFFIX;
++		StringBuilder rows = new StringBuilder();
++		for (String access : metrics.getForeignDataAccesses()) {
++			int hash = access.lastIndexOf('#');
++			rows.append(getParentProject().getName()).append(',').append(getName()).append(',').append(typeName)
++				.append(',').append(access, 0, hash).append(',').append(access.substring(hash + 1)).append('\n');
++		}
++		if (rows.length() > 0) {
++			CSVUtils.addToCSVFile(path, rows.toString());
++		}
+ 	}
+ 	
+ 	private String getMetricsAsARow(TypeMetrics metrics, String typeName) {
+@@ -159,6 +174,8 @@ public class SM_Package extends SM_SourceItem implements Parsable{
+ 				+ "," + metrics.getLcom()
+ 				+ "," + metrics.getNumOfFanInTypes()
+ 				+ "," + metrics.getNumOfFanOutTypes()
++				+ "," + metrics.getTcc()
++				+ "," + metrics.getAtfd()
+ 				+ "\n";
+ 	}
+ 
+diff --git a/src/Designite/SourceModel/SM_Project.java b/src/Designite/SourceModel/SM_Project.java
+index 4e752d9..330d749 100644
+--- a/src/Designite/SourceModel/SM_Project.java
++++ b/src/Designite/SourceModel/SM_Project.java
+@@ -152,16 +152,16 @@ public class SM_Project extends SM_SourceItem implements Parsable {
+ 
+ 	private CompilationUnit createAST(final String content, String unitName) {
+ 		Document doc = new Document(content);
+-		final ASTParser parser = ASTParser.newParser(AST.JLS8);
++		final ASTParser parser = ASTParser.newParser(AST.getJLSLatest());
+ 		parser.setResolveBindings(true);
+ 		parser.setKind(ASTParser.K_COMPILATION_UNIT);
+ 		parser.setBindingsRecovery(true);
+ 		parser.setStatementsRecovery(true);
+ 		parser.setUnitName(unitName);
+ 		Map<String, String> options = JavaCore.getOptions();
+-		JavaCore.setComplianceOptions(JavaCore.VERSION_1_8, options);
++		JavaCore.setComplianceOptions(JavaCore.latestSupportedJavaVersion(), options); options.put(JavaCore.COMPILER_PB_ENABLE_PREVIEW_FEATURES, JavaCore.ENABLED);
+ 		parser.setCompilerOptions(options);
+-		String[] sources = { inputArgs.getSourceFolder() };
++		String[] sources = sourcePath();
+ 		parser.setEnvironment(null, sources, null, true);
+ 		parser.setSource(doc.get().toCharArray());
+ 
+@@ -254,4 +254,16 @@ public class SM_Project extends SM_SourceItem implements Parsable {
+ 		}
+ 	}
+ 
++
++	/** The input folder plus optional extra roots (-Ddesignite.sourcepath=a:b) so types of other modules resolve. */
++	private String[] sourcePath() {
++		java.util.List<String> roots = new java.util.ArrayList<>();
++		roots.add(inputArgs.getSourceFolder());
++		for (String root : System.getProperty("designite.sourcepath", "").split(File.pathSeparator)) {
++			if (!root.isEmpty() && !roots.contains(root)) {
++				roots.add(root);
++			}
++		}
++		return roots.toArray(new String[0]);
++	}
+ }
+diff --git a/src/Designite/metrics/TypeMetrics.java b/src/Designite/metrics/TypeMetrics.java
+index 773f050..5f049f1 100644
+--- a/src/Designite/metrics/TypeMetrics.java
++++ b/src/Designite/metrics/TypeMetrics.java
+@@ -25,6 +25,8 @@ public class TypeMetrics extends Metrics{
+ 	private int numOfFanOutTypes;
+ 	private int numOfFanInTypes;
+ 	private double lcom;
++	private double tcc = -1.0;
++	private java.util.Set<String> foreignDataAccesses = new java.util.TreeSet<>();
+ 	private SM_Type type;
+ 
+ 	public void setNumOfFields(int numOfFields) {
+@@ -121,4 +123,26 @@ public class TypeMetrics extends Metrics{
+ 		this.type = type;
+ 	}
+ 
++
++	public void setTcc(double tcc) {
++		this.tcc = tcc;
++	}
++
++	/** Tight Class Cohesion (Bieman & Kang 1995); -1 when fewer than 2 methods with a body. */
++	public double getTcc() {
++		return tcc;
++	}
++
++	public void setForeignDataAccesses(java.util.Set<String> accesses) {
++		this.foreignDataAccesses = accesses;
++	}
++
++	public java.util.Set<String> getForeignDataAccesses() {
++		return foreignDataAccesses;
++	}
++
++	/** Access To Foreign Data (Lanza & Marinescu 2006): distinct attributes of other classes used. */
++	public int getAtfd() {
++		return foreignDataAccesses.size();
++	}
+ }
+diff --git a/src/Designite/metrics/TypeMetricsExtractor.java b/src/Designite/metrics/TypeMetricsExtractor.java
+index 8aea65b..34cb961 100644
+--- a/src/Designite/metrics/TypeMetricsExtractor.java
++++ b/src/Designite/metrics/TypeMetricsExtractor.java
+@@ -9,6 +9,13 @@ import Designite.utils.models.Graph;
+ import Designite.utils.models.Vertex;
+ 
+ import java.util.ArrayList;
++import java.util.HashSet;
++import java.util.Set;
++import java.util.TreeSet;
++
++import org.eclipse.jdt.core.dom.ITypeBinding;
++
++import Designite.visitors.ForeignDataAccessVisitor;
+ import java.util.List;
+ 
+ public class TypeMetricsExtractor implements MetricExtractor{
+@@ -35,6 +42,8 @@ public class TypeMetricsExtractor implements MetricExtractor{
+         extractNumOfFanOutTypes();
+         extractNumOfFanInTypes();
+         extractLCOM();
++        extractTCC();
++        extractForeignDataAccesses();
+         typeMetrics.setType(this.type);
+         return typeMetrics;
+     }
+@@ -78,20 +87,27 @@ public class TypeMetricsExtractor implements MetricExtractor{
+     }
+ 
+     private int findInheritanceDepth(List<SM_Type> superTypes) {
+-        if (superTypes.size() == 0) {
+-            return 0;
+-        }
+-        List<SM_Type> deeperSuperTypes = new ArrayList<>();
+-        for (SM_Type superType : superTypes) {
+-            deeperSuperTypes.addAll(superType.getSuperTypes());
+-        }
+-        // FIXME : switch to iterative process to avoid stack overflows
+-        try {
+-            return findInheritanceDepth(deeperSuperTypes) + 1;
+-        } catch (StackOverflowError ex) {
+-            System.err.println("Inheritance depth analysis step skipped due to memory overflow.");
+-            return 0;
++        // Longest supertype chain, memoized; a type already on the current path is skipped, so cycles produced by
++        // name-based type resolution end the walk instead of growing the frontier list until the heap is exhausted.
++        return longestSuperTypeChain(superTypes, new java.util.HashMap<>(), new HashSet<>());
++    }
++
++    private int longestSuperTypeChain(List<SM_Type> types, java.util.Map<SM_Type, Integer> memo, Set<SM_Type> onPath) {
++        int best = 0;
++        for (SM_Type t : types) {
++            if (onPath.contains(t)) {
++                continue;
++            }
++            Integer depth = memo.get(t);
++            if (depth == null) {
++                onPath.add(t);
++                depth = 1 + longestSuperTypeChain(t.getSuperTypes(), memo, onPath);
++                onPath.remove(t);
++                memo.put(t, depth);
++            }
++            best = Math.max(best, depth);
+         }
++        return best;
+     }
+ 
+     private void extractWeightedMethodsPerClass() {
+@@ -186,4 +202,63 @@ public class TypeMetricsExtractor implements MetricExtractor{
+         return cleanComponents;
+     }
+ 
++
++    private List<SM_Method> methodsWithBody() {
++        List<SM_Method> out = new ArrayList<>();
++        for (SM_Method method : type.getMethodList()) {
++            if (!method.isConstructor() && method.hasBody()) {
++                out.add(method);
++            }
++        }
++        return out;
++    }
++
++    private void extractTCC() {
++        List<SM_Method> methods = methodsWithBody();
++        int n = methods.size();
++        if (n < 2) {
++            typeMetrics.setTcc(-1.0);
++            return;
++        }
++        int connected = 0;
++        for (int i = 0; i < n; i++) {
++            for (int j = i + 1; j < n; j++) {
++                if (sharesAField(methods.get(i), methods.get(j))) {
++                    connected++;
++                }
++            }
++        }
++        typeMetrics.setTcc(connected / (n * (n - 1) / 2.0));
++    }
++
++    private boolean sharesAField(SM_Method a, SM_Method b) {
++        for (SM_Field field : a.getDirectFieldAccesses()) {
++            if (b.getDirectFieldAccesses().contains(field)) {
++                return true;
++            }
++        }
++        return false;
++    }
++
++    private void extractForeignDataAccesses() {
++        ForeignDataAccessVisitor visitor = new ForeignDataAccessVisitor(ownHierarchy());
++        for (SM_Method method : methodsWithBody()) {
++            method.getMethodDeclaration().accept(visitor);
++        }
++        typeMetrics.setForeignDataAccesses(new TreeSet<>(visitor.getAccesses()));
++    }
++
++    private Set<String> ownHierarchy() {
++        Set<String> names = new HashSet<>();
++        ITypeBinding binding = type.getTypeDeclaration().resolveBinding();
++        while (binding != null) {
++            names.add(binding.getErasure().getQualifiedName());
++            for (ITypeBinding itf : binding.getInterfaces()) {
++                names.add(itf.getErasure().getQualifiedName());
++            }
++            binding = binding.getSuperclass();
++        }
++        names.add(type.getParentPkg().getName() + "." + type.getName());
++        return names;
++    }
+ }
+diff --git a/src/Designite/utils/CSVUtils.java b/src/Designite/utils/CSVUtils.java
+index b510852..c8a2f93 100644
+--- a/src/Designite/utils/CSVUtils.java
++++ b/src/Designite/utils/CSVUtils.java
+@@ -44,6 +44,7 @@ public class CSVUtils {
+ 		createCSVFile(dir.getPath() + File.separator + Constants.METHOD_METRICS_PATH_SUFFIX, Constants.METHOD_METRICS_HEADER);
+ 		createCSVFile(dir.getPath() + File.separator + Constants.DESIGN_CODE_SMELLS_PATH_SUFFIX, Constants.DESIGN_CODE_SMELLS_HEADER);
+ 		createCSVFile(dir.getPath() + File.separator + Constants.IMPLEMENTATION_CODE_SMELLS_PATH_SUFFIX, Constants.IMPLEMENTATION_CODE_SMELLS_HEADER);
++		createCSVFile(dir.getPath() + File.separator + Constants.FOREIGN_DATA_PATH_SUFFIX, Constants.FOREIGN_DATA_HEADER);
+ 	}
+ 	
+ 	private static void createCSVFile(String path, String header) {
+diff --git a/src/Designite/utils/Constants.java b/src/Designite/utils/Constants.java
+index e6352a6..aa9fde1 100644
+--- a/src/Designite/utils/Constants.java
++++ b/src/Designite/utils/Constants.java
+@@ -31,6 +31,15 @@ public class Constants {
+ 			+ ",LCOM"
+ 			+ ",FANIN"
+ 			+ ",FANOUT"
++			+ ",TCC"
++			+ ",ATFD"
++			+ "\n";
++	public static final String FOREIGN_DATA_PATH_SUFFIX = "foreignDataAccess.csv";
++	public static final String FOREIGN_DATA_HEADER = "Project Name"
++			+ ",Package Name"
++			+ ",Type Name"
++			+ ",Accessed Type"
++			+ ",Attribute"
+ 			+ "\n";
+ 	
+ 	public static final String METHOD_METRICS_HEADER = "Project Name"
+@@ -54,5 +63,5 @@ public class Constants {
+ 			+ ",Method Name"
+ 			+ ",Code Smell"
+ 			+ "\n";
+-	public static final boolean DEBUG = true;
++	public static final boolean DEBUG = false;
+ }
+diff --git a/src/Designite/visitors/ForeignDataAccessVisitor.java b/src/Designite/visitors/ForeignDataAccessVisitor.java
+new file mode 100644
+index 0000000..e10d214
+--- /dev/null
++++ b/src/Designite/visitors/ForeignDataAccessVisitor.java
+@@ -0,0 +1,117 @@
++package Designite.visitors;
++
++import java.util.Set;
++import java.util.TreeSet;
++
++import org.eclipse.jdt.core.dom.ASTVisitor;
++import org.eclipse.jdt.core.dom.Expression;
++import org.eclipse.jdt.core.dom.FieldAccess;
++import org.eclipse.jdt.core.dom.IBinding;
++import org.eclipse.jdt.core.dom.IMethodBinding;
++import org.eclipse.jdt.core.dom.ITypeBinding;
++import org.eclipse.jdt.core.dom.IVariableBinding;
++import org.eclipse.jdt.core.dom.MethodInvocation;
++import org.eclipse.jdt.core.dom.Modifier;
++import org.eclipse.jdt.core.dom.QualifiedName;
++import org.eclipse.jdt.core.dom.ThisExpression;
++
++/**
++ * Lanza & Marinescu (2006) ATFD input: attributes of OTHER classes that a method reads, directly
++ * (obj.field) or through an accessor (getX()/isX()/setX(v), or a record component accessor).
++ * Collects "OwnerType#attribute" strings; accesses to the own class hierarchy and to constants are skipped.
++ */
++public class ForeignDataAccessVisitor extends ASTVisitor {
++
++	private final Set<String> ownHierarchy;
++	private final Set<String> accesses = new TreeSet<>();
++
++	public ForeignDataAccessVisitor(Set<String> ownHierarchy) {
++		this.ownHierarchy = ownHierarchy;
++	}
++
++	public Set<String> getAccesses() {
++		return accesses;
++	}
++
++	@Override
++	public boolean visit(MethodInvocation node) {
++		Expression receiver = node.getExpression();
++		if (receiver == null || receiver instanceof ThisExpression) {
++			return true;
++		}
++		IMethodBinding method = node.resolveMethodBinding();
++		String attribute = accessorAttribute(node.getName().getIdentifier(), node.arguments().size(), method);
++		if (attribute != null) {
++			addIfForeign(ownerOf(method, receiver), attribute);
++		}
++		return true;
++	}
++
++	@Override
++	public boolean visit(FieldAccess node) {
++		if (!(node.getExpression() instanceof ThisExpression)) {
++			addFieldIfForeign(node.resolveFieldBinding());
++		}
++		return true;
++	}
++
++	@Override
++	public boolean visit(QualifiedName node) {
++		IBinding binding = node.resolveBinding();
++		if (binding instanceof IVariableBinding) {
++			addFieldIfForeign((IVariableBinding) binding);
++		}
++		return true;
++	}
++
++	private void addFieldIfForeign(IVariableBinding field) {
++		if (field == null || !field.isField() || field.getDeclaringClass() == null) {
++			return;
++		}
++		int mods = field.getModifiers();
++		if (Modifier.isStatic(mods) && Modifier.isFinal(mods)) {
++			return; // constants are not data of another object
++		}
++		addIfForeign(field.getDeclaringClass().getErasure().getQualifiedName(), field.getName());
++	}
++
++	private void addIfForeign(String owner, String attribute) {
++		if (owner == null || owner.isEmpty() || ownHierarchy.contains(owner)
++				|| owner.startsWith("java.") || owner.startsWith("javax.")) {
++			return;
++		}
++		accesses.add(owner + "#" + attribute);
++	}
++
++	private static String ownerOf(IMethodBinding method, Expression receiver) {
++		if (method != null && method.getDeclaringClass() != null) {
++			return method.getDeclaringClass().getErasure().getQualifiedName();
++		}
++		ITypeBinding type = receiver.resolveTypeBinding();
++		return type == null ? null : type.getErasure().getQualifiedName();
++	}
++
++	private static String accessorAttribute(String name, int args, IMethodBinding method) {
++		if (args == 0 && name.length() > 3 && name.startsWith("get") && Character.isUpperCase(name.charAt(3))) {
++			return decapitalize(name.substring(3));
++		}
++		if (args == 0 && name.length() > 2 && name.startsWith("is") && Character.isUpperCase(name.charAt(2))) {
++			return decapitalize(name.substring(2));
++		}
++		if (args == 1 && name.length() > 3 && name.startsWith("set") && Character.isUpperCase(name.charAt(3))) {
++			return decapitalize(name.substring(3));
++		}
++		if (args == 0 && method != null && method.getDeclaringClass() != null && method.getDeclaringClass().isRecord()) {
++			for (IVariableBinding component : method.getDeclaringClass().getDeclaredFields()) {
++				if (component.getName().equals(name) && !Modifier.isStatic(component.getModifiers())) {
++					return name;
++				}
++			}
++		}
++		return null;
++	}
++
++	private static String decapitalize(String s) {
++		return Character.toLowerCase(s.charAt(0)) + s.substring(1);
++	}
++}

@@ -1,0 +1,23 @@
+{
+ "about": "18 structural claims in Artemis PR text (A=2025-03-01, B=d8fc4519), picked and labelled by hand from the candidate sentences of the spec session (claims2_artemis.txt, dep_sentences.txt). The original 18-row list of the spec session was not saved, so this set was rebuilt. kind/from/to = what the sentence claims, in the repo's module names; from=null when the sentence names no source module. Used only to measure the pattern tier's recall (scripts/said_vs_did_recall.py).",
+ "claims": [
+  {"pr": 13739, "kind": "forbids", "from": "programming", "to": "jenkins", "sentence": "the `programming` module cannot depend on `jenkins`"},
+  {"pr": 13416, "kind": "forbids", "from": "account", "to": "course", "sentence": "so the account module gains no dependency on course internals"},
+  {"pr": 12784, "kind": "breaks_cycle", "from": "course", "to": "admin", "sentence": "`Organization` moved to `core` to break `course` <-> `admin` package cycle"},
+  {"pr": 12784, "kind": "moves_to", "from": null, "to": "core", "sentence": "`Organization` moved to `core`"},
+  {"pr": 12784, "kind": "moves_to", "from": "core", "to": "course", "sentence": "Carves a new `course` server module"},
+  {"pr": 12784, "kind": "moves_to", "from": "core", "to": "admin", "sentence": "a new `admin` server module (~123 Java files) out of the bloated `core` module"},
+  {"pr": 12681, "kind": "moves_to", "from": "core", "to": "calendar", "sentence": "Moves the calendar from `core` into its own module `calendar`"},
+  {"pr": 10558, "kind": "moves_to", "from": "entities", "to": "quiz", "sentence": "Moved quiz entities from `entities` to the quiz module."},
+  {"pr": 10559, "kind": "moves_to", "from": "entities", "to": "fileupload", "sentence": "Moved file upload exercise entities from `entities` to the fileupload module."},
+  {"pr": 10565, "kind": "moves_to", "from": "entities", "to": "iris", "sentence": "Moved iris entities from `entities` to the iris module."},
+  {"pr": 10554, "kind": "moves_to", "from": null, "to": "programming", "sentence": "Move programming entities to programming module in the client"},
+  {"pr": 12793, "kind": "moves_to", "from": "communication", "to": "notification", "sentence": "Extract notification module from communication"},
+  {"pr": 12810, "kind": "moves_to", "from": "programming", "to": "jenkins", "sentence": "Mechanically extracts the Jenkins CI server code from `programming/service/jenkins/...` into its own top-level module"},
+  {"pr": 10625, "kind": "moves_to", "from": "assessment", "to": "programming", "sentence": "moved one method from the assessment to the programming module"},
+  {"pr": 10958, "kind": "moves_to", "from": null, "to": "core", "sentence": "Moved the lecture-transcription into the core module"},
+  {"pr": 10532, "kind": "moves_to", "from": "course", "to": "core", "sentence": "Move course module to core"},
+  {"pr": 13656, "kind": "moves_to", "from": "communication", "to": "notification", "sentence": "moved from the `communication` module to the `notification` module"},
+  {"pr": 10631, "kind": "moves_to", "from": null, "to": "core", "sentence": "Move non-exercise related file upload functionality to core module"}
+ ]
+}

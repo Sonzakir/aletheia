@@ -1,0 +1,11 @@
+FEATURE = llm-proxy (branch soner/feat-llm-proxy)
+Goal: production-ready LLM layer for the CHECK24 proxy, fully testable WITHOUT a key (the key arrives tomorrow).
+Facts: base `https://llm.hackatum.check24.de/api/v1/proxy/` + `anthropic/auto/v1/messages` (Anthropic Messages wire format) or `openai/auto/v1/chat/completions` (OpenAI chat format). Header `Authorization: Bearer <key>`. Budget 150 USD/team/day. Full price table (USD per 1M tokens in/out, 157 models): `/Users/fazlisonerkiraz/Vaults/HackaTUM/01-Challenge/CHECK24-llm-models-2026-11-28-Soner.md` → embed as package data (e.g. `src/repojudge/judge/prices.json`, generated once by a small script you commit).
+Current code: `src/repojudge/llm.py` (Samet), `src/repojudge/judge/usage.py`, `_llm_paragraphs` in `src/repojudge/judge/run.py` (env REPOJUDGE_LLM_URL/KEY/MODEL).
+1. One client module for both wire formats. Env: `CHECK24_LLM_API_KEY` (alias `LLM_API_KEY`), `REPOJUDGE_LLM_PROVIDER=anthropic|openai`, `REPOJUDGE_LLM_MODEL` (default claude-haiku-5-5), `REPOJUDGE_LLM_BASE_URL` (default proxy). Keep the old REPOJUDGE_LLM_URL/KEY/MODEL working. Timeouts, bounded retries with backoff on 429/5xx, clear errors, never print the key. Token counts from the response `usage` field; USD from the price table.
+2. Per-analysis usage ledger `llm_usage.json` (model, provider, calls, cache hits, tokens in/out, USD, per-call rows: finding id, prompt sha, tokens, ms, status) for both `judge` and `analyze`; surfaced in judge.json/judge.md/Judge tab (keep UI edits minimal: another agent is reworking judge.js — touch only the usage box).
+3. `--llm-dry-run`: build the exact prompts for the top-K findings, estimate tokens (document the heuristic), estimated USD for claude-haiku-5-5, gpt-5-mini and claude-sonnet-5-5, write `llm_plan.json`, no network.
+4. `--llm-budget-usd` (default 2.0 per analysis): stop calling once spent, record it.
+5. `.env.example` at repo root (every variable, comments), `.env` in .gitignore, optional `.env` loading without new deps.
+6. Tests with a local fake HTTP server (thread) for both formats: success, 429→success, 500 exhausted, malformed JSON, citation guard drops a bad citation, budget stop. No real network in tests.
+7. With no key, outputs must say "LLM off (no key)" and show the dry-run estimate. Never fabricate model output.

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aletheia · repositories</title>
+<link rel="stylesheet" href="/hub/aletheia.css">
+<link rel="stylesheet" href="/hub/hub.css">
+<script src="/hub/hub.js" defer></script>
+<script src="/hub/nav.js" defer></script>
+</head>
+<body class="hb">
+<header class="top">
+  <div class="top-id">
+    <svg class="mark" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.25" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="10" cy="10" r="3.4" fill="currentColor"/></svg>
+    <span class="brand">Aletheia</span>
+    <h1 id="repo">Repositories</h1>
+  </div>
+  <div class="top-badges">
+    <span class="hb-conn" id="conn-status" aria-live="polite"></span>
+    <button class="hb-btn hb-primary" id="add-toggle" type="button" aria-expanded="false" aria-controls="add-panel">Add repository</button>
+  </div>
+</header>
+<main class="hb-main">
+  <section class="hb-card hb-add" id="add-panel" aria-labelledby="add-title" hidden>
+    <h2 class="hb-h2" id="add-title">Add a repository</h2>
+    <form id="add-form" novalidate>
+      <label class="hb-field hb-wide"><span>Repository URL</span>
+        <input id="add-url" name="url" autocomplete="off" spellcheck="false" required
+               placeholder="https://github.com/owner/repo or git@github.com:owner/repo.git"></label>
+      <div class="hb-row">
+        <label class="hb-field"><span>Before (A) <em>optional</em></span>
+          <input id="add-a" name="a" autocomplete="off" spellcheck="false" placeholder="sha, ref or YYYY-MM-DD; default 12 months ago"></label>
+        <label class="hb-field"><span>After (B) <em>optional</em></span>
+          <input id="add-b" name="b" autocomplete="off" spellcheck="false" placeholder="sha, ref or YYYY-MM-DD; default HEAD"></label>
+      </div>
+      <p class="hb-error" id="add-error" role="alert" hidden></p>
+      <div class="hb-actions">
+        <button class="hb-btn hb-primary" id="add-submit" type="submit">Add and analyze</button>
+        <button class="hb-btn" id="add-cancel" type="button">Cancel</button>
+        <span class="hb-note">Uses your git and ssh setup. Nothing from the repository is executed.</span>
+      </div>
+    </form>
+  </section>
+  <p class="hb-empty" id="repos-empty" hidden>No repositories yet. Add one to clone it and run the full analysis.</p>
+  <ul class="hb-list" id="repo-list" aria-label="Repositories"></ul>
+</main>
+</body>
+</html>

@@ -1,0 +1,151 @@
+/* repojudge design tokens, "d4 Quiet precision". This file is the single source.
+   tokens.js is generated from it for Cytoscape, which cannot read CSS variables:
+   uv run python scripts/gen_tokens.py
+   Light ground, for projection. Inline this file before style.css. */
+
+@font-face {
+  font-family: "Inter RJ";
+  src: url("fonts/inter-rj.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: block;
+}
+
+:root {
+  /* ground, surfaces, ink */
+  --ground: #ffffff;            /* map ground and page background */
+  --surface: #ffffff;           /* panels, rail, cards, code */
+  --surface-sunk: #fafafa;      /* hover rows, code header, table head */
+  --ink-1: #0a0a0b;             /* primary text, station rings */
+  --ink-2: #52525b;             /* secondary text */
+  --ink-3: #62626a;             /* meta text, captions, placeholders (>= 4.5:1 on every surface) */
+  --ink-disabled: #8a8a93;      /* disabled controls only */
+  --rule-1: #e2e2e6;            /* hairlines, panel borders */
+  --rule-2: #ececee;            /* row separators */
+  --rule-strong: #8a8a93;       /* control borders (>= 3:1 on surfaces) */
+  --chrome: #ffffff;            /* header bar (white in d4) */
+  --chrome-raise: #f4f4f5;      /* badges inside the header */
+  --chrome-edge: #e2e2e6;
+  --on-chrome: #0a0a0b;
+  --on-chrome-2: #52525b;
+  --shadow-pop: 0 0 0 1px #e2e2e6;   /* tooltips and popovers only */
+
+  /* interaction */
+  --link: #4338ca;
+  --focus: #4338ca;
+  --focus-on-chrome: #4338ca;    /* focus ring inside the dark header and facts block */
+  --focus-width: 2px;
+  --focus-offset: 2px;
+  --focus-ring: 0 0 0 2px var(--surface), 0 0 0 4px var(--focus);   /* box-shadow form, for inset rows */
+  --select-bg: #e8eaff;
+  --select-ink: #0a0a0b;
+
+  /* states: each fill carries its own text colour; never colour alone (shape or label too) */
+  --fix: #4338ca;               /* Fix-first marker fill (badges, verdict file, lit station halo) */
+  --fix-wash: #eef0ff;          /* lit row, cited code lines */
+  --on-fix: #ffffff;
+  --decision: #52525b;          /* DECISION verdict: neutral, a team call, not a defect */
+  --decision-wash: #f4f4f5;
+  --on-decision: #ffffff;
+  --break: #c8231b;             /* rule break: the only red; dashed line + cross-N label */
+  --break-wash: #fde8e5;
+  --on-break: #ffffff;
+  --new: #0b7a43;               /* born after the baseline, added */
+  --new-wash: #e4f2e9;
+  --on-new: #ffffff;
+  --llm: #4a35a8;               /* LLM-written text label */
+  --llm-wash: #f5f3ff;
+  --llm-edge: #c9c3f0;
+
+  /* metro lines: <= 8, each >= 3:1 on --ground, no red; assign in this order */
+  --line-1: #1f5fd6;            /* blue */
+  --line-2: #c06f0a;            /* orange */
+  --line-3: #0b764d;            /* green */
+  --line-4: #6022a2;            /* purple */
+  --line-5: #1590a1;            /* teal */
+  --line-6: #9b357f;            /* plum */
+  --line-7: #643d1f;            /* brown */
+  --line-8: #153160;            /* navy */
+  --line-muted: #8a8a93;        /* hover spokes, exits */
+  --station-fill: #ffffff;
+  --station-ring: #18181b;
+  --map-line-min: 2px;          /* line width = sqrt(imports), clamped */
+  --map-line-max: 10px;
+  --map-station-ring: 3px;
+  --map-label-min: 14px;        /* rendered size below which station labels hide (never shrink) */
+  --map-dim: 0.2;               /* opacity of everything outside the trace focus */
+  --map-break-width: 2px;
+  --map-break-dash: 6 4;
+
+  /* type: one face, scale ratio 1.25 (12 15 19 24 30), tabular numerals */
+  --font-face: "Inter RJ";
+  --font-sans: "Inter RJ", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  --font-numeric: tabular-nums;
+  --fs-meta: 12px;              /* captions, legend, chips, table cells, line counts on the map */
+  --fs-body: 15px;              /* body, Fix-first file names, station labels */
+  --fs-title: 19px;             /* section titles, verdict sentence */
+  --fs-heading: 24px;           /* page headings */
+  --fs-display: 30px;           /* the one hero figure */
+  --fs-station: 15px;           /* station label at fit zoom (>= --map-label-min) */
+  --fs-code: 12px;
+  --lh-meta: 16px;
+  --lh-body: 22px;
+  --lh-title: 25px;
+  --lh-heading: 30px;
+  --lh-display: 36px;
+  --lh-code: 18px;
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+  --fw-station: 600;
+  --tracking-tight: -0.01em;    /* title and up */
+  --measure-max: 75ch;
+
+  /* space (4 px grid), radii */
+  --space-0: 2px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --radius-s: 3px;              /* chips, badges */
+  --radius-m: 6px;              /* buttons, code, tooltips */
+  --radius-l: 8px;              /* panels */
+  --radius-pill: 999px;
+
+  /* motion: exponential ease-out from an already-visible state */
+  --dur-feedback: 120ms;        /* hover, focus: 100-150 */
+  --dur-level: 380ms;           /* open a level: 300-450 */
+  --dur-level-up: 220ms;        /* go up a level: 200-250 */
+  --dur-entrance: 700ms;        /* lines draw in once: 600-800 */
+  --dur-trace: 700ms;           /* whole Fix-first trace, line to code lines: <= 700 */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* browser surfaces */
+  --scrollbar-size: 10px;
+  --scrollbar-thumb: #d4d4d8;
+  --scrollbar-thumb-hover: #a1a1aa;
+  --scrollbar-track: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    /* no spatial movement: nothing draws in; opacity and colour changes keep their timing */
+    --dur-entrance: 0ms;
+  }
+}
+
+/* browser surfaces, themed from the tokens */
+:root { color-scheme: light; }
+::selection { background: var(--select-bg); color: var(--select-ink); }
+:focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset: var(--focus-offset); }
+input, textarea { caret-color: var(--focus); }
+* { scrollbar-width: thin; scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track); }
+::-webkit-scrollbar { width: var(--scrollbar-size); height: var(--scrollbar-size); }
+::-webkit-scrollbar-track { background: var(--scrollbar-track); }
+::-webkit-scrollbar-thumb { background: var(--scrollbar-thumb); border-radius: var(--radius-pill); border: 2px solid transparent; background-clip: padding-box; }
+::-webkit-scrollbar-thumb:hover { background-color: var(--scrollbar-thumb-hover); }

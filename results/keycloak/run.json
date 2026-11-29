@@ -1,0 +1,162 @@
+{
+ "cold": {
+  "analyze_s": 69.0,
+  "cpus": 10,
+  "date": "2026-11-28 21:08",
+  "drift_s": 115.0,
+  "head": "94ec569eb1fb59aa79f5a2dbd5d55621c9436717",
+  "judge": {
+   "caches_at_start": [],
+   "date": "2026-11-29 01:29",
+   "head": "94ec569eb1fb59aa79f5a2dbd5d55621c9436717",
+   "judge_seconds": 348.4,
+   "llm": {
+    "cache_hits": 0,
+    "calls": 44,
+    "errors": 7,
+    "ledger": "llm_usage_cold.json",
+    "model": "gpt-6-luna",
+    "tokens_in": 34601,
+    "tokens_out": 17950,
+    "usd": 0.014743
+   },
+   "llm_cache_entries_at_start": 0,
+   "load": [
+    [
+     2.7,
+     3.22,
+     3.17
+    ],
+    [
+     6.73,
+     4.41,
+     3.71
+    ]
+   ],
+   "seconds": 385.5
+  },
+  "llm_cache_entries_at_start": 0,
+  "llm_calls": 11,
+  "llm_usage": {
+   "completion_tokens": 3637,
+   "cost": 0.005526,
+   "prompt_tokens": 28146
+  },
+  "load": [
+   [
+    1.48,
+    1.91,
+    1.78
+   ],
+   [
+    1.62,
+    1.88,
+    1.78
+   ],
+   [
+    1.77,
+    1.87,
+    1.78
+   ]
+  ],
+  "out_empty": true,
+  "seconds": 184.0
+ },
+ "cold_start": false,
+ "drift_seconds": 133.6,
+ "head": "94ec569eb1fb59aa79f5a2dbd5d55621c9436717",
+ "llm_calls_this_run": 0,
+ "llm_top": 10,
+ "llm_usage_this_run": {
+  "completion_tokens": 0,
+  "cost": 0.0,
+  "prompt_tokens": 0
+ },
+ "repo_path": "/private/tmp/ra/keycloak",
+ "robust": {
+  "against_sha": "0c51945b8ca0c995750e40451b173c49ee2e7377",
+  "fix_first": {
+   "a": "cc4a413db0fc3bf090e381ea4585bbed4561be8e",
+   "head": "94ec569eb1fb59aa79f5a2dbd5d55621c9436717",
+   "identical": true,
+   "judge_hash": "e33133f299ec42c4",
+   "judge_top": [
+    "file:cd5be292",
+    "file:47065ebb",
+    "rule_divergence:78c40afd",
+    "file:a1d8e12b",
+    "unstable_interface:3aa614aa"
+   ],
+   "matches_judge_json": true,
+   "method": "`repojudge judge` in separate processes (PYTHONHASHSEED 1, 2), LLM off, GitHub answers and caches frozen from OUT; top = the judge top 5 in DEC-003 order, hash = the judge result hash",
+   "runs": [
+    {
+     "a": "cc4a413db0fc3bf090e381ea4585bbed4561be8e",
+     "b": "94ec569eb1fb59aa79f5a2dbd5d55621c9436717",
+     "hash": "e33133f299ec42c4",
+     "pid": 77609,
+     "run_id": "f6d93d6d7d2c",
+     "seconds": 59.9,
+     "seed": 1,
+     "started": "2026-11-29T00:29:02.365959+00:00",
+     "top": [
+      "file:cd5be292",
+      "file:47065ebb",
+      "rule_divergence:78c40afd",
+      "file:a1d8e12b",
+      "unstable_interface:3aa614aa"
+     ]
+    },
+    {
+     "a": "cc4a413db0fc3bf090e381ea4585bbed4561be8e",
+     "b": "94ec569eb1fb59aa79f5a2dbd5d55621c9436717",
+     "hash": "e33133f299ec42c4",
+     "pid": 79512,
+     "run_id": "9f70436b8a06",
+     "seconds": 57.1,
+     "seed": 2,
+     "started": "2026-11-29T00:30:02.237102+00:00",
+     "top": [
+      "file:cd5be292",
+      "file:47065ebb",
+      "rule_divergence:78c40afd",
+      "file:a1d8e12b",
+      "unstable_interface:3aa614aa"
+     ]
+    }
+   ]
+  },
+  "head": "94ec569eb1fb59aa79f5a2dbd5d55621c9436717",
+  "same_commit": {
+   "same_order": true,
+   "top10_jaccard": 1.0
+  },
+  "top10": [
+   "quick_win:f9a1a756",
+   "cycle:15e645f0",
+   "complex_function:bb86041b",
+   "quick_win:04167e95",
+   "cycle:2c99a196",
+   "quick_win:073567c1",
+   "cycle:68651232",
+   "hub_file:47065ebb",
+   "complex_function:8a3945cf",
+   "complex_function:172fbe7d"
+  ],
+  "vs_HEAD~20": {
+   "same_order": true,
+   "top10_jaccard": 1.0
+  }
+ },
+ "seconds": 47.0,
+ "stages_cache": "warm (LLM cache hit)",
+ "stages_s": {
+  "1_repository": 1.8,
+  "2_parse": 44.1,
+  "3_model": 0.7,
+  "4+7_visualize_explain": 0.9,
+  "5_analyze": 0.4,
+  "6_llm": 0.0
+ },
+ "window_months": 6
+}

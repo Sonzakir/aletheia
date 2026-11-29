@@ -1,0 +1,10 @@
+<!--
+  Guardrail for finding rule_divergence:78c40afd: Breaks the declared dependencies: keycloak-scim-model -> keycloak-server-spi-private (transitive-only, 6 file(s))
+  Locks in: team rule, declared rule (build manifest): "transitive-only: a Maven module declares every in-repo module it imports (mvn dependency:analyze)" (scim/model/pom.xml:18)
+  Where: scim/model/pom.xml, inside <dependencies> (after line 18). Or remove the 15 import line(s) of keycloak-server-spi-private (e.g. org.keycloak.authorization.fgap.AdminPermissionsSchema, org.keycloak.utils.StreamsUtil.closing).
+  Summary: pom.xml: declare org.keycloak:keycloak-server-spi-private in scim/model/pom.xml
+-->
+        <dependency>
+            <groupId>org.keycloak</groupId>
+            <artifactId>keycloak-server-spi-private</artifactId>
+        </dependency>

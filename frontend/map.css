@@ -1,0 +1,103 @@
+/* map.css: metro map, levels, focus mode, legend. Inlined after style.css by render.py.
+   Nothing here sits over the node area: controls live in the map header, the legend under the map (probes hit-test). */
+#dmap { position: relative; min-height: 0; background: var(--ground); background-image: none; outline: none; }
+#dmap:focus-visible { box-shadow: inset 0 0 0 2px var(--focus); }
+#dhint { display: none !important; }   /* the old hint overlay: its words moved into the legend */
+
+/* header: breadcrumb (with the lit Fix-first route) + controls */
+.map-h { gap: var(--space-3); }
+.crumbs { flex-wrap: wrap; row-gap: 2px; font-size: var(--fs-meta); }
+.crumbs .cur, .crumbs .link { font-size: 13px; }
+.crumbs .route-h { margin-left: var(--space-2); color: var(--ink-3); font-size: var(--fs-meta); }
+.crumbs .link.route { color: var(--ink-1); font-weight: var(--fw-semibold); text-decoration: underline; text-decoration-color: var(--fix);
+  text-decoration-thickness: 3px; text-underline-offset: 3px; }
+.mctl { display: flex; gap: var(--space-1); flex: none; margin-left: auto; }
+.mbtn { min-width: 30px; height: 28px; padding: 0 var(--space-2); border: 1px solid var(--rule-strong); border-radius: var(--radius-m); background: var(--surface);
+  color: var(--ink-1); font: var(--fw-semibold) 13px/1 var(--font-sans); cursor: pointer; }
+.mbtn:hover { background: var(--surface-sunk); }
+.mbtn:focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset: var(--focus-offset); }
+.mbtn:active { background: var(--rule-2); }
+.mbtn[hidden] { display: none; }
+
+/* legend under the map: one sentence, then glyphs (hub capsule, rule break, Fix-first badge) */
+.mfoot { flex: none; display: flex; align-items: center; min-height: 30px; padding: var(--space-1) var(--space-4); background: var(--surface);
+  border-top: 1px solid var(--rule-1); }
+.mfoot .legend { gap: var(--space-1) var(--space-4); font-size: var(--fs-meta); line-height: var(--lh-meta); color: var(--ink-2); align-items: center; }
+.mfoot .lg { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.lg-hub { display: inline-block; width: 13px; height: 13px; border: 2.5px solid var(--station-ring); border-radius: 50%; background: var(--station-fill); }
+.lg-rb { display: inline-block; width: 22px; height: 0; border-top: var(--map-break-width) dashed var(--break); }
+.lg-fix { display: inline-block; width: 14px; height: 14px; border: 1.5px solid var(--ink-1); border-radius: var(--radius-s); background: var(--fix); }
+.lg-t { font-variant-numeric: tabular-nums; }
+
+/* station list beside the map: the keyboard way through the stations (roving tabindex; focus rings the node) */
+.mlist-h, .mlist button { display: grid; grid-template-columns: minmax(0, 1fr) 52px 56px; gap: var(--space-2); align-items: center; }
+.mlist-h { font-size: var(--fs-meta); color: var(--ink-3); padding: var(--space-2) 6px var(--space-1); border-bottom: 1px solid var(--rule-1); }
+.mlist-h span:nth-child(n+2) { text-align: right; }
+.mlist { list-style: none; margin: 0 0 var(--space-3); padding: 0; }
+.mlist button { width: 100%; background: none; border: 0; text-align: left; padding: 5px 6px; border-radius: var(--radius-s); font: inherit; font-size: 13px;
+  color: var(--ink-1); cursor: pointer; }
+.mlist button:hover { background: var(--surface-sunk); }
+.mlist button:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+.mlist .mn { font-weight: var(--fw-semibold); overflow-wrap: anywhere; line-height: 1.25; }
+.mlist .mc { text-align: right; font-variant-numeric: tabular-nums; color: var(--ink-2); font-size: var(--fs-meta); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* L2 / L3 lists in #insp (#mside): name, one line of figures, then the roving station list or the station plan */
+.mside .mside-h { font-size: var(--fs-title); line-height: var(--lh-title); font-weight: var(--fw-semibold); margin: 0 0 var(--space-1); overflow-wrap: anywhere; }
+.mside .mside-path { display: block; font: var(--fs-meta)/var(--lh-meta) var(--font-mono); color: var(--ink-2); overflow-wrap: anywhere; margin-bottom: var(--space-1); }
+.mside .mfacts { font-size: var(--fs-meta); line-height: var(--lh-meta); color: var(--ink-2); margin: 0 0 var(--space-2); font-variant-numeric: tabular-nums; }
+.mside .mfacts b { color: var(--ink-1); font-weight: var(--fw-semibold); }
+.mside h3 { font-size: var(--fs-meta); font-weight: var(--fw-semibold); color: var(--ink-1); margin: var(--space-3) 0 var(--space-1); }
+.mside .mini { list-style: none; margin: 0; padding: 0; }
+.mside .mini li { display: flex; justify-content: space-between; gap: var(--space-2); align-items: baseline; font-size: var(--fs-meta); padding: 2px 0; }
+.mside .mini button, .mside .flist button, .mside .chip { font: inherit; cursor: pointer; }
+.mside .mini button { background: none; border: 0; padding: 2px 0; color: var(--link); text-align: left; }
+.mside .mini .tnum { color: var(--ink-2); font-variant-numeric: tabular-nums; }
+/* L3 station plan: files grouped under sub-folder headers, the lit file marked */
+.fgroup { margin: var(--space-3) 0 var(--space-1); font-size: var(--fs-meta); font-weight: var(--fw-semibold); color: var(--ink-2); font-family: var(--font-mono); }
+.flist { list-style: none; margin: 0 0 var(--space-2); padding: 0; max-width: 720px; }
+.flist li > button { display: grid; grid-template-columns: minmax(0, 1fr) 56px 48px minmax(24px, auto); gap: var(--space-2); align-items: center; width: 100%; padding: 4px 6px;
+  background: none; border: 0; border-radius: var(--radius-s); text-align: left; font-size: var(--fs-meta); color: var(--ink-1); }
+/* the column header over the file list: File · lines · issues (same grid as the rows) */
+.fhead { display: grid; grid-template-columns: minmax(0, 1fr) 56px 48px minmax(24px, auto); gap: var(--space-2); max-width: 720px; padding: 0 6px 2px;
+  border-bottom: 1px solid var(--rule-1); font-size: var(--fs-meta); color: var(--ink-3); }
+.fhead span:nth-child(2), .fhead span:nth-child(3) { text-align: right; }
+.flist .cnt { justify-self: end; }
+.flist li > button:hover { background: var(--surface-sunk); }
+.flist li > button:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+.flist .fn { font-family: var(--font-mono); overflow-wrap: anywhere; }
+.flist .tnum { font-variant-numeric: tabular-nums; color: var(--ink-2); text-align: right; }
+.flist .cnt { min-width: 22px; padding: 0 5px; border-radius: var(--radius-pill); background: var(--surface-sunk); color: var(--ink-1); text-align: center; }
+.flist li.hit > button, [data-file].hit > button { background: var(--fix-wash); }
+.flist .ball.xs { display: inline-grid; place-items: center; width: 18px; height: 18px; font-size: 12px; font-weight: var(--fw-bold); border-radius: var(--radius-s);
+  background: var(--fix); color: var(--on-fix); border: 1.5px solid var(--ink-1); margin-left: 4px; }
+.flist li > button:has(.ball) { grid-template-columns: minmax(0, 1fr) 56px 48px minmax(24px, auto); }
+.mside .chips { display: flex; flex-wrap: wrap; gap: var(--space-1); }
+.mside .chip { border: 1px solid var(--rule-2); background: var(--surface); border-radius: var(--radius-pill); padding: 2px 9px; font-size: var(--fs-meta); color: var(--ink-1); }
+.mside .chip:hover { background: var(--surface-sunk); }
+.mside .chip:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+
+/* the keyboard station list at the network level: visually hidden (the focus ring is drawn on the node itself),
+   never over the node area */
+.mkeys { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+.mside { margin-bottom: var(--space-4); }
+
+/* fallback panel when the layout gives the map no side column ([data-map-side] or #insp) */
+.mplan { background: var(--surface); border-left: 1px solid var(--rule-1); overflow: auto; padding: var(--space-4); min-height: 0; font-size: 13px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .mbtn, .mlist button { transition: none; }
+}
+
+/* L1 legend: the rule-break toggle ("Rule breaks (N)"), a pressed state while they are drawn */
+.mfoot .lg-btn { border: 1px solid var(--rule-2); background: var(--surface); border-radius: var(--radius-pill); padding: 2px 9px; font: inherit; color: var(--ink-1); cursor: pointer; }
+.mfoot .lg-btn:hover { background: var(--surface-sunk); }
+.mfoot .lg-btn[aria-pressed="true"] { border-color: var(--break); background: var(--break-wash); }
+.mfoot .lg-btn:focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset: var(--focus-offset); }
+.mside { position: relative; }
+.mside .mside-x { position: absolute; top: 0; right: 0; width: 28px; height: 28px; border-radius: 6px; font-size: 18px; line-height: 1; color: var(--ink-2, #52525b); }
+.mside .mside-x:hover { background: #f4f4f5; }
+.mside .mside-x + .mside-h { padding-right: 32px; }
+
+/* module purpose (from module passports) in the hover tip and the side panel */
+.tip-pu{display:block;max-width:300px;white-space:normal;color:var(--ink,#1a1a1a);margin:2px 0 3px;font-size:12px;line-height:1.35}
+.mside-pu{margin:4px 0 10px;font-size:13px;line-height:1.45;color:var(--ink-2,#444);max-width:46ch}

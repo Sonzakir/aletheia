@@ -1,0 +1,34 @@
+# Out-of-sample run of the FROZEN pre-registered script (vault 06-Agents/runs/assets/ai-twin-prereg-2026-11-28-Soner/twin_all.py, sha256 d42310bc..., SHA256SUMS OK before and after)
+# command: uv run --no-project --with numpy python twin_all.py artemis d8fc4519   (2026-11-28, after ai_twin.py was committed at d8560ae)
+# note: each 'cluster-by-author' CI line belongs to the metric printed BELOW it
+== artemis first-parent commits since 2024-08: 4095; after A: 3202 {'other': 3106, 'ai': 96}
+AI-marked after A: 96 (AI tool as author: 0, human author: 96)
+authors with AI commits (human): 23; with BOTH AI and non-AI after A: 22
+top AI authors share: [('92953467+az1', 33), ('felix_dietri', 15), ('krusche', 11), ('83802319+nay', 6), ('131489202+vi', 5)] top5 = 73%
+AI human-author commits with >=1 added src line: 86
+match strict (author+area+size x2+-90d): 26/86 = 30%; distinct twins 21; distinct authors in pairs 13
+match loose (author +-180d): 84/86 = 98%
+pairs with full 30d window: 24; used: 24
+O1 blame jobs: 391 in 12.4s
+   cluster-by-author bootstrap CI95[-0.151,+0.030] authors=11
+O1 rework30: n=24 AI=0.044 twin=0.097 diff=-0.053 CI95[-0.154,+0.010]
+   cluster-by-author bootstrap CI95[+0.125,+0.429] authors=11
+O2 fixfollow30: n=24 AI=0.667 twin=0.375 diff=+0.292 CI95[+0.083,+0.500]
+   cluster-by-author bootstrap CI95[-0.191,+0.100] authors=11
+O3 testco: n=24 AI=0.750 twin=0.792 diff=-0.042 CI95[-0.167,+0.083]
+   cluster-by-author bootstrap CI95[-454.363,+175.114] authors=11
+O4 addsrc: n=24 AI=1341.292 twin=1456.167 diff=-114.875 CI95[-463.654,+136.960] median AI 408 twin 364
+NAIVE O1: AI n=74 0.063 vs nonAI n=300 0.094 diff=-0.031 CI95[-0.070,+0.015]
+NAIVE O2: AI n=74 0.689 vs nonAI n=2308 0.544 diff=+0.145 CI95[+0.036,+0.248]
+NAIVE O3: AI n=74 0.797 vs nonAI n=2308 0.706 diff=+0.091 CI95[-0.005,+0.185]
+NAIVE O4: AI n=74 2485.527 vs nonAI n=2308 629.233 diff=+1856.294 CI95[+453.836,+3824.833] medians 296 vs 124
+TOP AI FILES (AI n / nonAI n | O1 AI vs non (sampled<=30) | O2 same-file fix AI vs non)
+  src/main/java/de/tum/cit/aet/artemis/core/config/Constants.java: 8/65 | O1 0.00 vs 0.02 | O2 0.38 vs 0.43
+  src/main/webapp/content/scss/global.scss: 6/36 | O1 0.17 vs 0.10 | O2 0.83 vs 0.25
+  src/main/webapp/tailwind.css: 6/42 | O1 0.29 vs 0.30 | O2 0.67 vs 0.86
+  src/test/java/de/tum/cit/aet/artemis/iris/PyrisEventSystemIntegrationTest.java: 5/22 | O1 0.03 vs 0.01 | O2 0.20 vs 0.23
+  src/test/java/de/tum/cit/aet/artemis/core/connector/IrisRequestMockProvider.java: 5/22 | O1 0.19 vs 0.04 | O2 0.00 vs 0.05
+top AI areas: [('java:artemis', 23), ('web:tutorialgroup', 8), ('web:lecture', 7), ('web:exercise', 6), ('web:core', 4)]
+title prefix AI: [('development', 16), ('?', 16), ('iris', 9), ('tutorial', 8), ('lectures', 6), ('hyperion', 5)]
+title prefix nonAI: [('development', 1362), ('programming', 205), ('general', 184), ('iris', 103), ('communication', 95), ('exam', 93)]
+top-file step 0.9s; load 6.8s; total runtime 20.3s

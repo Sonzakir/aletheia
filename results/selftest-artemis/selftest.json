@@ -1,0 +1,191 @@
+{
+ "base": "d8fc4519563de28366e80edd77d2020a2c7a5157",
+ "collateral": [],
+ "decoys": [
+  {
+   "expect": "",
+   "false_alarm": false,
+   "file": "src/test/java/de/tum/cit/aet/artemis/atlas/service/CreatorToolsServiceTest.java",
+   "is_decoy": true,
+   "label": "test_import#1",
+   "module": "server/atlas",
+   "note": "test file imports de.tum.cit.aet.artemis.lti.service.Lti13Service (the module rule covers production code only)",
+   "old_file": "",
+   "operator": "test_import",
+   "raised": []
+  },
+  {
+   "expect": "",
+   "false_alarm": false,
+   "file": "src/main/java/de/tum/cit/aet/artemis/core/config/ConfigurationValidator.java",
+   "is_decoy": true,
+   "label": "comment_only#1",
+   "module": "server/core",
+   "note": "one comment line added; file already has god_class at B",
+   "old_file": "",
+   "operator": "comment_only",
+   "raised": []
+  },
+  {
+   "expect": "",
+   "false_alarm": false,
+   "file": "src/main/java/de/tum/cit/aet/artemis/hyperion/service/worker/toolchain/javagradle/orchestration/relocated/ExecutableEvidenceLedger.java",
+   "is_decoy": true,
+   "label": "file_move#1",
+   "module": "server/hyperion",
+   "note": "moved from src/main/java/de/tum/cit/aet/artemis/hyperion/service/worker/toolchain/javagradle/orchestration/ to src/main/java/de/tum/cit/aet/artemis/hyperion/service/worker/toolchain/javagradle/orchestration/relocated/, content unchanged; file has god_class at B",
+   "old_file": "src/main/java/de/tum/cit/aet/artemis/hyperion/service/worker/toolchain/javagradle/orchestration/ExecutableEvidenceLedger.java",
+   "operator": "file_move",
+   "raised": []
+  },
+  {
+   "expect": "",
+   "false_alarm": false,
+   "file": "src/main/java/de/tum/cit/aet/artemis/exam/service/ExamDateService.java",
+   "is_decoy": true,
+   "label": "api_import#1",
+   "module": "server/exam",
+   "note": "imports de.tum.cit.aet.artemis.tutorialgroup.api.TutorialGroupApi through the module's sanctioned api package",
+   "old_file": "",
+   "operator": "api_import",
+   "raised": []
+  }
+ ],
+ "defects": [
+  {
+   "caught": true,
+   "expect": "promiscuous_controller",
+   "file": "src/main/java/de/tum/cit/aet/artemis/course/web/CourseRequestResource.java",
+   "finding": {
+    "genealogy": "born",
+    "id": "promiscuous_controller:e0c35bb1",
+    "is_top5": true,
+    "kinds": [
+     "promiscuous_controller"
+    ],
+    "n_witnesses": 3,
+    "position": 4,
+    "title": "Promiscuous controller: CourseRequestResource.java",
+    "verdict": "FIX"
+   },
+   "is_decoy": false,
+   "label": "controller_repository#1",
+   "module": "server/course",
+   "note": "controller now injects CourseAdoptionRepository and 3 more services and serves a route straight from the repository",
+   "old_file": "",
+   "operator": "controller_repository",
+   "why_missed": ""
+  },
+  {
+   "caught": true,
+   "expect": "rule_divergence",
+   "file": "src/main/java/de/tum/cit/aet/artemis/assessment/service/AssessmentUploadService.java",
+   "finding": {
+    "genealogy": "born",
+    "id": "file:de874ea1",
+    "is_top5": false,
+    "kinds": [
+     "rule_divergence",
+     "god_class"
+    ],
+    "n_witnesses": 3,
+    "position": 2,
+    "title": "AssessmentUploadService.java: breaks the repo's own module rule, god class",
+    "verdict": "FIX"
+   },
+   "is_decoy": false,
+   "label": "module_rule_break#1",
+   "module": "server/assessment",
+   "note": "imports de.tum.cit.aet.artemis.modeling.repository.ModelingExerciseRepository (not in the module's api/domain/dto packages)",
+   "old_file": "",
+   "operator": "module_rule_break",
+   "why_missed": ""
+  },
+  {
+   "caught": true,
+   "expect": "god_class",
+   "file": "src/main/java/de/tum/cit/aet/artemis/globalsearch/service/reconcile/SearchableEntityDriftSweep.java",
+   "finding": {
+    "genealogy": "born",
+    "id": "god_class:5899610e",
+    "is_top5": true,
+    "kinds": [
+     "god_class"
+    ],
+    "n_witnesses": 2,
+    "position": 3,
+    "title": "God class: SearchableEntityDriftSweep.java",
+    "verdict": "DECISION NEEDED"
+   },
+   "is_decoy": false,
+   "label": "god_class_growth#1",
+   "module": "server/globalsearch",
+   "note": "service grows by 10 branchy methods (+50 WMC) and 3 new dependencies",
+   "old_file": "",
+   "operator": "god_class_growth",
+   "why_missed": ""
+  },
+  {
+   "caught": true,
+   "expect": "package_cycle",
+   "file": "src/main/java/de/tum/cit/aet/artemis/communication/service/conversation/OneToOneChatService.java",
+   "finding": {
+    "genealogy": "worsened",
+    "id": "package_cycle:dda9055d",
+    "is_top5": true,
+    "kinds": [
+     "package_cycle"
+    ],
+    "n_witnesses": 2,
+    "position": 1,
+    "title": "Module tangle: 13 modules depend on each other via services/repositories",
+    "verdict": "DECISION NEEDED"
+   },
+   "is_decoy": false,
+   "label": "cycle_edge#1",
+   "module": "server/communication",
+   "note": "imports de.tum.cit.aet.artemis.account.web.AccountResource; server/account already reaches server/communication, so server/communication joins the 11-module tangle",
+   "old_file": "",
+   "operator": "cycle_edge",
+   "why_missed": ""
+  }
+ ],
+ "hash": "5b5b70f740233976",
+ "judge_hash": "6d2ebe2a54a88a04",
+ "mutated": "bf1f0012a6ed9e4b10502b21304128e6db509c1a",
+ "recall": {
+  "controller_repository": {
+   "caught": 1,
+   "planted": 1
+  },
+  "cycle_edge": {
+   "caught": 1,
+   "planted": 1
+  },
+  "god_class_growth": {
+   "caught": 1,
+   "planted": 1
+  },
+  "module_rule_break": {
+   "caught": 1,
+   "planted": 1
+  }
+ },
+ "repo": "artemis",
+ "runtime": {
+  "judge_seconds": 91.9,
+  "total_seconds": 132.0
+ },
+ "seed": 7,
+ "skipped_operators": [],
+ "summary": {
+  "caught": 4,
+  "caught_as_fix": 2,
+  "caught_in_top5": 3,
+  "decoys": 4,
+  "defects": 4,
+  "false_alarms": 0,
+  "suppressed": 545,
+  "survivors": 4
+ }
+}

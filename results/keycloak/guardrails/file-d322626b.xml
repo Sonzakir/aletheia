@@ -1,0 +1,10 @@
+<!--
+  Guardrail for finding file:d322626b: ClientResourceTypeProvider.java: breaks the declared dependencies, hidden coupling
+  Locks in: team rule, declared rule (build manifest): "transitive-only: a Maven module declares every in-repo module it imports (mvn dependency:analyze)" (rest/admin-v2/services/pom.xml:24)
+  Where: rest/admin-v2/services/pom.xml, inside <dependencies> (after line 24). Or remove the 4 import line(s) of keycloak-model-jpa (e.g. org.keycloak.connections.jpa.JpaConnectionProvider, org.keycloak.models.jpa.PaginationUtils.paginateQuery).
+  Summary: pom.xml: declare org.keycloak:keycloak-model-jpa in rest/admin-v2/services/pom.xml
+-->
+        <dependency>
+            <groupId>org.keycloak</groupId>
+            <artifactId>keycloak-model-jpa</artifactId>
+        </dependency>
