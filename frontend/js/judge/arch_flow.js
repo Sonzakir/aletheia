@@ -115,7 +115,7 @@ function afInstallMount() {
   afMountIfReady(box);
   new MutationObserver(() => afMountIfReady(box)).observe(box, { attributes: true, childList: true });
 }
-function afMountIfReady(box) {   // illustrative numbers: only on request (?flow=1 pitch, ?replay=1), never in the default report
+function afMountIfReady(box) {   // illustrative numbers (an Artemis run), labelled as such on every repo
   const art = box.dataset.ready && !box.querySelector('.af') && box.querySelector('.doc');
   const h1 = art && art.querySelector('h1'); if (!h1) return;
   try {
@@ -162,7 +162,7 @@ function afBuildLaneCalls(M, lane, w) {   // calls staggered over the window; ea
 function afBuildHeader(st) {
   const head = el('div', 'af-head'), ti = el('div'), ui = st.ui;
   const h = el('h2', 'af-title', 'How the data moves', { id: 'af-title' });
-  h.append(el('span', 'af-mock', 'Illustrative replay', { title: 'Close to one Artemis run, not measured here' }));
+  h.append(el('span', 'af-mock', 'Illustrative replay · example run on Artemis', { title: 'Close to one Artemis run, not measured on this repository' }));
   ui.sub = el('div', 'af-sub'); ui.step = el('div', 'af-step', null, { 'aria-live': 'polite' });
   ti.append(h, ui.sub, ui.step);
   const ctl = el('div', 'af-ctl', null, { role: 'group', 'aria-label': 'Replay controls' });
@@ -464,7 +464,7 @@ function afExitPitchMode(st) {
 }
 function afShowEndCaption(st) {   // pitch mode, replay at its end (played or dragged)
   if (!st.pitch || st.t < st.T) return;
-  st.ui.caption.replaceChildren(el('div', 'af-cap-big', afEndLine(st.M)), el('div', null, 'Illustrative replay · the LLM saw only the top facts'));
+  st.ui.caption.replaceChildren(el('div', 'af-cap-big', afEndLine(st.M)), el('div', null, 'Illustrative replay of an example run on Artemis · the LLM saw only the top facts'));
   st.ui.caption.hidden = false;
 }
 

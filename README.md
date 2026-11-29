@@ -184,6 +184,6 @@ uv run python scripts/gen_tokens.py                   # after editing frontend/t
 **Aletheia** · ἀλήθεια · Greek for *truth*, literally "no longer hidden"
 
 Built at **hackaTUM 2026** for the CHECK24 challenge *"Visualise and judge a codebase"*<br>
-by **Fazli Soner Kiraz, Ziya Sadigli, and Samet Degirmenci**
+by **Fazli Soner Kiraz, Ziya Sadigli, and Samet Degirmenci** · [MIT License](LICENSE)
 
 </div>

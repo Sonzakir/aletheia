@@ -2778,7 +2778,7 @@
      "file": "src/main/java/de/tum/cit/aet/artemis/fileupload/web/FileUploadSubmissionResource.java",
      "start": 98,
      "url": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/java/de/tum/cit/aet/artemis/fileupload/web/FileUploadSubmissionResource.java#L98-L102",
-     "why": "7 routes, 4 injected service types; constructor injects AuthorizationCheckService, FileUploadSubmissionService, SingleUserNotificationService; imported, not injected here: ExerciseDateService"
+     "why": "7 routes, 4 service types used; constructor injects AuthorizationCheckService, FileUploadSubmissionService, SingleUserNotificationService; imported, not injected here: ExerciseDateService"
     },
     {
      "end": 121,
@@ -2839,6 +2839,8 @@
      ]
     },
     "promiscuous_controller": {
+     "ctor_params": 11,
+     "ctor_services": 3,
      "loc": 463,
      "routes": 7,
      "service_types": [
@@ -2863,7 +2865,7 @@
     },
     "id": "file:4354d112",
     "judgment": {
-     "agreement": "2/3",
+     "agreement": "3/3",
      "cited": [
       {
        "end": 102,
@@ -2886,9 +2888,9 @@
        "start": 279
       }
      ],
-     "confidence": "high",
-     "dropped_bad_citation": 1,
-     "judgment": "The 463-line resource handles 7 routes and injects 4 service types, while static analysis reports 5 co-changes between server/fileupload and server/text, indicating a large controller with hidden cross-module coupling that can make changes ripple across boundaries. Fix first by splitting the controller\u2019s responsibilities and moving cross-module coordination behind a module-owned service.",
+     "confidence": "medium",
+     "dropped_bad_citation": 0,
+     "judgment": "The 463-LOC resource handles 7 routes and depends on 4 service types, while fileupload and text co-change 5 times, indicating a broad controller boundary with hidden module coupling; this matters because changes can span responsibilities. First split route responsibilities into focused controllers and services, reducing the dependencies each controller needs.",
      "status": "ok"
     },
     "module": "server/fileupload",
@@ -2947,7 +2949,7 @@
      "file": "src/main/java/de/tum/cit/aet/artemis/exercise/web/TeamResource.java",
      "start": 152,
      "url": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/java/de/tum/cit/aet/artemis/exercise/web/TeamResource.java#L152-L152",
-     "why": "11 routes, 4 injected service types; endpoint: @PostMapping(\"exercises/{exerciseId}/teams\")"
+     "why": "11 routes, 4 service types used; endpoint: @PostMapping(\"exercises/{exerciseId}/teams\")"
     },
     {
      "end": 198,
@@ -3013,6 +3015,8 @@
      ]
     },
     "promiscuous_controller": {
+     "ctor_params": 12,
+     "ctor_services": 4,
      "loc": 629,
      "routes": 11,
      "service_types": [
@@ -3089,7 +3093,7 @@
      "file": "src/main/java/de/tum/cit/aet/artemis/admin/web/AdminCourseResource.java",
      "start": 119,
      "url": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/java/de/tum/cit/aet/artemis/admin/web/AdminCourseResource.java#L119-L121",
-     "why": "6 routes, 6 injected service types; constructor injects ChannelService, CourseAdminService, CourseDeletionService, CourseOperationProgressService, CourseResetService, SearchableEntityWeaviateService"
+     "why": "6 routes, 6 service types used; constructor injects ChannelService, CourseAdminService, CourseDeletionService, CourseOperationProgressService, CourseResetService, SearchableEntityWeaviateService"
     },
     {
      "end": 155,
@@ -3150,6 +3154,8 @@
      ]
     },
     "promiscuous_controller": {
+     "ctor_params": 9,
+     "ctor_services": 6,
      "loc": 367,
      "routes": 6,
      "service_types": [
@@ -3176,17 +3182,27 @@
     },
     "id": "file:6f4670d4",
     "judgment": {
-     "agreement": "3/3",
+     "agreement": "2/3",
      "cited": [
       {
        "end": 121,
        "file": "src/main/java/de/tum/cit/aet/artemis/admin/web/AdminCourseResource.java",
        "start": 119
+      },
+      {
+       "end": 155,
+       "file": "src/main/java/de/tum/cit/aet/artemis/admin/web/AdminCourseResource.java",
+       "start": 155
+      },
+      {
+       "end": 239,
+       "file": "src/main/java/de/tum/cit/aet/artemis/admin/web/AdminCourseResource.java",
+       "start": 239
       }
      ],
      "confidence": "high",
-     "dropped_bad_citation": 0,
-     "judgment": "AdminCourseResource is a promiscuous controller, with 6 routes and 6 injected service types spanning course, communication, and global search concerns, indicating hidden coupling that can make changes harder to isolate; split it first into focused controllers around those responsibilities. The constructor\u2019s broad dependency set is visible at lines 119\u2013121.",
+     "dropped_bad_citation": 1,
+     "judgment": "AdminCourseResource is a promiscuous controller: 6 routes depend on 6 service types, and its changes co-occur across server/admin and server/course (5 co-changes), indicating hidden coupling that makes changes span module boundaries. First split the course-operation responsibilities into focused controllers or services, reducing the dependencies concentrated in this constructor.",
      "status": "ok"
     },
     "module": "server/admin",
@@ -3242,7 +3258,7 @@
      "file": "src/main/java/de/tum/cit/aet/artemis/core/web/FileResource.java",
      "start": 184,
      "url": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/java/de/tum/cit/aet/artemis/core/web/FileResource.java#L184-L184",
-     "why": "18 routes, 4 injected service types; endpoint: @PostMapping(value = \"markdown-file-upload\", produces = MediaType.APPLICATION_JS"
+     "why": "18 routes, 4 service types used; endpoint: @PostMapping(value = \"markdown-file-upload\", produces = MediaType.APPLICATION_JS"
     },
     {
      "end": 560,
@@ -3308,6 +3324,8 @@
      ]
     },
     "promiscuous_controller": {
+     "ctor_params": 14,
+     "ctor_services": 4,
      "loc": 998,
      "routes": 18,
      "service_types": [
@@ -3334,28 +3352,9 @@
     },
     "id": "file:d7384177",
     "judgment": {
-     "agreement": "2/3",
-     "cited": [
-      {
-       "end": 806,
-       "file": "src/main/java/de/tum/cit/aet/artemis/core/web/FileResource.java",
-       "start": 773
-      },
-      {
-       "end": 560,
-       "file": "src/main/java/de/tum/cit/aet/artemis/core/web/FileResource.java",
-       "start": 517
-      },
-      {
-       "end": 184,
-       "file": "src/main/java/de/tum/cit/aet/artemis/core/web/FileResource.java",
-       "start": 184
-      }
-     ],
-     "confidence": "high",
-     "dropped_bad_citation": 1,
-     "judgment": "FileResource is a highly coupled, multi-responsibility controller (WMC 92, fan-out 51, 18 routes, and 3 co-changes across server/core and server/lecture), mixing file-download response handling with lecture-specific authorization and PDF merging; this makes changes more likely to affect unrelated responsibilities. First separate lecture attachment endpoints and logic from core file handling, then simplify the download response construction.",
-     "status": "ok"
+     "agreement": "1/3",
+     "dropped_bad_citation": 2,
+     "status": "abstained"
     },
     "module": "server/core",
     "n_witnesses": 3,
@@ -3513,7 +3512,7 @@
      ],
      "confidence": "high",
      "dropped_bad_citation": 0,
-     "judgment": "LocalCITriggerService is a high-complexity, high-fan-out class (fan-out 46, 566 LOC, 21 methods, WMC 61) whose build-trigger flow handles commit selection, build-data assembly, persistence, and queueing, while 3 co-changes across localci and localvc indicate hidden coupling. This increases change impact and maintenance risk; first extract focused collaborators for build-job preparation and repository-info resolution, then address the cross-module coupling.",
+     "judgment": "LocalCITriggerService is a god class (WMC 61, fan-out 46, 566 LOC, 21 methods): triggerBuild handles commit selection, build preparation, persistence, and queueing, while getRepositoryInfo resolves repository details; the 3 co-changes across localci and localvc with no imports either way indicate hidden coupling. This makes changes harder to isolate, so first extract repository resolution and build-data preparation into focused collaborators.",
      "status": "ok"
     },
     "module": "server/localci",
@@ -40846,8 +40845,8 @@
   "llm_enabled": true,
   "llm_model": "gpt-6-luna",
   "llm_status": {
-   "abstained": 1,
-   "ok": 4
+   "abstained": 2,
+   "ok": 3
   },
   "loc": 1877378,
   "module_depth": 0,

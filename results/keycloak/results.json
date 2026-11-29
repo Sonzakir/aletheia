@@ -995,11 +995,18 @@
   {
    "evidence": [
     {
+     "end": 443,
+     "file": "services/src/main/java/org/keycloak/services/managers/AuthenticationManager.java",
+     "start": 414,
+     "url": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/services/src/main/java/org/keycloak/services/managers/AuthenticationManager.java#L414-L443",
+     "why": "fan-in 80, fan-out 92, co-changes both ways; most complex method createOrJoinLogoutSession (CCN 21)"
+    },
+    {
      "end": 143,
      "file": "services/src/main/java/org/keycloak/services/managers/AuthenticationManager.java",
      "start": 143,
      "url": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/services/src/main/java/org/keycloak/services/managers/AuthenticationManager.java#L143-L143",
-     "why": "fan-in 80, fan-out 92, co-changes both ways"
+     "why": "declaration"
     },
     {
      "end": 66,
@@ -1158,11 +1165,18 @@
   {
    "evidence": [
     {
+     "end": 480,
+     "file": "server-spi-private/src/main/java/org/keycloak/models/utils/KeycloakModelUtils.java",
+     "start": 451,
+     "url": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/server-spi-private/src/main/java/org/keycloak/models/utils/KeycloakModelUtils.java#L451-L480",
+     "why": "fan-in 228, fan-out 51, co-changes both ways; most complex method cloneContextToSession (CCN 19)"
+    },
+    {
      "end": 112,
      "file": "server-spi-private/src/main/java/org/keycloak/models/utils/KeycloakModelUtils.java",
      "start": 112,
      "url": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/server-spi-private/src/main/java/org/keycloak/models/utils/KeycloakModelUtils.java#L112-L112",
-     "why": "fan-in 228, fan-out 51, co-changes both ways"
+     "why": "declaration"
     },
     {
      "end": 40,
@@ -1475,11 +1489,18 @@
   {
    "evidence": [
     {
+     "end": 529,
+     "file": "server-spi-private/src/main/java/org/keycloak/authorization/fgap/AdminPermissionsSchema.java",
+     "start": 500,
+     "url": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/server-spi-private/src/main/java/org/keycloak/authorization/fgap/AdminPermissionsSchema.java#L500-L529",
+     "why": "fan-in 80, fan-out 39, co-changes both ways; most complex method removeResourceObject (CCN 11)"
+    },
+    {
      "end": 78,
      "file": "server-spi-private/src/main/java/org/keycloak/authorization/fgap/AdminPermissionsSchema.java",
      "start": 78,
      "url": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/server-spi-private/src/main/java/org/keycloak/authorization/fgap/AdminPermissionsSchema.java#L78-L78",
-     "why": "fan-in 80, fan-out 39, co-changes both ways"
+     "why": "declaration"
     },
     {
      "end": 45,
@@ -1637,11 +1658,18 @@
   {
    "evidence": [
     {
+     "end": 90,
+     "file": "server-spi/src/main/java/org/keycloak/models/UserConsentModel.java",
+     "start": 79,
+     "url": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/server-spi/src/main/java/org/keycloak/models/UserConsentModel.java#L79-L90",
+     "why": "20 dependents, 13 change with it; most complex method isClientScopeGranted (CCN 6)"
+    },
+    {
      "end": 30,
      "file": "server-spi/src/main/java/org/keycloak/models/UserConsentModel.java",
      "start": 30,
      "url": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/server-spi/src/main/java/org/keycloak/models/UserConsentModel.java#L30-L30",
-     "why": "20 dependents, 13 change with it"
+     "why": "declaration"
     },
     {
      "end": 48,

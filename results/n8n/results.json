@@ -340,11 +340,18 @@
   {
    "evidence": [
     {
+     "end": 216,
+     "file": "packages/@n8n/api-types/src/schemas/instance-ai-approval.schema.ts",
+     "start": 209,
+     "url": "https://github.com/n8n-io/n8n/blob/fb1aec9c267dcf5684ef1820c65635141666a4ca/packages/%40n8n/api-types/src/schemas/instance-ai-approval.schema.ts#L209-L216",
+     "why": "34 dependents, 8 change with it; export autoApprovalPayloadSchema, imported by 2 of the cited files"
+    },
+    {
      "end": 7,
      "file": "packages/@n8n/api-types/src/schemas/instance-ai-approval.schema.ts",
      "start": 7,
      "url": "https://github.com/n8n-io/n8n/blob/fb1aec9c267dcf5684ef1820c65635141666a4ca/packages/%40n8n/api-types/src/schemas/instance-ai-approval.schema.ts#L7-L7",
-     "why": "34 dependents, 8 change with it"
+     "why": "declaration"
     },
     {
      "end": 1080,
@@ -478,11 +485,18 @@
   {
    "evidence": [
     {
+     "end": 359,
+     "file": "packages/@n8n/api-types/src/agents/dto.ts",
+     "start": 359,
+     "url": "https://github.com/n8n-io/n8n/blob/fb1aec9c267dcf5684ef1820c65635141666a4ca/packages/%40n8n/api-types/src/agents/dto.ts#L359-L359",
+     "why": "fan-in 56, fan-out 19, co-changes both ways; export clientMintedAgentIdSchema, imported by 1 of the cited files"
+    },
+    {
      "end": 59,
      "file": "packages/@n8n/api-types/src/agents/dto.ts",
      "start": 59,
      "url": "https://github.com/n8n-io/n8n/blob/fb1aec9c267dcf5684ef1820c65635141666a4ca/packages/%40n8n/api-types/src/agents/dto.ts#L59-L59",
-     "why": "fan-in 56, fan-out 19, co-changes both ways"
+     "why": "declaration"
     },
     {
      "end": 24,
@@ -810,11 +824,18 @@
   {
    "evidence": [
     {
+     "end": 13,
+     "file": "packages/@n8n/api-types/src/schemas/mcp.schema.ts",
+     "start": 13,
+     "url": "https://github.com/n8n-io/n8n/blob/fb1aec9c267dcf5684ef1820c65635141666a4ca/packages/%40n8n/api-types/src/schemas/mcp.schema.ts#L13-L13",
+     "why": "12 dependents, 5 change with it; export MCP_AGENT_SCOPES, imported by 1 of the cited files"
+    },
+    {
      "end": 5,
      "file": "packages/@n8n/api-types/src/schemas/mcp.schema.ts",
      "start": 5,
      "url": "https://github.com/n8n-io/n8n/blob/fb1aec9c267dcf5684ef1820c65635141666a4ca/packages/%40n8n/api-types/src/schemas/mcp.schema.ts#L5-L5",
-     "why": "12 dependents, 5 change with it"
+     "why": "declaration"
     },
     {
      "end": 911,
@@ -944,11 +965,18 @@
   {
    "evidence": [
     {
+     "end": 281,
+     "file": "packages/cli/src/modules/instance-ai/instance-ai-settings.service.ts",
+     "start": 277,
+     "url": "https://github.com/n8n-io/n8n/blob/fb1aec9c267dcf5684ef1820c65635141666a4ca/packages/cli/src/modules/instance-ai/instance-ai-settings.service.ts#L277-L281",
+     "why": "fan-in 18, fan-out 36, co-changes both ways; export AdminCredentialSelection, imported by 2 of the cited files"
+    },
+    {
      "end": 284,
      "file": "packages/cli/src/modules/instance-ai/instance-ai-settings.service.ts",
      "start": 284,
      "url": "https://github.com/n8n-io/n8n/blob/fb1aec9c267dcf5684ef1820c65635141666a4ca/packages/cli/src/modules/instance-ai/instance-ai-settings.service.ts#L284-L284",
-     "why": "fan-in 18, fan-out 36, co-changes both ways"
+     "why": "declaration"
     },
     {
      "end": 52,

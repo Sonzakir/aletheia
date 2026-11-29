@@ -130,12 +130,6 @@ Precedence: CLI > environment (`.env` included; `REPOJUDGE_TOP_N`, `REPOJUDGE_LL
 - **Fair comparison: same developer (twins)** (`judge/ai_twin.py`, key `ai_risk.twin`): each AI-marked commit after A vs an unmarked commit by the same developer, same area (nearest package folder + language), 0.5–2× the added source lines, within 90 days. Primary outcome: share of added lines reworked within 30 days (`git blame --reverse`); 95% CI resamples whole developers (2,000 resamples, seed 7). Verdict: *insufficient data* (< 100 pairs or smallest detectable gap > 10 pts), *difference* (CI excludes 0) or *no detectable difference* + upper bound. Pre-registered: the frozen script is in the vault (`06-Agents/runs/assets/ai-twin-prereg-2026-11-28-Soner/`), its Artemis out-of-sample output in `docs/reports/ai-twin-artemis-prereg.out`; `scripts/ai_twin_check_dev_run.py` re-runs the port with the frozen rules.
 - **Heating up since A** (`judge/heating_files.py`, key `ai_risk.heating_files`): old production files whose changes per month at least doubled after A, and fast-changing new files; sampled 30-day rework, test co-change, AI-marked share, one action per row. Both blocks: 0 LLM tokens; rework cached in `out/<repo>/ai_twin_cache.json.gz` and `heating_files_cache.json.gz`.
 
-## Status (2026-11-28)
-- **Verified:**
-  - all commands above
-  - runs on Artemis, Keycloak and n8n
-  - the LLM client against a local fake proxy (both wire formats, retries, budget), and anthropic-direct with a mocked SDK client (no network)
-- **Externally blocked:** real LLM calls need the team key or an Anthropic key. No LLM output in this repo is fabricated.
-- **Optional:** DesigniteJava, RefactoringMiner, ARCADE and archlint (`scripts/install_tools.sh`, then `--precision precise`).
+- **Optional tools:** DesigniteJava, RefactoringMiner, ARCADE and archlint (`scripts/install_tools.sh`, then `--precision precise`).
 
-Results per repo: see `results/` and `orchestration/PROJECT_STATE.md`.
+Results per repo: see `results/`.
