@@ -427,8 +427,8 @@ function openDrift() {
   all.append(left);
   const tl = el('section', 'timeline', null, { 'aria-label': 'Snapshot timeline' });
   const TI = R.snapshots.map(baIssues), byIss = TI.every(Boolean);   // bars = issues when every snapshot has a count, else lines of code
-  const hd = el('div', 'tl-h'); hd.append(el('span', null, byIss ? `Issues in ${R.snapshots.length} snapshots · number = per 1,000 lines` : `Lines of code in ${R.snapshots.length} snapshots`,
-    { title: (byIss ? 'Bar height = issues found at that date, architecture below, design above. ' : '') + 'Click a snapshot to compare it with the one before.' }));
+  const hd = el('div', 'tl-h'); hd.append(el('span', null, byIss ? `Issues in ${R.snapshots.length} snapshots · number = issues found` : `Lines of code in ${R.snapshots.length} snapshots`,
+    { title: (byIss ? 'Bar height and number = issues found at that date, architecture below, design above; issues per 1,000 lines in each tooltip. ' : '') + 'Click a snapshot to compare it with the one before.' }));
   tl.append(hd, baIssKey(TI, byIss)); all.append(tl);
   baTimeline(tl, R, byIss ? TI : null);
   // the compared pair's changes as readable lists; the module graph (labels only when zoomed in to >= 12 px) on request
@@ -489,8 +489,8 @@ function baGraph(R, r, o) {   // built on first "Show module graph"
 }
 
 /* ---------- the snapshot strip: bars = issues per snapshot (D.timeline.snapshots[].findings / .by_kind), stacked
-   architecture (lower) / design (upper) / other (top), the issue density (per 1,000 lines) above each bar, since the
-   code itself grew; without those counts the bars fall back to lines of code and a note says so. */
+   architecture (lower) / design (upper) / other (top), the issue count above each bar (it matches the bar height; the
+   density per 1,000 lines is in the tooltip and the headline, since the code itself grew); without those counts the bars fall back to lines of code and a note says so. */
 // architecture = between modules/files (judge level="architecture"); design = inside a file or function
 const BA_ARCH = new Set(['cycle', 'quick_win', 'hub_file', 'hidden_coupling', 'rule_violation', 'rule_divergence', 'crossing', 'modularity_violation', 'unstable_interface', 'package_cycle', 'spreading_module']);
 const BA_DESIGN = new Set(['complex_function', 'large_file', 'god_class', 'promiscuous_controller', 'fat_repository', 'meddling_service', 'hotspot_file']);
@@ -533,7 +533,7 @@ function baTimeline(tl, R, TI) {   // drawn at the container's own pixel size: t
     if (q) {   // architecture at the bottom, design above, other on top; 1 px surface gap between parts
       let y = Y - 2;
       [['a', 'tl-a'], ['d', 'tl-d'], ['o', 'tl-o']].forEach(([key, cls]) => { const hh = q.n ? h * q[key] / q.n : 0; if (hh <= 0) return; g.append(sv('rect', { x: x - 7, y: (y - hh).toFixed(1), width: 14, height: hh.toFixed(1), class: cls })); y -= hh + 1; });
-      nums.push([x, Y - 2 - h - (q.a && q.d ? 1 : 0), baPer(q.per), g]);
+      nums.push([x, Y - 2 - h - (q.a && q.d ? 1 : 0), fmt(q.n), g]);
     } else g.append(sv('rect', { x: x - 7, y: Y - 2 - h, width: 14, height: h, rx: 2, fill: ts[i] >= mk ? '#4338ca' : '#e4e4e7' }));
     g.append(sv('circle', { cx: x, cy: Y, r: 4.5, fill: '#fff', stroke: '#a1a1aa', 'stroke-width': 1.25 }));
     if (i === R.snapshots.length - 1 || X(ts[i + 1]) - x > 54) g.append(sv('text', { x, y: Y + 24, 'font-size': 12, 'text-anchor': 'middle', fill: '#6b6b73' }, baMon(s.date)));
